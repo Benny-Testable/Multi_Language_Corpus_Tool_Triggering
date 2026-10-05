@@ -1,6 +1,5 @@
 plugins {
     java
-    id("com.gradleup.shadow") version "8.3.11"
     jacoco
     checkstyle
     pmd
@@ -53,8 +52,8 @@ spotbugs {
     excludeFilter.set(file("tools/spotbugs/exclude.xml"))
 }
 
-tasks.named<com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar>("shadowJar") {
-    relocate("org.apache.commons", "com.pramora.testable.shaded.commons")
-    relocate("com.fasterxml.jackson", "com.pramora.testable.shaded.jackson")
-    relocate("org.yaml.snakeyaml", "com.pramora.testable.shaded.snakeyaml")
+tasks.jar {
+    manifest {
+        attributes(mapOf("Main-Class" to "com.pramora.testable.app.Main"))
+    }
 }
