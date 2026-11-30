@@ -5,6 +5,7 @@ package com.pramora.testable.metrics;
  * complexity metrics: risk detection, code review support, testing effort
  * prioritization and code understandability.
  * Example: {@code collatzSteps(2) == 1}.
+ * Example: {@code collatzSteps(3) == 7}.
  */
 public class CognitiveLab {
 

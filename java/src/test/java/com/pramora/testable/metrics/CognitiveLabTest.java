@@ -50,4 +50,9 @@ public class CognitiveLabTest {
     public void collatzOfTwoIsOneStep() {
         assertEquals(1, lab.collatzSteps(2));
     }
+
+    @Test
+    public void collatzOfThreeIsSevenSteps() {
+        assertEquals(7, lab.collatzSteps(3));
+    }
 }
