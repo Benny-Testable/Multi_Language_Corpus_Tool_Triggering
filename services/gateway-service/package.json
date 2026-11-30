@@ -8,9 +8,9 @@
     "node": ">=22.22 <23"
   },
   "dependencies": {
-    "@orderkit/domain": "workspace:*",
-    "@orderkit/contracts": "workspace:*",
-    "@orderkit/order-service": "workspace:*"
+    "@orderkit/domain": "*",
+    "@orderkit/contracts": "*",
+    "@orderkit/order-service": "*"
   },
   "scripts": {
     "start": "node ../../dist/services/gateway-service/src/index.js"

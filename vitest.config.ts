@@ -1,16 +1,18 @@
 import { defineConfig } from "vitest/config";
 
 /**
- * vitest 2.1.9 -- newest whose engines admit Node 21
- * (`^18.0.0 || >=20.0.0`). vitest 3 and 4 declare
- * `^20.0.0 || ^22.0.0 || >=24.0.0` and skip 21, so this runtime runs vitest 2
- * while the Node 20 repos run vitest 4. @vitest/coverage-v8 must track the
- * runner's exact version -- it peers `vitest@2.1.9` -- so it drops with it.
+ * vitest 4.1.11 (Node ^20.19 || ^22.12 || >=24, matching this branch's engines).
  *
  * It runs the SAME spec files as mocha rather than replacing it. Two
- * independent runners over one suite keeps the test suite identical across
- * every Node version in the corpus (the Node 12 repos cannot run vitest at
- * all), and gives coverage a third independent number next to c8 and nyc.
+ * independent runners over one suite keep the test suite identical across
+ * every Node version in the corpus, and give coverage a third independent
+ * number next to c8 and nyc.
+ *
+ * Coverage uses the ISTANBUL provider (@vitest/coverage-istanbul): it
+ * instruments the AST, so statement, branch and function maps are exact and
+ * `coverage-final.json` is a real Istanbul map -- the artifact the path,
+ * all-defs/uses and coverage-delta tools read. @vitest/coverage-v8 stays
+ * installed as an independent cross-check: run `--coverage.provider=v8`.
  */
 export default defineConfig({
   test: {
@@ -18,8 +20,8 @@ export default defineConfig({
     environment: "node",
     include: ["tests/**/*.spec.ts"],
     coverage: {
-      provider: "v8",
-      reporter: ["text", "json-summary"],
+      provider: "istanbul",
+      reporter: ["text", "json-summary", "json", "cobertura"],
       reportsDirectory: "coverage-vitest",
       include: ["packages/domain/src/**/*.ts"],
       exclude: ["packages/domain/src/analysis/**", "tests/**", "Tool Triggering (Synthetic Data)/**"],

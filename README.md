@@ -75,6 +75,8 @@ bun run build
 bun run bundle
 ```
 
+The repository also commits `package-lock.json`. The Testable platform installs dependencies from pnpm, yarn or npm lockfiles only, so it uses the npm one (`npm ci`). For the same reason the services declare workspace packages as `"*"`, which npm and bun both link, instead of `workspace:*`, which npm rejects. After changing a dependency, update both lockfiles: `bun install` and `npm install --package-lock-only`.
+
 `bun run build` type-checks with `tsc --noEmit` and emits CommonJS + declarations to
 `dist/`; `bun run bundle` then bundles with **esbuild 0.28.2 (esbuild transform and linker)** and **executes the bundle**.
 Emitting is not proof; running it is.
@@ -221,7 +223,6 @@ The per-metric view (one row per taxonomy metric, with the rule or tool, how eac
 
 ### What no repository data can fix
 
-- Test-based metrics (about 45 rows) stay empty if the platform cannot install this Bun repository and run the tests.
 - Secrets in Git History and Secrets in Repo History are not scheduled on a manual run; the platform runs trufflehog weekly.
 - Privileged Access Audit and the SOC 2 settings depend on GitHub settings, not files.
 - Path traversal (`wb-ts-path-traversal`) cannot fire on any code: its `pattern-not: "..."` (semgrep-ruleset.yml line 61) reaches semgrep as an ellipsis that matches every expression.
