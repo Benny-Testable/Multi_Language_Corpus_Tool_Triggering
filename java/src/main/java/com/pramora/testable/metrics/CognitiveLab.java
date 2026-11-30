@@ -7,6 +7,7 @@ package com.pramora.testable.metrics;
  * Example: {@code collatzSteps(2) == 1}.
  * Example: {@code collatzSteps(3) == 7}.
  * Example: {@code collatzSteps(6) == 8}.
+ * Example: {@code collatzSteps(7) == 16}.
  */
 public class CognitiveLab {
 
