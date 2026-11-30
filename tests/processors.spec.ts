@@ -104,6 +104,17 @@ describe("channel processors (the duplication fixture pair)", () => {
     expect(wholesale.summarise()).to.deep.equal({ count: 0, gross: 0, net: 0, rejected: 1 });
   });
 
+  it("keeps both summaries unchanged when a returned order is edited", () => {
+    const retail = new RetailOrderProcessor(new OrderService());
+    const wholesale = new WholesaleOrderProcessor(new OrderService());
+    const [fromRetail] = retail.process([BOOK[0]]);
+    const [fromWholesale] = wholesale.process([BOOK[1]]);
+    const before = [retail.summarise(), wholesale.summarise()];
+    Object.assign(fromRetail, { total: 0 });
+    Object.assign(fromWholesale, { total: 0 });
+    expect([retail.summarise(), wholesale.summarise()]).to.deep.equal(before);
+  });
+
   it("reset clears wholesale accepted and rejected state", () => {
     const p = new WholesaleOrderProcessor(new OrderService());
     p.process([BOOK[1]]);
