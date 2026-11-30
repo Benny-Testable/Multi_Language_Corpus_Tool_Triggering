@@ -43,4 +43,9 @@ public class LintLabTest {
     public void describeOne() {
         assertEquals("one", lab.describe(1));
     }
+
+    @Test
+    public void describeEleven() {
+        assertEquals("eleven", lab.describe(11));
+    }
 }

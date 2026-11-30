@@ -8,6 +8,7 @@ import java.util.List;
  * in one file, so lint tools report several violations at once. Also holds the
  * constructs a good rule set must NOT flag (false-positive prevention).
  * Example: {@code describe(1) is "one"}.
+ * Example: {@code describe(11) is "eleven"}.
  */
 public class LintLab {
 
