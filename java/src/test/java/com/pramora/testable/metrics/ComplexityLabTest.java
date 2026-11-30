@@ -48,4 +48,9 @@ public class ComplexityLabTest {
         assertEquals(3, lab.decisionScore(true, true, false));
         assertEquals(3, lab.decisionScore(true, true, true));
     }
+
+    @Test
+    public void memberPointsAreDoubled() {
+        assertEquals(50, lab.loyaltyPoints(250, true, false));
+    }
 }

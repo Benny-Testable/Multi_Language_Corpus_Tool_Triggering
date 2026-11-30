@@ -4,6 +4,7 @@ package com.pramora.testable.metrics;
  * Branch-heavy rules with compound conditions. Data for the cyclomatic-complexity
  * metrics: decision coverage, condition coverage (MC/DC style), logic coverage and
  * maintainability. Each method is small enough to stay maintainable.
+ * Example: {@code loyaltyPoints(250, true, false) == 50}.
  */
 public class ComplexityLab {
 
