@@ -4,6 +4,7 @@ package com.pramora.testable.metrics;
  * Deeply nested control flow, labelled breaks and recursion. Data for the cognitive
  * complexity metrics: risk detection, code review support, testing effort
  * prioritization and code understandability.
+ * Example: {@code collatzSteps(2) == 1}.
  */
 public class CognitiveLab {
 

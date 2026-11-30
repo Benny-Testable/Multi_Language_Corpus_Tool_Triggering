@@ -45,4 +45,9 @@ public class CognitiveLabTest {
         int[][] grid = {{5, 5, 5}, {5, 5, 5}, {5, 5, 5}};
         assertEquals(22, lab.scoreMatrix(grid, 2));
     }
+
+    @Test
+    public void collatzOfTwoIsOneStep() {
+        assertEquals(1, lab.collatzSteps(2));
+    }
 }
