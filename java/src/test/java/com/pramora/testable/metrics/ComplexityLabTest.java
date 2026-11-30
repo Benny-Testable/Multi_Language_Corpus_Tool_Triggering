@@ -58,4 +58,9 @@ public class ComplexityLabTest {
     public void firstOrderGetsFiveBonusPoints() {
         assertEquals(30, lab.loyaltyPoints(250, false, true));
     }
+
+    @Test
+    public void plainOrderPoints() {
+        assertEquals(25, lab.loyaltyPoints(250, false, false));
+    }
 }

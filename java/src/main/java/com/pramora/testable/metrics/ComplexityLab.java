@@ -6,6 +6,7 @@ package com.pramora.testable.metrics;
  * maintainability. Each method is small enough to stay maintainable.
  * Example: {@code loyaltyPoints(250, true, false) == 50}.
  * Example: {@code loyaltyPoints(250, false, true) == 30}.
+ * Example: {@code loyaltyPoints(250, false, false) == 25}.
  */
 public class ComplexityLab {
 
