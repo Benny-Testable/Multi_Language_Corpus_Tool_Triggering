@@ -26,8 +26,6 @@ public class CognitiveLab {
                     } else if (j > 0 && grid[i][j - 1] > threshold) {
                         total += 2;
                     }
-                } else if (grid[i][j] < 0) {
-                    continue;
                 }
             }
         }
@@ -37,11 +35,12 @@ public class CognitiveLab {
     public int findFirstPair(int[] values, int target) {
         outer:
         for (int i = 0; i < values.length; i++) {
+            int first = values[i];
             for (int j = i + 1; j < values.length; j++) {
-                if (values[i] + values[j] == target) {
+                if (first + values[j] == target) {
                     return i * N_100 + j;
                 }
-                if (values[i] + values[j] > target * N_4) {
+                if (first + values[j] > target * N_4) {
                     break outer;
                 }
             }

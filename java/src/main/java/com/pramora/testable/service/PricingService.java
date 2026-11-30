@@ -20,7 +20,7 @@ public final class PricingService {
     private static final int BULK_LINE_THRESHOLD = 10;
 
     private final DiscountPolicy policy;
-    private final LongUnaryOperator floorAtZero = cents -> cents < 0L ? 0L : cents;
+    private final LongUnaryOperator floorAtZero = cents -> Math.max(cents, 0L);
 
     public PricingService(DiscountPolicy policy) {
         if (policy == null) {

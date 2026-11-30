@@ -8,9 +8,9 @@ package com.pramora.testable.metrics;
 public class DefUseLab {
 
     // Named constants (checkstyle MagicNumber).
+    private static final int N_10 = 10;
     private static final int N_3 = 3;
     private static final int N_5 = 5;
-    private static final int N_7 = 7;
 
     public int definitions(int a, int b) {
         int x = a + 1;
@@ -20,13 +20,12 @@ public class DefUseLab {
         } else {
             y = y - x;
         }
-        int z = x + y;
+        int z = x * N_10 + y;
         return z;
     }
 
     public int multipleDefs(int n) {
-        int r = 0;
-        r = n;
+        int r = n;
         r = r + 1;
         if (n > N_5) {
             r = r * 2;
@@ -46,9 +45,7 @@ public class DefUseLab {
     }
 
     public int unusedDefinition(int n) {
-        int dead = n * N_7;
         int live = n + 1;
-        dead = 0;
         return live;
     }
 
@@ -56,9 +53,7 @@ public class DefUseLab {
         int total = 0;
         for (int i = 0; i < xs.length; i++) {
             int cur = xs[i];
-            if (cur > 0) {
-                total += cur;
-            }
+            total += Math.max(cur, 0);
         }
         return total;
     }

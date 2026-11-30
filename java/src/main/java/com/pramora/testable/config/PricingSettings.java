@@ -11,7 +11,7 @@ public final class PricingSettings {
 
     /** True when the pricing API token is configured. */
     public static boolean tokenConfigured() {
-        return isPresent(System.getenv("PRICING_API_TOKEN"));
+        return isPresent(System.getenv("PRICING_API_TOKEN")) || isPresent(System.getProperty("pricing.api.token"));
     }
 
     static boolean isPresent(String value) {

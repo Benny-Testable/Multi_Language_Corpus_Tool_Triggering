@@ -42,10 +42,7 @@ public class ComplexityLab {
         } else if (firstOrder) {
             points = points + N_5;
         }
-        if (points > N_500) {
-            points = N_500;
-        }
-        return points;
+        return Math.min(points, N_500);
     }
 
     public int decisionScore(boolean a, boolean b, boolean c) {

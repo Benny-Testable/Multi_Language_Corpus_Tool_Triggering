@@ -10,10 +10,10 @@ public class DefUseLabTest {
 
     @Test
     public void definitionsCoversBothBranches() {
-        // a=5,b=1: x=6,y=2 -> x>y -> x=4 -> z=6
-        assertEquals(6, lab.definitions(5, 1));
-        // a=0,b=5: x=1,y=10 -> y=9 -> z=10
-        assertEquals(10, lab.definitions(0, 5));
+        // a=5,b=1: x=6,y=2 -> x>y -> x=4 -> z=4*10+2
+        assertEquals(42, lab.definitions(5, 1));
+        // a=0,b=5: x=1,y=10 -> y=9 -> z=1*10+9
+        assertEquals(19, lab.definitions(0, 5));
     }
 
     @Test

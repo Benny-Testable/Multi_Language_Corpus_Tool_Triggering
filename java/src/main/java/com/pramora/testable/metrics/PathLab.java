@@ -21,30 +21,30 @@ public class PathLab {
         }
         int sum = 0;
         for (int v : data) {
-            if (v < 0) {
-                sum += handleNegative(v);
-            } else if (v == 0) {
-                continue;
-            } else {
-                sum += handlePositive(v);
+            switch (Integer.signum(v)) {
+                case -1:
+                    sum += handleNegative(v);
+                    break;
+                case 1:
+                    sum += handlePositive(v);
+                    break;
+                default:
+                    break;
             }
         }
         return wrapUp(sum);
     }
 
     private int handleNegative(int v) {
-        return v > NEG_10 ? v : NEG_10;
+        return Math.max(v, NEG_10);
     }
 
     private int handlePositive(int v) {
-        if (v > N_100) {
-            return N_100;
-        }
-        return v;
+        return Math.min(v, N_100);
     }
 
     private int wrapUp(int sum) {
-        return sum < 0 ? 0 : sum;
+        return Math.max(sum, 0);
     }
 
     public int safeDivide(int a, int b) {

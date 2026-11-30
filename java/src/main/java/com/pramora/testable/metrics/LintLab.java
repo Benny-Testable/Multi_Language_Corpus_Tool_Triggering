@@ -15,7 +15,6 @@ public class LintLab {
     private static final int N_11 = 11;
     private static final int N_3 = 3;
     private static final int N_4 = 4;
-    private static final int N_42 = 42;
     private static final int N_5 = 5;
     private static final int N_6 = 6;
     private static final int N_7 = 7;
@@ -25,9 +24,8 @@ public class LintLab {
     public static final int max_items = 10;
 
     public int Compute_total(int a, int b) {
-        int unusedValue = N_42;
         int result=a+b;
-        if (result > max_items) result = max_items;
+        result = Math.min(result, max_items);
         return result;
     }
 

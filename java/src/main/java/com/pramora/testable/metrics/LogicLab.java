@@ -24,13 +24,7 @@ public class LogicLab {
     private static final int N_90 = 90;
 
     public int clamp(int value, int min, int max) {
-        if (value < min) {
-            return min;
-        }
-        if (value > max) {
-            return max;
-        }
-        return value;
+        return Math.max(min, Math.min(value, max));
     }
 
     public boolean isLeapYear(int year) {

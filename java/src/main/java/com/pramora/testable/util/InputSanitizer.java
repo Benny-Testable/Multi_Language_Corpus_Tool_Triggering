@@ -19,7 +19,7 @@ public final class InputSanitizer {
         return Optional.ofNullable(raw)
                 .map(String::strip)
                 .filter(Predicate.not(String::isBlank))
-                .map(s -> s.length() > MAX_LENGTH ? s.substring(0, MAX_LENGTH) : s)
+                .map(s -> s.substring(0, Math.min(s.length(), MAX_LENGTH)))
                 .map(InputSanitizer::stripUnsafe)
                 .orElse("");
     }
