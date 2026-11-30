@@ -5,6 +5,7 @@ package com.pramora.testable.metrics;
  * metrics: decision coverage, condition coverage (MC/DC style), logic coverage and
  * maintainability. Each method is small enough to stay maintainable.
  * Example: {@code loyaltyPoints(250, true, false) == 50}.
+ * Example: {@code loyaltyPoints(250, false, true) == 30}.
  */
 public class ComplexityLab {
 
