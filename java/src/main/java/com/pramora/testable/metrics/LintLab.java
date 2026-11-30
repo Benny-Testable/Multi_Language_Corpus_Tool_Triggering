@@ -9,6 +9,7 @@ import java.util.List;
  * constructs a good rule set must NOT flag (false-positive prevention).
  * Example: {@code describe(1) is "one"}.
  * Example: {@code describe(11) is "eleven"}.
+ * Example: {@code describe(12) is "many"}.
  */
 public class LintLab {
 

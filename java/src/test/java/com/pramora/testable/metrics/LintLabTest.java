@@ -48,4 +48,9 @@ public class LintLabTest {
     public void describeEleven() {
         assertEquals("eleven", lab.describe(11));
     }
+
+    @Test
+    public void describeTwelveIsMany() {
+        assertEquals("many", lab.describe(12));
+    }
 }
