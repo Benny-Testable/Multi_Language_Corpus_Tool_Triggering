@@ -70,4 +70,9 @@ public class PathLabTest {
     public void nestedOnlyFirstPositive() {
         assertEquals(1, lab.nested(1, 0, 0));
     }
+
+    @Test
+    public void safeDivideByZeroReturnsMax() {
+        assertEquals(Integer.MAX_VALUE, lab.safeDivide(7, 0));
+    }
 }
