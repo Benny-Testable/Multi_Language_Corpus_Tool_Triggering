@@ -55,4 +55,9 @@ public class LogicLabTest {
     public void yearDivisibleByFourHundredIsLeap() {
         assertEquals(true, lab.isLeapYear(2000));
     }
+
+    @Test
+    public void centuryYearIsNotLeap() {
+        assertEquals(false, lab.isLeapYear(1900));
+    }
 }

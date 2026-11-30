@@ -5,6 +5,7 @@ package com.pramora.testable.metrics;
  * and branch coverage (logic error detection): off-by-one mutations on the boundaries
  * are only caught by tests that assert exact edge values.
  * Example: {@code isLeapYear(2000) is true}.
+ * Example: {@code isLeapYear(1900) is false}.
  */
 public class LogicLab {
 
