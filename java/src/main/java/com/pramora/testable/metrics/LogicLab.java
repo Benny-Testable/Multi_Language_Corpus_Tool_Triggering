@@ -7,6 +7,7 @@ package com.pramora.testable.metrics;
  * Example: {@code isLeapYear(2000) is true}.
  * Example: {@code isLeapYear(1900) is false}.
  * Example: {@code isLeapYear(2024) is true}.
+ * Example: {@code isLeapYear(2023) is false}.
  */
 public class LogicLab {
 

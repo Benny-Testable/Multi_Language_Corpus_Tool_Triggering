@@ -65,4 +65,9 @@ public class LogicLabTest {
     public void yearDivisibleByFourIsLeap() {
         assertEquals(true, lab.isLeapYear(2024));
     }
+
+    @Test
+    public void ordinaryYearIsNotLeap() {
+        assertEquals(false, lab.isLeapYear(2023));
+    }
 }
