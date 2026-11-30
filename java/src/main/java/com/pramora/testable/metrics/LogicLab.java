@@ -6,6 +6,7 @@ package com.pramora.testable.metrics;
  * are only caught by tests that assert exact edge values.
  * Example: {@code isLeapYear(2000) is true}.
  * Example: {@code isLeapYear(1900) is false}.
+ * Example: {@code isLeapYear(2024) is true}.
  */
 public class LogicLab {
 
