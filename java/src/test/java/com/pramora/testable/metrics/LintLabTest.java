@@ -53,4 +53,9 @@ public class LintLabTest {
     public void describeTwelveIsMany() {
         assertEquals("many", lab.describe(12));
     }
+
+    @Test
+    public void usedDespiteNameReturnsItsArgument() {
+        assertEquals(5, lab.usedDespiteName(5));
+    }
 }

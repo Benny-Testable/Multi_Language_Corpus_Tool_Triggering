@@ -10,6 +10,7 @@ import java.util.List;
  * Example: {@code describe(1) is "one"}.
  * Example: {@code describe(11) is "eleven"}.
  * Example: {@code describe(12) is "many"}.
+ * Example: {@code usedDespiteName(5) == 5}.
  */
 public class LintLab {
 
