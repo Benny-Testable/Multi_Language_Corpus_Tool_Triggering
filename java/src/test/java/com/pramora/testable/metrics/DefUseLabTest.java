@@ -52,4 +52,9 @@ public class DefUseLabTest {
     public void crossFunctionOfTwo() {
         assertEquals(19, lab.crossFunction(2));
     }
+
+    @Test
+    public void multipleDefsAtTheLimitDoesNotDouble() {
+        assertEquals(6, lab.multipleDefs(5));
+    }
 }
