@@ -60,4 +60,9 @@ public class PathLabTest {
     public void narrowWindowExcludesItsLowerEdge() {
         assertEquals(10, lab.narrowWindow(10));
     }
+
+    @Test
+    public void nestedAllPositive() {
+        assertEquals(3, lab.nested(1, 1, 1));
+    }
 }

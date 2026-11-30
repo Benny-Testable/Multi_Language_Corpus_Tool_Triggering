@@ -5,6 +5,7 @@ package com.pramora.testable.metrics;
  * contradictory condition (a path that can never run). Data for the path coverage
  * metrics: partial paths, nested conditions, loop paths, unreachable paths,
  * exception paths and multi-function path tracking.
+ * Example: {@code nested(1, 1, 1) == 3}.
  */
 public class PathLab {
 
