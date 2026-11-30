@@ -38,4 +38,9 @@ public class LintLabTest {
             assertEquals(words[code - 1], lab.describe(code));
         }
     }
+
+    @Test
+    public void describeOne() {
+        assertEquals("one", lab.describe(1));
+    }
 }

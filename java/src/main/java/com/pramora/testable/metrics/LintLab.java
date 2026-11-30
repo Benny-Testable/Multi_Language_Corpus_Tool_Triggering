@@ -7,6 +7,7 @@ import java.util.List;
  * Deliberate lint and rule violations (unused variable, naming, style, complexity)
  * in one file, so lint tools report several violations at once. Also holds the
  * constructs a good rule set must NOT flag (false-positive prevention).
+ * Example: {@code describe(1) is "one"}.
  */
 public class LintLab {
 
