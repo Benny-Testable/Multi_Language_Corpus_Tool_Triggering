@@ -94,6 +94,16 @@ describe("channel processors (the duplication fixture pair)", () => {
     expect(p.summarise()).to.deep.equal({ count: 0, gross: 0, net: 0, rejected: 1 });
   });
 
+  it("rejects an order whose priced total overflows, on both channels", () => {
+    const overflow = [{ sku: "HUGE", quantity: Number.MAX_VALUE, unitPrice: 2 }];
+    const retail = new RetailOrderProcessor(new OrderService());
+    const wholesale = new WholesaleOrderProcessor(new OrderService());
+    expect(retail.process([{ ...BOOK[0], lines: overflow }])).to.deep.equal([]);
+    expect(wholesale.process([{ ...BOOK[1], lines: overflow }])).to.deep.equal([]);
+    expect(retail.summarise()).to.deep.equal({ count: 0, gross: 0, net: 0, rejected: 1 });
+    expect(wholesale.summarise()).to.deep.equal({ count: 0, gross: 0, net: 0, rejected: 1 });
+  });
+
   it("reset clears wholesale accepted and rejected state", () => {
     const p = new WholesaleOrderProcessor(new OrderService());
     p.process([BOOK[1]]);
