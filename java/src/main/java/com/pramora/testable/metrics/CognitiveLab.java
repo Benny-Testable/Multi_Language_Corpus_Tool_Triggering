@@ -6,6 +6,7 @@ package com.pramora.testable.metrics;
  * prioritization and code understandability.
  * Example: {@code collatzSteps(2) == 1}.
  * Example: {@code collatzSteps(3) == 7}.
+ * Example: {@code collatzSteps(6) == 8}.
  */
 public class CognitiveLab {
 
