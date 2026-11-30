@@ -42,4 +42,9 @@ public class DefUseLabTest {
     public void multipleDefsDoublesOnlyAboveFive() {
         assertEquals(6, lab.multipleDefs(5));
     }
+
+    @Test
+    public void crossFunctionOfOne() {
+        assertEquals(7, lab.crossFunction(1));
+    }
 }

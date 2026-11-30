@@ -4,6 +4,7 @@ package com.pramora.testable.metrics;
  * Variables defined and used across branches, loops and helper calls. Data for the
  * data-flow metrics: definition-use mapping and pairs, multiple definitions,
  * cross-function uses, partial uses, and a definition that is never used.
+ * Example: {@code crossFunction(1) == 7}.
  */
 public class DefUseLab {
 
