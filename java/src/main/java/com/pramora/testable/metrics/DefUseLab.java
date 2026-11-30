@@ -7,6 +7,7 @@ package com.pramora.testable.metrics;
  * Example: {@code crossFunction(1) == 7}.
  * Example: {@code crossFunction(2) == 19}.
  * Example: {@code multipleDefs(5) == 6}.
+ * Example: {@code multipleDefs(0) == 1}.
  */
 public class DefUseLab {
 

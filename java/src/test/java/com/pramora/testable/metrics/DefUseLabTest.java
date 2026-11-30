@@ -57,4 +57,9 @@ public class DefUseLabTest {
     public void multipleDefsAtTheLimitDoesNotDouble() {
         assertEquals(6, lab.multipleDefs(5));
     }
+
+    @Test
+    public void multipleDefsOfZero() {
+        assertEquals(1, lab.multipleDefs(0));
+    }
 }
