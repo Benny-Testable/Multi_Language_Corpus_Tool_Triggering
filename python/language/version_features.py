@@ -12,7 +12,7 @@ from collections.abc import Iterable
 from itertools import batched
 from typing import override
 
-type Money = float                              # PEP 695 type alias
+Money = float                                   # plain alias: semgrep cannot parse `type X = ...`
 
 
 class Box[T]:                                   # PEP 695 class type parameter
