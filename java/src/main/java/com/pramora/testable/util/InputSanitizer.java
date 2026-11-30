@@ -36,6 +36,11 @@ public final class InputSanitizer {
         return candidate != null && candidate.equals(sanitize(candidate));
     }
 
+    /** True when there is nothing to sanitize. Example: {@code isMissing("  ") == true}. */
+    public static boolean isMissing(String raw) {
+        return raw == null || raw.isBlank();
+    }
+
     /** String.repeat is Java 11. */
     public static String mask(String value) {
         var safe = sanitize(value);

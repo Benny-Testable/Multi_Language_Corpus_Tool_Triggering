@@ -38,4 +38,11 @@ public class InputSanitizerTest {
         assertEquals("o**********", InputSanitizer.mask("order-12345"));
         assertEquals("", InputSanitizer.mask("   "));
     }
+
+    @Test
+    public void missingInputIsDetected() {
+        assertTrue(InputSanitizer.isMissing(null));
+        assertTrue(InputSanitizer.isMissing("   "));
+        assertFalse(InputSanitizer.isMissing("order-1"));
+    }
 }
