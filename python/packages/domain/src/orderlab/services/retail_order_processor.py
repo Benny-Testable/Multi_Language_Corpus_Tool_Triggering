@@ -29,7 +29,7 @@ class RetailOrderProcessor(object):
         if not self.accepts(order):
             self._rejected += 1
             return {"order_id": order.order_id, "accepted": 0.0, "total": 0.0}
-        gross = order.gross
+        gross = order.gross  # unrounded; rounded only in the returned summary
         rate = self.rules.combined(order.tier, order.units, order.promo_code)
         discount = round(gross * rate, 2)
         net = round(gross - discount, 2)
