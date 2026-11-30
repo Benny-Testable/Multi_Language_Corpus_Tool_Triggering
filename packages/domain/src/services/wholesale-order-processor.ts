@@ -30,7 +30,7 @@ export class WholesaleOrderProcessor {
         continue;
       }
       accepted.push(priced);
-      this.wholesalePriced.push(priced);
+      this.wholesalePriced.push({ ...priced });
     }
     return accepted;
   }

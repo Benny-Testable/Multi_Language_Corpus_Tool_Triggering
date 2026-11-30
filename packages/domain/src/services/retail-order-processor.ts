@@ -30,7 +30,7 @@ export class RetailOrderProcessor {
         continue;
       }
       accepted.push(priced);
-      this.retailPriced.push(priced);
+      this.retailPriced.push({ ...priced });
     }
     return accepted;
   }
