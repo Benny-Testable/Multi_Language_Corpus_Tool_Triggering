@@ -25,7 +25,7 @@ export class RetailOrderProcessor {
         continue;
       }
       const priced = this.service.price(order);
-      if (priced.total <= 0) {
+      if (!Number.isFinite(priced.total) || priced.total <= 0) {
         this.retailRejected += 1;
         continue;
       }

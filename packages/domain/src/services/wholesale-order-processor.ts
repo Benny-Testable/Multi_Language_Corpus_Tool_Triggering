@@ -25,7 +25,7 @@ export class WholesaleOrderProcessor {
         continue;
       }
       const priced = this.service.price(order);
-      if (priced.total <= 0) {
+      if (!Number.isFinite(priced.total) || priced.total <= 0) {
         this.wholesaleRejected += 1;
         continue;
       }
