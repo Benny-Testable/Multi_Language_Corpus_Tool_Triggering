@@ -65,4 +65,9 @@ public class PathLabTest {
     public void nestedAllPositive() {
         assertEquals(3, lab.nested(1, 1, 1));
     }
+
+    @Test
+    public void nestedOnlyFirstPositive() {
+        assertEquals(1, lab.nested(1, 0, 0));
+    }
 }

@@ -6,6 +6,7 @@ package com.pramora.testable.metrics;
  * metrics: partial paths, nested conditions, loop paths, unreachable paths,
  * exception paths and multi-function path tracking.
  * Example: {@code nested(1, 1, 1) == 3}.
+ * Example: {@code nested(1, 0, 0) == 1}.
  */
 public class PathLab {
 
