@@ -8,6 +8,7 @@ package com.pramora.testable.metrics;
  * Example: {@code nested(1, 1, 1) == 3}.
  * Example: {@code nested(1, 0, 0) == 1}.
  * Example: {@code safeDivide(7, 0) == Integer.MAX_VALUE}.
+ * Example: {@code loopPaths(7) == 9}.
  */
 public class PathLab {
 

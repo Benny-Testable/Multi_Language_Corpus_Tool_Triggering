@@ -75,4 +75,9 @@ public class PathLabTest {
     public void safeDivideByZeroReturnsMax() {
         assertEquals(Integer.MAX_VALUE, lab.safeDivide(7, 0));
     }
+
+    @Test
+    public void loopPathsSumsMultiplesOfThreeBelowSeven() {
+        assertEquals(9, lab.loopPaths(7));
+    }
 }
