@@ -1,5 +1,5 @@
 """Retail channel order processing."""
-from typing import Dict, Iterable, List
+from typing import Dict, Iterable, List, Optional
 
 from ..models.order_record import OrderRecord
 from ..models.tax_table import TaxTable
@@ -11,7 +11,7 @@ CHANNEL = "retail"
 class RetailOrderProcessor(object):
     """Prices retail orders and keeps a running channel summary."""
 
-    def __init__(self, rules: PricingRules = None, taxes: TaxTable = None) -> None:
+    def __init__(self, rules: Optional[PricingRules] = None, taxes: Optional[TaxTable] = None) -> None:
         self.rules = rules or PricingRules()
         self.taxes = taxes or TaxTable()
         self._accepted = 0
