@@ -63,4 +63,9 @@ public class ComplexityLabTest {
     public void plainOrderPoints() {
         assertEquals(25, lab.loyaltyPoints(250, false, false));
     }
+
+    @Test
+    public void memberPointsStillCapAtFiveHundred() {
+        assertEquals(500, lab.loyaltyPoints(5000, true, false));
+    }
 }

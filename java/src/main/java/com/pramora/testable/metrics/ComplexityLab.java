@@ -7,6 +7,7 @@ package com.pramora.testable.metrics;
  * Example: {@code loyaltyPoints(250, true, false) == 50}.
  * Example: {@code loyaltyPoints(250, false, true) == 30}.
  * Example: {@code loyaltyPoints(250, false, false) == 25}.
+ * Example: {@code loyaltyPoints(5000, true, false) == 500}.
  */
 public class ComplexityLab {
 
