@@ -50,4 +50,9 @@ public class LogicLabTest {
     public void decemberIsTheLastMonth() {
         assertEquals(31, lab.daysInMonth(12, 2024));
     }
+
+    @Test
+    public void yearDivisibleByFourHundredIsLeap() {
+        assertEquals(true, lab.isLeapYear(2000));
+    }
 }

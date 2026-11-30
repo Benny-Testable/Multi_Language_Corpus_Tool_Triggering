@@ -4,6 +4,7 @@ package com.pramora.testable.metrics;
  * Small boundary-sensitive functions. Data for statement coverage (test completeness)
  * and branch coverage (logic error detection): off-by-one mutations on the boundaries
  * are only caught by tests that assert exact edge values.
+ * Example: {@code isLeapYear(2000) is true}.
  */
 public class LogicLab {
 
