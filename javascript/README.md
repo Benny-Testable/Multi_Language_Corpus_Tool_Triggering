@@ -22,14 +22,14 @@ status on this Node family vary.
 
 ## Supported tools
 
-24 tool folders are wired on this corpus (one `Tool Triggering (Synthetic Data)/<dir>/` folder
+24 tool folders are wired on this corpus (one `../Tool Triggering (Synthetic Data)/javascript/<dir>/` folder
 each, covering the 103-metric white-box framework): the 23 tools of the tool list,
 plus `eslint-scope`, the data-flow script behind the "ESLint (eslint-scope)" entry.
 **16 of them run on Node 20; 8 do not.**
 
 That is the measurement, not a defect. A tool that cannot run exits **3**,
 not 0 -- a skip that looks like a pass is the failure mode this corpus
-exists to expose. Every `Tool Triggering (Synthetic Data)/<dir>/trigger.yaml` records whether its status
+exists to expose. Every `../Tool Triggering (Synthetic Data)/javascript/<dir>/trigger.yaml` records whether its status
 here was actually invoked and observed by Claude Code (`measured: true`) or
 is a real npm-registry `engines.node` claim not yet individually
 invoke-verified on this exact family (`measured: false`) -- declared support
@@ -87,7 +87,7 @@ node src/index.js
 ```
 npm test              # mocha tests/**/*.test.js
 npm run coverage      # nyc + mocha
-node "Tool Triggering (Synthetic Data)/full_check.js"   # cross-file consistency audit
+node "../Tool Triggering (Synthetic Data)/javascript/full_check.js"   # cross-file consistency audit
 ```
 
 
@@ -98,9 +98,9 @@ declared status and what a working run should find. Run one tool directly,
 or all of them:
 
 ```
-bash "Tool Triggering (Synthetic Data)/eslint/run_eslint.sh"
-node "Tool Triggering (Synthetic Data)/tool_integration.js" --run
-node "Tool Triggering (Synthetic Data)/tool_integration.js" --verify
+bash "../Tool Triggering (Synthetic Data)/javascript/eslint/run_eslint.sh"
+node "../Tool Triggering (Synthetic Data)/javascript/tool_integration.js" --run
+node "../Tool Triggering (Synthetic Data)/javascript/tool_integration.js" --verify
 ```
 
 `--run` distinguishes three outcomes: a tool that ran, a tool that skipped
@@ -118,7 +118,7 @@ reason it does not. Only the third is a finding.
 ```
 javascript-combos/  (JS_V20_VITE_NPM_MONO)
 |-- .github/
-|-- Tool Triggering (Synthetic Data)/  (24 tool directories + _skip.sh, tool_integration.js, full_check.js)
+|-- ../Tool Triggering (Synthetic Data)/javascript/  (24 tool directories + _skip.sh, tool_integration.js, full_check.js)
 |-- scripts/
 |-- src/
 |-- tests/
@@ -148,7 +148,7 @@ back-filled or fabricated.
 
 ## Machine-readable
 
-[`dataset.json`](dataset.json) carries every branch variable and the full
+[`dataset.json`](../dataset.json) carries every branch variable and the full
 tool-status breakdown, including the reason each dark tool is dark and
 whether that status was actually measured. It is the answer key: a run is
 correct when what the tool platform reports matches what `dataset.json`
