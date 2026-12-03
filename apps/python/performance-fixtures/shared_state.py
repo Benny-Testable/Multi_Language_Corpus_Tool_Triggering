@@ -10,7 +10,7 @@ def bump_counter(times):
             current = _SHARED_COUNTER["value"]
             _SHARED_COUNTER["value"] = current + 1
 
-    threads = [threading.Thread(target=worker) for _ in range(4)]
+    threads = [threading.Thread(target=worker) for _ in range(5)]  # churn: worker count
     for thread in threads:
         thread.start()
     for thread in threads:
