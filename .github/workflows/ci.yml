@@ -58,13 +58,13 @@ jobs:
         run: .venv/bin/python -m pytest -q
 
       - name: Cross-file consistency audit
-        run: .venv/bin/python "../Tool Triggering (Synthetic Data)/python/full_check.py"
+        run: .venv/bin/python "Tool Triggering (Synthetic Data)/full_check.py"
 
       - name: Verify tool wiring
-        run: .venv/bin/python "../Tool Triggering (Synthetic Data)/python/tool_integration.py" --verify
+        run: .venv/bin/python "Tool Triggering (Synthetic Data)/tool_integration.py" --verify
 
       - name: Run every wired tool
-        run: PYTHON=.venv/bin/python .venv/bin/python "../Tool Triggering (Synthetic Data)/python/tool_integration.py" --run
+        run: PYTHON=.venv/bin/python .venv/bin/python "Tool Triggering (Synthetic Data)/tool_integration.py" --run
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -95,4 +95,4 @@ jobs:
         run: npm test
 
       - name: Cross-file consistency audit
-        run: node "../Tool Triggering (Synthetic Data)/javascript/full_check.js"
+        run: node "Tool Triggering (Synthetic Data)/full_check.js"

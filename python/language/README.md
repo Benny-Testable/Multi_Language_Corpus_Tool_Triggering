@@ -52,6 +52,6 @@ without incident.
 ## Running the tools against it
 
 ```
-bash "../Tool Triggering (Synthetic Data)/python/beniget/run_beniget.sh"      # includes this directory
-python "../Tool Triggering (Synthetic Data)/python/tool_integration.py" --run
+bash "Tool Triggering (Synthetic Data)/beniget/run_beniget.sh"      # includes this directory
+python "Tool Triggering (Synthetic Data)/tool_integration.py" --run
 ```
