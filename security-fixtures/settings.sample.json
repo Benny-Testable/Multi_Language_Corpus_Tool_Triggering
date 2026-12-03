@@ -1,0 +1,6 @@
+{
+  "note": "FAKE VALUES - test data only",
+  "api_key": "fake9f8e7d6c5b4a39281706f5e4d3c2b1a0",
+  "password": "AnotherFake-Passw0rd-456",
+  "private_key": "-----BEGIN RSA PRIVATE KEY-----\nTHIS-IS-NOT-A-KEY-FAKE-TEST-DATA\n-----END RSA PRIVATE KEY-----"
+}
