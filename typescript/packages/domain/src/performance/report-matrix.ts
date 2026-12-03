@@ -2,6 +2,9 @@
 import * as os from "node:os";
 
 export function buildReportRows(regions: string[], months: string[], products: string[]): string[] {
+  if (regions.length === 0) {
+    return [];
+  }
   const rows: string[] = [];
   for (let r = 0; r < regions.length; r++) {
     for (let m = 0; m < months.length; m++) {
