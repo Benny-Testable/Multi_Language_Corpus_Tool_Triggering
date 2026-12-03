@@ -52,7 +52,7 @@ jobs:
           apps/python/.venv/bin/python -m pip install -r apps/python/requirements-runtime.txt -r apps/python/requirements-dev.txt
           apps/python/.venv/bin/python -m pip install -e apps/python
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: "22.23.2"
 
