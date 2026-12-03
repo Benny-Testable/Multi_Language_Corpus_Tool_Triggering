@@ -9,6 +9,7 @@ function err(message) {
 }
 
 function mapResult(result, fn) {
+  if (typeof fn !== 'function') throw new TypeError('mapResult requires a function');
   if (!result.ok) return result;
   return ok(fn(result.value));
 }

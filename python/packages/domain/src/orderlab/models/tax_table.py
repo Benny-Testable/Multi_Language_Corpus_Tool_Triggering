@@ -31,6 +31,7 @@ class TaxTable(object):
         self.region_multiplier = dict(region_multiplier or REGION_MULTIPLIER)
 
     def rate_for(self, channel: str, region: str) -> float:
+        channel = channel.strip().lower() if isinstance(channel, str) else channel
         try:
             base = self.channel_rates[channel]
         except KeyError:

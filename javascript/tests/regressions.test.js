@@ -18,3 +18,11 @@ describe('regressions: clock', function () {
     assert.throws(() => new FixedClock('2026-03-15'), TypeError);
   });
 });
+
+const { ok, mapResult } = require('../src/result');
+
+describe('regressions: result', function () {
+  it('throws a clear error when the mapper is not a function', function () {
+    assert.throws(() => mapResult(ok(1), null), /requires a function/);
+  });
+});

@@ -12,3 +12,9 @@ def test_promo_code_ignores_surrounding_whitespace():
 def test_negative_discount_cap_is_rejected():
     with pytest.raises(ValueError):
         PricingRules(max_combined=-0.1)
+
+
+def test_tax_channel_lookup_ignores_case_and_whitespace():
+    assert TaxTable().rate_for(' Retail ', 'US') == 0.0825
+    with pytest.raises(UnknownChannel):
+        TaxTable().rate_for('kiosk', 'US')
