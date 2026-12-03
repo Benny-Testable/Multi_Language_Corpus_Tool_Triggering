@@ -1,0 +1,15 @@
+tool: checkstyle
+language: java
+project: java/pom.xml
+block: "Lint / Rule Violations"
+metrics: 12
+kind: plugin
+java_version: "11"
+host_jdk: "11"
+build_system: "Maven"
+command: "./Tool Triggering (Synthetic Data)/checkstyle/run.sh"
+exit_codes:
+  0: ran
+  1: failed
+  3: skipped-cannot-run
+  4: not-installed

@@ -31,3 +31,7 @@ node -e "
   m.forEach(x=>{const s=(x.vulnerability||{}).severity||'Unknown'; bySev[s]=(bySev[s]||0)+1;});
   console.log('[grype] matches:', m.length, JSON.stringify(bySev));
 "
+
+# Java: the same scanner over the Maven project.
+grype "dir:java" -o json > reports/grype-java.json || true
+node -e "console.log('[grype] java matches:', (require('./reports/grype-java.json').matches || []).length)"

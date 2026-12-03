@@ -1,4 +1,16 @@
-﻿# TypeScript Order Platform -- Microservices (TS_V22_ESBUILD_BUN_MICRO)
+# Order Platform -- TypeScript + Java (TS22_JV11)
+
+One repository, two projects:
+
+| Language | Where | Build | From branch |
+|---|---|---|---|
+| TypeScript (Node 22, esbuild, bun, Microservices) | repository root: `packages/`, `services/`, `tests/` | `bun install --frozen-lockfile` | `TS_V22_ESBUILD_BUN_MICRO` |
+| Java 11 (Maven, thin jar, monolith) | [`java/`](java/README.md) | `cd java && mvn -B verify` | `JV_V11_MAVEN_THINJAR_MONO_2` |
+
+Shared by both: `.github/` (workflows with a `typescript` and a `java` job), `Tool Triggering (Synthetic Data)/` (one folder per tool;
+diff-cover, grype, lizard and pydriller serve both languages), `infra/` (IaC test data) and `docs/`. Both git histories are kept.
+
+The sections below describe the TypeScript project; the Java project is described in [`java/README.md`](java/README.md).
 
 Tool-evaluation repository for **Node 22**, bundled with **esbuild**,
 managed with **bun**, in a **Microservices** layout.
@@ -188,8 +200,6 @@ list -- including that `.nvmrc`, `package.json` engines, `dataset.json`, the CI
 workflow and all 26 `trigger.yaml` manifests agree on the Node version, the
 branch, and the architecture.
 
-<!-- dummy PR 2026-11-05 11:16:37 -->
-<!-- dummy PR 2026-11-17 12:29:40 -->
 
 
 ## Metric test data map
@@ -230,10 +240,3 @@ The per-metric view (one row per taxonomy metric, with the rule or tool, how eac
 - The platform's old report has 131 metrics. Many were retired in qa and the weights sheet may not list every metric.
 
 All secrets, names and numbers in the test data are invented.
-<!-- dummy PR 2026-11-24 18:17:10 -->
-
-#dummy
-
-#dummy
-
-#dummy

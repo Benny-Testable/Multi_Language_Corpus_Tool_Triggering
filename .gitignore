@@ -2,7 +2,7 @@ node_modules/
 dist/
 build/
 reports/
-coverage/
+/coverage/
 coverage-nyc/
 .nyc_output/
 .c8_output/
@@ -20,3 +20,11 @@ coverage-nyc/
 .pnp.*
 .supercov/
 coverage-vitest/
+
+# Java (Maven)
+java/target/
+*.class
+.idea/
+*.iml
+# Java runner output
+Tool Triggering (Synthetic Data)/*/out/

@@ -1,5 +1,4 @@
-﻿# Testable Java corpus — JV_V11_MAVEN_THINJAR_MONO
-#diummy
+# Testable Java corpus — JV_V11_MAVEN_THINJAR_MONO
 
 Grid cell `MVN-THIN-M` of the 24-cell Java grid.
 
@@ -26,7 +25,7 @@ only. See `dataset.json` for the machine-readable description of this branch.
 
 ## Supported tools
 
-19 tools are wired on this branch (one `Tool Triggering (Synthetic Data)/<dir>/` folder
+19 tools are wired on this branch (one `../Tool Triggering (Synthetic Data)/<dir>/` folder
 each). **13 of them run on JDK 11 (host JDK 11); 6 do not.**
 
 That is the measurement, not a defect. A tool that cannot run exits **3**,
@@ -94,9 +93,13 @@ mvn -B test
 - `src/main/java/` (single module)
 
 
+## Layout in this repository
+
+This Java project lives in `java/`; run Maven from that folder. Tool folders are shared with the TypeScript project in `../Tool Triggering (Synthetic Data)/`.
+
 ## Tool entry points
 
-Each tool has `Tool Triggering (Synthetic Data)/<tool>/trigger.yaml` and `Tool Triggering (Synthetic Data)/<tool>/run.sh`. Runners follow the
+Each tool has `../Tool Triggering (Synthetic Data)/<tool>/trigger.yaml` and `../Tool Triggering (Synthetic Data)/<tool>/run.sh`. Runners follow the
 exit-code contract: 0 ran, 1 failed, 3 skipped-cannot-run, 4 not-installed.
 
 ## Planted CVE pins
@@ -111,24 +114,3 @@ exit-code contract: 0 ran, 1 failed, 3 skipped-cannot-run, 4 not-installed.
 
 Deliberately vulnerable versions, so the SCA metrics have known true positives. Do not
 upgrade them.
-
-<!-- dummy PR 2026-11-05 08:07:08 -->
-<!-- dummy PR 2026-11-05 11:11:47 -->
-<!-- dummy PR 2026-11-06 11:14:59 -->
-<!-- dummy PR 2026-11-10 07:58:04 -->
-<!-- dummy PR 2026-11-10 08:24:50 -->
-<!-- dummy PR 2026-11-11 11:09:01 -->
-<!-- dummy PR 2026-11-12 06:55:11 -->
-<!-- dummy PR 2026-11-16 09:11:47 -->
-<!-- dummy PR 2026-11-16 09:59:24 -->
-
-<!-- dummy PR 2026-11-24 18:05:59 -->
-<!-- dummy PR 2026-11-24 17:29:15 -->
-<!-- dummy PR 2026-11-24 23:42:39 -->
-<!-- dummy PR 2026-11-25 09:58:45 -->
-
-#dummy
-
-#dummy
-
-#dummy

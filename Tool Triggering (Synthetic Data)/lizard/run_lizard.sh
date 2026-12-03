@@ -25,6 +25,8 @@ if ! command -v lizard >/dev/null 2>&1; then
 fi
 echo "[lizard] version: $(lizard --version 2>&1 | head -1)"
 lizard -l typescript packages/domain/src --csv > reports/lizard.csv || true
+lizard -l java java/src/main/java --csv > reports/lizard-java.csv || true
+echo "[lizard] java functions counted: $(wc -l < reports/lizard-java.csv)"
 python3 - <<'PY'
 import csv, io, os
 rows = list(csv.reader(open("reports/lizard.csv", encoding="utf-8"))) if os.path.exists("reports/lizard.csv") else []

@@ -107,8 +107,10 @@ let manifestCount = 0;
 for (const dir of toolDirs) {
   const trigRel = `Tool Triggering (Synthetic Data)/${dir}/trigger.yaml`;
   if (!exists(trigRel)) { fail(`Tool Triggering (Synthetic Data)/${dir} has no trigger.yaml`); continue; }
-  manifestCount += 1;
   const t = readTrigger(trigRel);
+  // Java-only folders share this directory; they have their own manifest shape.
+  if (t.language === "java") continue;
+  manifestCount += 1;
 
   if (t.node_version !== dataset.nodeVersion) {
     fail(`${trigRel}: node_version ${t.node_version} != dataset ${dataset.nodeVersion}`);
@@ -181,7 +183,7 @@ ok("every planted fixture named in dataset.json exists on disk");
 // ------------------------------------------------------- 8. no empty packages
 function walk(dir: string): void {
   for (const entry of fs.readdirSync(dir)) {
-    if (["node_modules", ".git", "dist", "build", "reports", ".yarn"].includes(entry)) continue;
+    if (["node_modules", ".git", "dist", "build", "reports", ".yarn", "target"].includes(entry)) continue;
     const full = path.join(dir, entry);
     if (!fs.statSync(full).isDirectory()) continue;
     const kids = fs.readdirSync(full);

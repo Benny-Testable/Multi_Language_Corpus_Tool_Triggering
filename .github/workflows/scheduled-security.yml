@@ -23,4 +23,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm audit --omit=dev --audit-level=high
+      - name: TypeScript dependency audit (planted advisories are reported, not failed)
+        run: npm audit --omit=dev --audit-level=high
+        continue-on-error: true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "11"
+      - name: Java dependency scan
+        uses: anchore/scan-action@v4
+        with:
+          path: "java"
+          fail-build: false

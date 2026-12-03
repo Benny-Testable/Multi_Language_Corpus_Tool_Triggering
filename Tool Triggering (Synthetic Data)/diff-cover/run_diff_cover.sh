@@ -12,13 +12,21 @@ fi
 echo "[diff-cover] version: $(diff-cover --version 2>&1 | head -1)"
 # diff-cover reads LCOV: c8 writes coverage/lcov.info.
 if [ ! -f coverage/lcov.info ]; then bash "Tool Triggering (Synthetic Data)/c8/run_c8.sh" >/dev/null 2>&1 || true; fi
-if [ ! -f coverage/lcov.info ]; then echo "[diff-cover] SKIP -- no coverage/lcov.info (run the c8 runner first)"; exit 0; fi
+if [ ! -f coverage/lcov.info ]; then echo "[diff-cover] SKIP typescript -- no coverage/lcov.info (run the c8 runner first)"; fi
 # The diff to measure: the last commit when there is one; otherwise (a single-commit or shallow checkout) every line of
 # the source tree against git's empty tree, so the tool always has changed lines to measure.
 if git rev-parse --verify -q HEAD~1 >/dev/null 2>&1; then BASE="HEAD~1"; else BASE="4b825dc642cb6eb9a060e54bf8d69288fbee4904"; fi
+if [ -f coverage/lcov.info ]; then
 git diff --no-color "$BASE" HEAD -- "packages/domain/src" > reports/diff-cover.diff || true
 diff-cover coverage/lcov.info --diff-file reports/diff-cover.diff --format json:reports/diff-cover.json || true
 node -e "
   let r; try { r = JSON.parse(require('fs').readFileSync('reports/diff-cover.json', 'utf8')); } catch (e) { console.log('[diff-cover] no JSON report'); process.exit(0); }
   console.log('[diff-cover] changed lines:', r.num_changed_lines, '| measured lines:', r.total_num_lines, '| covered:', r.total_percent_covered + '%');
 "
+fi
+
+# Java: the same tool over the JaCoCo XML that `mvn -B verify` writes (run the jacoco runner first).
+JACOCO_XML="java/target/site/jacoco/jacoco.xml"
+if [ ! -f "$JACOCO_XML" ]; then echo "[diff-cover] SKIP java -- no $JACOCO_XML (run mvn -B verify in java/)"; exit 0; fi
+git diff --no-color "$BASE" HEAD -- "java/src/main/java" > reports/diff-cover-java.diff || true
+diff-cover "$JACOCO_XML" --src-roots java/src/main/java --diff-file reports/diff-cover-java.diff --format json:reports/diff-cover-java.json || true

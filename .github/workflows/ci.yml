@@ -1,19 +1,19 @@
-# CI for branch TS-152.
+# CI for branch TS22_JV11: one job per language (TypeScript, Java).
 #
 # The point of this file: it INVOKES EVERY WIRED TOOL and uploads what they
 # produce. FlintAtlas and WillowBrook ran only `npm install` and `npm test`, so
 # not one of their declared tools was ever executed in CI. Gate G6.
-name: TS-152
+name: TS22_JV11
 
 on:
   push:
-    branches: ["TS-152", "TS_V22_ESBUILD_BUN_MICRO"]
+    branches: ["TS22_JV11"]
   pull_request:
-    branches: ["TS-152", "TS_V22_ESBUILD_BUN_MICRO"]
+    branches: ["TS22_JV11"]
   workflow_dispatch:
 
 jobs:
-  build:
+  typescript:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -123,8 +123,51 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: tool-reports-TS-152
+          name: typescript-tool-reports
           path: |
             reports/
             coverage/
             coverage-nyc/
+
+  java:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: java
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "11"
+      - name: Build and test with coverage (JUnit reports in java/target/surefire-reports/)
+        run: mvn -B verify
+      - name: Lint and static analysis reports
+        run: mvn -B checkstyle:checkstyle pmd:pmd spotbugs:spotbugs
+      - name: Mutation testing
+        run: mvn -B org.pitest:pitest-maven:mutationCoverage
+      - name: Semgrep scan
+        run: pipx run semgrep --config auto --error src/main/java
+      - name: Dependency vulnerability scan (grype)
+        uses: anchore/scan-action@v4
+        with:
+          path: "java"
+          fail-build: false   # the vulnerable pin is planted on purpose; report it, do not fail
+      - name: SBOM (CycloneDX)
+        run: mvn -B org.cyclonedx:cyclonedx-maven-plugin:makeAggregateBom
+      - name: Checksums of the build output
+        run: sha256sum target/*.jar > target/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: java-reports
+          path: java/target/
+
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/dependency-review-action@v4
