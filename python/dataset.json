@@ -1,4 +1,6 @@
 {
+  "role": "sub-dataset",
+  "parentDataset": "../dataset.json",
   "branchId": "PY-146",
   "repository": "python-p312-145-149",
   "language": "Python",

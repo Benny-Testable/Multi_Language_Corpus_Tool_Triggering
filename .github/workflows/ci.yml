@@ -1,4 +1,4 @@
-# CI for the multi-language corpus: one job per language, plus Python lint.
+# CI for the whole application: Java order service + Python pricing service.
 # A skipped tool exits 3; tool_integration.py --run tells an expected skip from a new one.
 name: ci
 
@@ -8,6 +8,59 @@ on:
   workflow_dispatch:
 
 jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0        # PyDriller and dulwich need real history
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "11"
+          cache: maven
+
+      - name: Install uv
+        run: curl -LsSf https://astral.sh/uv/install.sh | sh
+
+      - name: Provide CPython 3.12.11
+        run: |
+          set -euo pipefail
+          uv python install 3.12.11
+          echo "PYTHON=$(uv python find 3.12.11)" >> "$GITHUB_ENV"
+
+      - name: Build both languages
+        run: make build PYTHON="$PYTHON"
+
+      - name: Test both languages and the calls between them
+        run: make test
+
+      - name: Install opengrep and Trivy
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/opengrep/opengrep/main/install.sh | bash
+          echo "$HOME/.opengrep/cli/latest" >> "$GITHUB_PATH"
+          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh \
+            | sh -s -- -b /usr/local/bin
+
+      - name: Cross-file consistency audit
+        working-directory: python
+        run: .venv/bin/python "../Tool-Triggering-Synthetic-Data/python/full_check.py"
+
+      - name: Verify tool wiring
+        working-directory: python
+        run: .venv/bin/python "../Tool-Triggering-Synthetic-Data/python/tool_integration.py" --verify
+
+      - name: Run every wired tool
+        working-directory: python
+        run: PYTHON=.venv/bin/python .venv/bin/python "../Tool-Triggering-Synthetic-Data/python/tool_integration.py" --run
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports-python
+          path: python/reports/
+
   python-lint:
     runs-on: ubuntu-latest
     defaults:
@@ -23,73 +76,3 @@ jobs:
         run: |
           uv python install 3.12.11
           uv run --no-project --python 3.12.11 --with "pylint==4.0.8" python -m pylint --exit-zero --rcfile "../Tool-Triggering-Synthetic-Data/python/pylint/pylintrc" packages/domain/src perf
-
-  python:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: python
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0        # PyDriller and dulwich need real history
-
-      - name: Install uv
-        run: curl -LsSf https://astral.sh/uv/install.sh | sh
-
-      - name: Provide CPython 3.12.11
-        run: |
-          set -euo pipefail
-          uv python install 3.12.11
-          uv python find 3.12 | tee /tmp/pybin
-          "$(cat /tmp/pybin)" -V
-
-      - name: Install
-        run: |
-          "$(cat /tmp/pybin)" -m venv .venv
-          .venv/bin/python -m pip install --upgrade "pip==26.2.1"
-          .venv/bin/python -m pip install -r requirements-runtime.txt -r requirements-dev.txt && .venv/bin/python -m pip install -e .
-
-      - name: Install opengrep and Trivy
-        run: |
-          curl -fsSL https://raw.githubusercontent.com/opengrep/opengrep/main/install.sh | bash
-          echo "$HOME/.opengrep/cli/latest" >> "$GITHUB_PATH"
-          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh \
-            | sh -s -- -b /usr/local/bin
-
-      - name: Test
-        run: .venv/bin/python -m pytest -q
-
-      - name: Cross-file consistency audit
-        run: .venv/bin/python "../Tool-Triggering-Synthetic-Data/python/full_check.py"
-
-      - name: Verify tool wiring
-        run: .venv/bin/python "../Tool-Triggering-Synthetic-Data/python/tool_integration.py" --verify
-
-      - name: Run every wired tool
-        run: PYTHON=.venv/bin/python .venv/bin/python "../Tool-Triggering-Synthetic-Data/python/tool_integration.py" --run
-
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: reports-python
-          path: python/reports/
-
-  java:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: java
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "11"
-          cache: maven
-
-      - name: Build and test
-        run: mvn -B clean package

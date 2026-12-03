@@ -1,0 +1,11 @@
+{
+  "description": "REST contract between the Java order service (caller) and the Python pricing service (callee).",
+  "defaultBaseUrl": "http://127.0.0.1:8765",
+  "endpoint": "POST /quote",
+  "request": {
+    "required": ["tier", "units", "channel", "region", "amount"],
+    "optional": ["promo"]
+  },
+  "response": ["service", "discount_rate", "explanation", "net", "tax", "total"],
+  "errors": {"400": {"fields": ["error"]}}
+}
