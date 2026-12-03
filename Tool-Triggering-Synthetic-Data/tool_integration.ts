@@ -22,7 +22,7 @@ import * as path from "path";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
 const TS_APP = path.join(REPO_ROOT, "apps", "typescript");
-const TOOLS_DIR = path.join(REPO_ROOT, "Tool-Triggering-Synthetic-Data");
+const TOOLS_DIR = path.join(REPO_ROOT, "Tool-Triggering-Synthetic-Data", "typescript");
 
 export const NODE_TARGET = "22";
 export const TYPESCRIPT_VERSION = "5.9.3";
@@ -125,14 +125,20 @@ function verify(): number {
   for (const t of TOOL_WIRING) {
     const folder = path.join(TOOLS_DIR, t.dir);
     if (!fs.existsSync(folder)) {
-      problems.push(`${t.label}: missing folder Tool-Triggering-Synthetic-Data/${t.dir}`);
+      problems.push(`${t.label}: missing folder Tool-Triggering-Synthetic-Data/typescript/${t.dir}`);
       continue;
     }
-    if (!fs.existsSync(path.join(folder, "trigger.yaml"))) {
-      problems.push(`${t.label}: missing Tool-Triggering-Synthetic-Data/${t.dir}/trigger.yaml`);
+    const manifest =
+      fs.existsSync(path.join(folder, "trigger.yaml"))
+        ? "trigger.yaml"
+        : fs.existsSync(path.join(folder, "trigger.typescript.yaml"))
+          ? "trigger.typescript.yaml"
+          : null;
+    if (manifest === null) {
+      problems.push(`${t.label}: missing Tool-Triggering-Synthetic-Data/typescript/${t.dir}/trigger.yaml`);
     }
     if (runnerFor(t.dir) === null) {
-      problems.push(`${t.label}: no runner script in Tool-Triggering-Synthetic-Data/${t.dir}`);
+      problems.push(`${t.label}: no runner script in Tool-Triggering-Synthetic-Data/typescript/${t.dir}`);
     }
   }
   if (problems.length > 0) {

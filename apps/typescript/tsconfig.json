@@ -25,7 +25,7 @@
     "services/*/src/**/*.ts",
     "tests/**/*.ts",
     "vitest.config.ts",
-    "Tool-Triggering-Synthetic-Data/**/*.ts"
+    "Tool-Triggering-Synthetic-Data/typescript/**/*.ts"
   ],
   "exclude": ["node_modules", "dist", "build", "reports"]
 }

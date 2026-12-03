@@ -104,12 +104,20 @@ if (!existsApp(src)) fail(`dataset.json sourceRoot ${src} does not exist`);
 else ok(`sourceRoot ${src} exists`);
 
 // ------------------------------------------------------- 4. trigger manifests
-const toolsDir = path.join(ROOT, "Tool-Triggering-Synthetic-Data");
+const toolsDir = path.join(ROOT, "Tool-Triggering-Synthetic-Data", "typescript");
 const toolDirs = fs.readdirSync(toolsDir).filter((d) => fs.statSync(path.join(toolsDir, d)).isDirectory());
 let manifestCount = 0;
 for (const dir of toolDirs) {
-  const trigRel = `Tool-Triggering-Synthetic-Data/${dir}/trigger.yaml`;
-  if (!existsRoot(trigRel)) { fail(`Tool-Triggering-Synthetic-Data/${dir} has no trigger.yaml`); continue; }
+  const yamlInFolder = fs.existsSync(path.join(toolsDir, dir, "trigger.yaml"))
+    ? "trigger.yaml"
+    : fs.existsSync(path.join(toolsDir, dir, "trigger.typescript.yaml"))
+      ? "trigger.typescript.yaml"
+      : null;
+  if (yamlInFolder === null) {
+    fail(`Tool-Triggering-Synthetic-Data/typescript/${dir} has no trigger manifest`);
+    continue;
+  }
+  const trigRel = `Tool-Triggering-Synthetic-Data/typescript/${dir}/${yamlInFolder}`;
   manifestCount += 1;
   const t = readTriggerFromRoot(trigRel);
 
@@ -133,7 +141,7 @@ for (const dir of toolDirs) {
     if (!existsApp(p) && !existsRoot(p)) fail(`${trigRel}: target_files entry does not resolve -> ${p}`);
   }
   const runners = fs.readdirSync(path.join(toolsDir, dir)).filter((f) => /^run_/.test(f));
-  if (runners.length === 0) fail(`Tool-Triggering-Synthetic-Data/${dir} has a manifest but no runner`);
+  if (runners.length === 0) fail(`Tool-Triggering-Synthetic-Data/typescript/${dir} has a manifest but no runner`);
 }
 ok(`${manifestCount} trigger.yaml manifests parsed, all paths resolve`);
 
@@ -142,7 +150,7 @@ if (manifestCount !== dataset.toolsWired) {
 } else ok(`dataset.json toolsWired matches the manifest count (${manifestCount})`);
 
 // -------------------------------------------------- 5. planted pins vs table
-const plantedTable = readRoot("Tool-Triggering-Synthetic-Data/grype/PLANTED-CVES.md");
+const plantedTable = readRoot("Tool-Triggering-Synthetic-Data/typescript/grype/PLANTED-CVES.md");
 const plantedFromTable = Array.from(plantedTable.matchAll(/^\| `([^`]+)` \| ([0-9][^ |]*) \|/gm))
   .map((m) => `${m[1]}@${m[2]}`);
 if (plantedFromTable.length === 0) fail("PLANTED-CVES.md has no parseable pin table");
@@ -158,7 +166,7 @@ for (const pin of datasetPins) {
 }
 if (plantedFromTable.length > 0) ok(`${plantedFromTable.length} planted pins agree across PLANTED-CVES.md, package.json and dataset.json`);
 
-const pinsTxt = readRoot("Tool-Triggering-Synthetic-Data/grype/planted-pins.txt").trim().split("\n")
+const pinsTxt = readRoot("Tool-Triggering-Synthetic-Data/typescript/grype/planted-pins.txt").trim().split("\n")
   .map((l) => l.trim().split(/\s+/).join("@")).filter(Boolean);
 for (const p of pinsTxt) {
   if (!plantedFromTable.includes(p)) fail(`planted-pins.txt lists ${p} which PLANTED-CVES.md does not`);

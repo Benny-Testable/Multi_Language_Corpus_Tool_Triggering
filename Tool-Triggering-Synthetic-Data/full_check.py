@@ -95,11 +95,11 @@ def rule_interpreter_agreement():
         if want not in pyproject:
             fail("pyproject.toml [project] is missing %s" % want)
 
-    ruff = read("Tool-Triggering-Synthetic-Data/ruff/ruff.toml")
+    ruff = read("Tool-Triggering-Synthetic-Data/python/ruff/ruff.toml")
     if 'target-version = "py%s"' % PY_NODOT not in ruff:
         fail("ruff.toml target-version does not match py%s" % PY_NODOT)
 
-    pylintrc = read("Tool-Triggering-Synthetic-Data/pylint/pylintrc")
+    pylintrc = read("Tool-Triggering-Synthetic-Data/python/pylint/pylintrc")
     if "py-version = %s" % PY not in pylintrc:
         fail("pylintrc py-version does not match %s" % PY)
 
@@ -144,7 +144,7 @@ def rule_pyproject_parses():
 
 def rule_triggers():
     check("trigger manifests")
-    tools_dir = os.path.join(ROOT, "Tool-Triggering-Synthetic-Data")
+    tools_dir = os.path.join(ROOT, "Tool-Triggering-Synthetic-Data", "python")
     dirs = sorted(n for n in os.listdir(tools_dir)
                   if os.path.isdir(os.path.join(tools_dir, n)) and not n.startswith("_"))
     if not dirs:
@@ -153,7 +153,7 @@ def rule_triggers():
         fail("dataset.json toolsWired=%d but Tool-Triggering-Synthetic-Data/ has %d directories"
              % (DATA["toolsWired"], len(dirs)))
     for name in dirs:
-        rel = "Tool-Triggering-Synthetic-Data/%s/trigger.yaml" % name
+        rel = "Tool-Triggering-Synthetic-Data/python/%s/trigger.yaml" % name
         if not exists(rel):
             fail("missing %s" % rel)
             continue
@@ -187,7 +187,7 @@ def rule_status_matches_dataset():
     for name, bucket in (("active", active), ("inactive", dark),
                          ("inactive-silent", silent)):
         for d in sorted(bucket):
-            rel = "Tool-Triggering-Synthetic-Data/%s/trigger.yaml" % d
+            rel = "Tool-Triggering-Synthetic-Data/python/%s/trigger.yaml" % d
             if not exists(rel):
                 fail("dataset.json lists %s in %s but Tool-Triggering-Synthetic-Data/%s/ does not exist"
                      % (d, name, d))
@@ -334,12 +334,12 @@ def rule_readme():
 
 def _tool_docs():
     """Every generated README under Tool-Triggering-Synthetic-Data/, relative to the branch root."""
-    base = os.path.join(ROOT, "Tool-Triggering-Synthetic-Data")
+    base = os.path.join(ROOT, "Tool-Triggering-Synthetic-Data", "python")
     if not os.path.isdir(base):
         return []
     out = []
     for name in sorted(os.listdir(base)):
-        rel = os.path.join("Tool-Triggering-Synthetic-Data", name, "README.md")
+        rel = os.path.join("Tool-Triggering-Synthetic-Data", "python", name, "README.md")
         if os.path.isfile(os.path.join(ROOT, rel)):
             out.append(rel.replace(os.sep, "/"))
     return out
@@ -506,7 +506,7 @@ def rule_branch_identity():
 
 def rule_shell_and_yaml():
     check("shell and yaml parse")
-    for dirpath, dirnames, filenames in os.walk(os.path.join(ROOT, "Tool-Triggering-Synthetic-Data")):
+    for dirpath, dirnames, filenames in os.walk(os.path.join(ROOT, "Tool-Triggering-Synthetic-Data", "python")):
         dirnames[:] = [d for d in dirnames if d != "__pycache__"]
         for name in sorted(filenames):
             full = os.path.join(dirpath, name)

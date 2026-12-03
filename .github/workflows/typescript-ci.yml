@@ -33,92 +33,92 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Verify every tool is wired
-        run: apps/typescript/node_modules/.bin/ts-node "Tool-Triggering-Synthetic-Data/tool_integration.ts" --verify
+        run: apps/typescript/node_modules/.bin/ts-node "Tool-Triggering-Synthetic-Data/typescript/tool_integration.ts" --verify
 
       - name: Cross-file consistency audit
-        run: apps/typescript/node_modules/.bin/ts-node "Tool-Triggering-Synthetic-Data/full_check.ts"
+        run: apps/typescript/node_modules/.bin/ts-node "Tool-Triggering-Synthetic-Data/typescript/full_check.ts"
 
       - name: Type check and emit
-        run: bash "Tool-Triggering-Synthetic-Data/typescript/run_tsc.sh"
+        run: bash "Tool-Triggering-Synthetic-Data/typescript/typescript/run_tsc.sh"
 
       - name: Bundle and run the bundle
-        run: bash "Tool-Triggering-Synthetic-Data/esbuild/run_esbuild.sh"
+        run: bash "Tool-Triggering-Synthetic-Data/typescript/esbuild/run_esbuild.sh"
 
       - name: Tests
-        run: bash "Tool-Triggering-Synthetic-Data/mocha/run_mocha.sh"
+        run: bash "Tool-Triggering-Synthetic-Data/typescript/mocha/run_mocha.sh"
 
       - name: Coverage -- c8 (primary)
-        run: bash "Tool-Triggering-Synthetic-Data/c8/run_c8.sh"
+        run: bash "Tool-Triggering-Synthetic-Data/typescript/c8/run_c8.sh"
 
       - name: Coverage -- nyc + ts-node (cross-check)
-        run: bash "Tool-Triggering-Synthetic-Data/nyc/run_nyc.sh"
+        run: bash "Tool-Triggering-Synthetic-Data/typescript/nyc/run_nyc.sh"
 
       - name: Tests (vitest -- independent second runner)
-        run: bash "Tool-Triggering-Synthetic-Data/vitest/run_vitest.sh"
+        run: bash "Tool-Triggering-Synthetic-Data/typescript/vitest/run_vitest.sh"
 
       - name: Lint
-        run: bash "Tool-Triggering-Synthetic-Data/eslint/run_eslint.sh"
+        run: bash "Tool-Triggering-Synthetic-Data/typescript/eslint/run_eslint.sh"
 
       - name: Lint (biome -- own parser, never loads tsc)
-        run: bash "Tool-Triggering-Synthetic-Data/biome/run_biome.sh"
+        run: bash "Tool-Triggering-Synthetic-Data/typescript/biome/run_biome.sh"
 
       - name: Cognitive complexity
-        run: bash "Tool-Triggering-Synthetic-Data/sonarjs/run_sonarjs.sh"
+        run: bash "Tool-Triggering-Synthetic-Data/typescript/sonarjs/run_sonarjs.sh"
 
       - name: Security rules
-        run: bash "Tool-Triggering-Synthetic-Data/security/run_security.sh"
+        run: bash "Tool-Triggering-Synthetic-Data/typescript/security/run_security.sh"
 
       - name: Duplication
-        run: bash "Tool-Triggering-Synthetic-Data/jscpd/run_jscpd.sh"
+        run: bash "Tool-Triggering-Synthetic-Data/typescript/jscpd/run_jscpd.typescript.sh"
 
       - name: Dead code
         run: |
-          bash "Tool-Triggering-Synthetic-Data/ts-prune/run_ts_prune.sh"
-          bash "Tool-Triggering-Synthetic-Data/knip/run_knip.sh"
-          apps/typescript/node_modules/.bin/ts-node "Tool-Triggering-Synthetic-Data/eslint-scope/run_eslint_scope.ts"
+          bash "Tool-Triggering-Synthetic-Data/typescript/ts-prune/run_ts_prune.sh"
+          bash "Tool-Triggering-Synthetic-Data/typescript/knip/run_knip.sh"
+          apps/typescript/node_modules/.bin/ts-node "Tool-Triggering-Synthetic-Data/typescript/eslint-scope/run_eslint_scope.ts"
 
       - name: Structure
         run: |
-          apps/typescript/node_modules/.bin/ts-node "Tool-Triggering-Synthetic-Data/ts-morph/run_ts_morph.ts"
-          bash "Tool-Triggering-Synthetic-Data/madge/run_madge.sh"
-          bash "Tool-Triggering-Synthetic-Data/dependency-cruiser/run_depcruise.sh"
+          apps/typescript/node_modules/.bin/ts-node "Tool-Triggering-Synthetic-Data/typescript/ts-morph/run_ts_morph.ts"
+          bash "Tool-Triggering-Synthetic-Data/typescript/madge/run_madge.sh"
+          bash "Tool-Triggering-Synthetic-Data/typescript/dependency-cruiser/run_depcruise.sh"
 
       - name: Property-based tests
-        run: bash "Tool-Triggering-Synthetic-Data/fast-check/run_fastcheck.sh"
+        run: bash "Tool-Triggering-Synthetic-Data/typescript/fast-check/run_fastcheck.sh"
 
       - name: Mutation testing
-        run: bash "Tool-Triggering-Synthetic-Data/stryker/run_stryker.sh"
+        run: bash "Tool-Triggering-Synthetic-Data/typescript/stryker/run_stryker.sh"
 
       - name: SBOM and licences
         run: |
-          bash "Tool-Triggering-Synthetic-Data/cdxgen/run_cdxgen.sh"
-          bash "Tool-Triggering-Synthetic-Data/ort/run_ort.sh"
+          bash "Tool-Triggering-Synthetic-Data/typescript/cdxgen/run_cdxgen.sh"
+          bash "Tool-Triggering-Synthetic-Data/typescript/ort/run_ort.sh"
 
       - name: Supply chain
         run: |
-          bash "Tool-Triggering-Synthetic-Data/npm-audit/run_npm_audit.sh"
-          bash "Tool-Triggering-Synthetic-Data/ncu/run_ncu.sh"
-          bash "Tool-Triggering-Synthetic-Data/grype/run_grype.sh"
+          bash "Tool-Triggering-Synthetic-Data/typescript/npm-audit/run_npm_audit.sh"
+          bash "Tool-Triggering-Synthetic-Data/typescript/ncu/run_ncu.sh"
+          bash "Tool-Triggering-Synthetic-Data/typescript/grype/run_grype.sh"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Advisories and upstream metadata
         run: |
-          bash "Tool-Triggering-Synthetic-Data/github-advisories/run_github_advisories.sh"
-          bash "Tool-Triggering-Synthetic-Data/github-api/run_github_api.sh"
+          bash "Tool-Triggering-Synthetic-Data/typescript/github-advisories/run_github_advisories.sh"
+          bash "Tool-Triggering-Synthetic-Data/typescript/github-api/run_github_api.sh"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Observability
-        run: bash "Tool-Triggering-Synthetic-Data/opentelemetry/run_otel.sh"
+        run: bash "Tool-Triggering-Synthetic-Data/typescript/opentelemetry/run_otel.sh"
 
       - name: History mining
-        run: apps/typescript/node_modules/.bin/ts-node "Tool-Triggering-Synthetic-Data/pydriller/run_pydriller.ts"
+        run: apps/typescript/node_modules/.bin/ts-node "Tool-Triggering-Synthetic-Data/typescript/pydriller/run_pydriller.ts"
 
       - name: Complexity (tokeniser cross-check)
         run: |
           python3 -m pip install --quiet lizard
-          bash "Tool-Triggering-Synthetic-Data/lizard/run_lizard.sh"
+          bash "Tool-Triggering-Synthetic-Data/typescript/lizard/run_lizard.typescript.sh"
 
       - name: Upload tool output
         if: always()
