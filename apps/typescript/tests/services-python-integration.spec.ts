@@ -1,13 +1,16 @@
 /**
- * Live integration: requires Python HTTP adapters (apps/python/services/run_python_services.py).
- * Set ORDERLAB_RUN_PYTHON_INTEGRATION=1 and point URLs at the running ports.
+ * Live integration with Python HTTP adapters (apps/python/services/run_python_services.py).
+ * Runs by default under `make test` / CI. Set ORDERLAB_SKIP_PYTHON_INTEGRATION=1 to skip.
+ * Optional legacy opt-in: ORDERLAB_RUN_PYTHON_INTEGRATION=1 (still runs when set).
  */
 import { expect } from "chai";
 import { submit } from "../services/gateway-service/src";
 
-const enabled = process.env.ORDERLAB_RUN_PYTHON_INTEGRATION === "1";
+const skip =
+  process.env.ORDERLAB_SKIP_PYTHON_INTEGRATION === "1" &&
+  process.env.ORDERLAB_RUN_PYTHON_INTEGRATION !== "1";
 
-(enabled ? describe : describe.skip)("TypeScript services -> Python HTTP", function () {
+(skip ? describe.skip : describe)("TypeScript services -> Python HTTP", function () {
   this.timeout(15000);
 
   it("prices a gateway payload through Python", async () => {

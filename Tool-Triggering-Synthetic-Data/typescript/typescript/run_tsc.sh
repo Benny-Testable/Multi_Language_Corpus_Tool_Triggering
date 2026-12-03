@@ -2,6 +2,7 @@
 # TypeScript compiler (tsc) runner -- branch TS-152 (Node 22, bun, Microservices).
 set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+TS_APP="${TS_APP:-$REPO_ROOT/apps/typescript}"
 mkdir -p "$REPO_ROOT/reports"
 cd "$TS_APP"
 mkdir -p reports

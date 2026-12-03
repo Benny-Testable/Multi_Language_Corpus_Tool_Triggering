@@ -27,6 +27,14 @@ function readRoot(rel: string): string { return fs.readFileSync(path.join(ROOT, 
 function existsRoot(rel: string): boolean { return fs.existsSync(path.join(ROOT, rel)); }
 function readJson(rel: string): any { return JSON.parse(readApp(rel)); }
 
+function loadTypeScriptDataset(): any {
+  const doc = JSON.parse(readRoot("dataset.json"));
+  if (doc && typeof doc === "object" && doc.typescript) {
+    return doc.typescript;
+  }
+  return doc;
+}
+
 /** Minimal YAML reader for the flat trigger.yaml shape we emit. */
 function readTriggerFromRoot(rel: string): Record<string, string> {
   const out: Record<string, string> = {};
@@ -42,7 +50,7 @@ function readTriggerFromRoot(rel: string): Record<string, string> {
 }
 
 const pkg = readJson("package.json");
-const dataset = readJson("dataset.json");
+const dataset = loadTypeScriptDataset();
 const nvmrc = readApp(".nvmrc").trim();
 
 // ---------------------------------------------------------------- 1. versions

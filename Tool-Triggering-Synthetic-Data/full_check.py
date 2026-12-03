@@ -49,11 +49,23 @@ def check(name):
 
 
 def _resolve(rel):
+    if rel == "dataset.json":
+        return os.path.join(ROOT, "dataset.json")
     if rel.startswith("Tool-Triggering-Synthetic-Data"):
         return os.path.join(ROOT, rel)
     if rel.startswith(".github/"):
         return os.path.join(ROOT, rel)
+    if rel in ("Makefile",):
+        return os.path.join(ROOT, rel)
     return os.path.join(PY_APP, rel)
+
+
+def _load_python_dataset():
+    with open(os.path.join(ROOT, "dataset.json")) as handle:
+        doc = json.load(handle)
+    if isinstance(doc, dict) and "python" in doc:
+        return doc["python"]
+    return doc
 
 
 def read(rel):
@@ -72,7 +84,7 @@ PY_FULL = read(".python-version").strip()
 PY = ".".join(PY_FULL.split(".")[:2])
 PY_NODOT = PY.replace(".", "")
 
-DATA = json.loads(read("dataset.json"))
+DATA = _load_python_dataset()
 SRC = DATA["sourceRoot"]
 PKG = DATA["package"]
 

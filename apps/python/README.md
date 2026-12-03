@@ -250,7 +250,7 @@ cluster.
 
 ## Machine-readable
 
-[`dataset.json`](dataset.json) carries every branch variable, the full tool
+[`dataset.json`](../../dataset.json) (`python` key) carries every branch variable, the full tool
 status breakdown with the verbatim reason for each dark tool, and the planted
 fixture inventory. It is the answer key: a run is correct when what the tool
 platform reports matches what `dataset.json` says should happen, **including

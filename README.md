@@ -10,7 +10,9 @@ Polyglot monorepo combining the Python (PY-146 / 3.12) and TypeScript (TS-152 / 
 | `apps/typescript/` | TypeScript workspace (domain, services, tests, Bun/npm workspaces) |
 | `Tool-Triggering-Synthetic-Data/` | Shared synthetic tool-triggering runners and manifests |
 | `infra/` | Cloud/Kubernetes/Terraform templates |
-| `.github/workflows/` | `python-ci.yml` and `typescript-ci.yml` |
+| `.github/workflows/` | `ci.yml` (unified Python + TypeScript + integration) |
+| `dataset.json` | Combined corpus metadata (`python` + `typescript` keys) |
+| `Makefile` | `make build`, `make test` |
 
 ## Python app
 
@@ -63,4 +65,15 @@ REST surface (maps to existing Python functions):
 
 TypeScript `@orderkit/domain` is unchanged and still tested on its own; service packages use `@orderkit/clients`.
 
-Live cross-language tests: `ORDERLAB_RUN_PYTHON_INTEGRATION=1 bun test` (with Python adapters running).
+## Root commands
+
+```bash
+make build    # Python venv + pip, Bun install, tsc emit
+make test     # Python HTTP adapters + pytest + mocha (integration on by default)
+```
+
+Set `ORDERLAB_SKIP_PYTHON_INTEGRATION=1` to skip live TS→Python tests. Legacy opt-in `ORDERLAB_RUN_PYTHON_INTEGRATION=1` still forces them on when skip is set.
+
+## Domain packages
+
+TypeScript `@orderkit/domain` is documented in [`apps/typescript/packages/domain/README.md`](apps/typescript/packages/domain/README.md). Runtime pricing uses Python; TS domain remains the Node tool corpus.

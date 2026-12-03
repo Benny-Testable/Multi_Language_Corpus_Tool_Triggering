@@ -92,8 +92,11 @@ WIRING = [
 
 
 def load_dataset():
-    with open(os.path.join(ROOT, "apps", "python", "dataset.json")) as handle:
-        return json.load(handle)
+    with open(os.path.join(ROOT, "dataset.json")) as handle:
+        doc = json.load(handle)
+    if isinstance(doc, dict) and "python" in doc:
+        return doc["python"]
+    return doc
 
 
 def banner():

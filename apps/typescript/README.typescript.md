@@ -58,7 +58,7 @@ real Node 22.23.2 interpreter. None was written from memory.
 
 ### Tools deliberately NOT wired
 
-Skipping these is a finding, not an omission. See [`dataset.json`](dataset.json).
+Skipping these is a finding, not an omission. See root [`dataset.json`](../../dataset.json) (`typescript` key).
 
 | Tool | Reason |
 |---|---|
