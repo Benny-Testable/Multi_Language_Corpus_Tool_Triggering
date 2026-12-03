@@ -4,4 +4,4 @@
  * instrumented nothing and wrote an all-zero, 'Unknown' summary with an empty
  * coverage-final.json. The real settings stay in one place; this file just
  * re-exports them. */
-module.exports = require("./Tool-Triggering-Synthetic-Data/nyc/.nycrc.json");
+module.exports = require("../../Tool-Triggering-Synthetic-Data/typescript/nyc/.nycrc.json");
