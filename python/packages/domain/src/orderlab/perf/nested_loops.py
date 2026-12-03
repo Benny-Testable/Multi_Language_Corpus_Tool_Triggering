@@ -3,6 +3,8 @@
 
 def count_matching_triples(warehouses, shelves, bins, wanted):
     """O(w * s * b): three nested loops over a fabricated inventory grid."""
+    if wanted <= 0:
+        return 0
     matches = 0
     for warehouse in range(warehouses):
         for shelf in range(shelves):

@@ -6,7 +6,7 @@ def build_label_grid(rows, columns):
     grid = []
     for row in range(rows):
         for column in range(columns):
-            cell = [0] * 1024
+            cell = [0] * 2048
             cell.append(row * column)
             grid.append(cell)
     return grid
