@@ -24,6 +24,8 @@
     "packages/contracts/src/**/*.ts",
     "packages/clients/src/**/*.ts",
     "services/*/src/**/*.ts",
+    "performance-fixtures/**/*.ts",
+    "compliance-fixtures/**/*.ts",
     "tests/**/*.ts",
     "vitest.config.ts",
     "Tool-Triggering-Synthetic-Data/typescript/**/*.ts"

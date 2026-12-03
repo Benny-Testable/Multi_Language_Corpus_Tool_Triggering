@@ -8,4 +8,5 @@ paths = [
   '''apps/python/packages/domain/src/orderlab/analysis/sast_fixture\.py''',
   '''apps/typescript/packages/domain/src/analysis/secrets-fixture\.ts''',
   '''apps/typescript/packages/domain/src/analysis/sensitive-data-fixture\.ts''',
+  '''security-fixtures/''',
 ]

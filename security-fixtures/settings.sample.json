@@ -1,0 +1,13 @@
+{
+  "note": "FAKE SAMPLE — not for production",
+  "database": {
+    "password": "example-db-pass-only"
+  },
+  "apiKeys": {
+    "stripeTest": "fake_corpus_stripe_fixture_not_a_real_sk_test_key"
+  },
+  "privateKeySample": {
+    "header": "-----BEGIN FAKE SAMPLE PRIVATE KEY-----",
+    "body": "MIIEFAKEBASE64SAMPLEBODYONLYNOTREAL="
+  }
+}

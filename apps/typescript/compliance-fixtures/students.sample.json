@@ -1,0 +1,18 @@
+[
+  {
+    "fullName": "Ava Example",
+    "email": "ava.example@fake-corpus.edu",
+    "phone": "555-0100",
+    "dateOfBirth": "2011-04-02",
+    "studentId": "STU-9001",
+    "ssnLike": "000-12-3456"
+  },
+  {
+    "fullName": "Ben Sample",
+    "email": "ben.sample@fake-corpus.edu",
+    "phone": "555-0101",
+    "dateOfBirth": "2010-08-19",
+    "studentId": "STU-9002",
+    "ssnLike": "000-98-7654"
+  }
+]
