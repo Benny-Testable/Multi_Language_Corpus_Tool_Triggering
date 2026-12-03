@@ -1,0 +1,26 @@
+[
+  {
+    "student_id": "S-90001",
+    "name": "Testa Student",
+    "email": "testa.student@example.com",
+    "phone": "202-555-0101",
+    "date_of_birth": "2014-03-09",
+    "ssn": "000-12-3456"
+  },
+  {
+    "student_id": "S-90002",
+    "name": "Sample Learner",
+    "email": "sample.learner@example.com",
+    "phone": "202-555-0102",
+    "date_of_birth": "2009-11-21",
+    "ssn": "000-23-4567"
+  },
+  {
+    "student_id": "S-90003",
+    "name": "Demo Pupil",
+    "email": "demo.pupil@example.com",
+    "phone": "202-555-0103",
+    "date_of_birth": "2016-07-02",
+    "ssn": "000-34-5678"
+  }
+]

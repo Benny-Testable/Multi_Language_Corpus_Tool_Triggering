@@ -1,0 +1,4 @@
+student_id,name,email,phone,date_of_birth,ssn
+S-90001,Testa Student,testa.student@example.com,202-555-0101,2014-03-09,000-12-3456
+S-90002,Sample Learner,sample.learner@example.com,202-555-0102,2009-11-21,000-23-4567
+S-90003,Demo Pupil,demo.pupil@example.com,202-555-0103,2016-07-02,000-34-5678
