@@ -1,2 +1,0 @@
-# FAKE SAMPLE for trufflehog git-history metrics only (not a real credential).
-CORPUS_HISTORY_ROTATION_TOKEN=corpus-fake-git-history-7f3a9b2e-sample
