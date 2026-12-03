@@ -27,7 +27,7 @@ only. See `dataset.json` for the machine-readable description of this branch.
 ## Supported tools
 
 19 tools are wired on this branch (one `../Tool-Triggering-Synthetic-Data/java/<dir>/` folder
-each). **13 of them run on JDK 11 (host JDK 11); 6 do not.**
+each). **17 of them run on JDK 11 (host JDK 11); 2 do not.**
 
 That is the measurement, not a defect. A tool that cannot run exits **3**,
 not 0 -- a skip that looks like a pass is the failure mode this corpus
@@ -38,30 +38,30 @@ when a tool can't run on this family.
 
 | Tool | Role | Block |
 |---|---|---|
+| `asm-defuse` | primary | Data Flow Testing |
 | `checkstyle` | primary | Lint / Rule Violations |
 | `ck` | primary | Cyclomatic Complexity |
 | `cpd` | primary | Code Duplication |
+| `custom-def-use` | n/a (in-repo analyser) | Data Flow Testing |
 | `diff-cover` | primary | Coverage Delta |
 | `git-churn` | primary | Code Churn |
 | `grype` | alternative | Dependency Risk (SCA) |
 | `jacoco` | primary | Statement / Branch / Path Coverage |
 | `lizard` | alternative | Cyclomatic Complexity |
+| `nullaway` | primary | All Definition Coverage |
 | `owasp-dependency-check` | primary | Dependency Risk (SCA) |
 | `pit` | primary | Mutation Score |
 | `pmd` | primary | Cognitive Complexity |
 | `pydriller` | alternative | Code Churn |
+| `spoon` | primary | Data Flow Testing |
 | `spotbugs` | primary | Static Vulnerabilities (SAST) |
 
 ### Dark here
 
 | Tool | Role | Block | Why |
 |---|---|---|---|
-| `asm-defuse` | primary | Data Flow Testing | no jar published under a stable coordinate - place one in ../Tool-Triggering-Synthetic-Data/java/asm-defuse/ |
 | `ba-dua` | primary | All Definition Coverage | ba-dua 0.8.0 links JaCoCo 0.8.1, which stops at Java 10 class files |
-| `custom-def-use` | n/a (placeholder) | Data Flow Testing | not a tool - the sheet names no package, version or vendor |
-| `nullaway` | primary | All Definition Coverage | runs as an Error Prone compiler plugin, not a standalone step |
 | `sonar` | primary | Coverage Delta | needs a running SonarQube server; set SONAR_HOST_URL to enable |
-| `spoon` | primary | Data Flow Testing | Spoon 11.5.1 requires JDK 17+; this family runs on JDK 11 |
 
 ## Build
 
