@@ -2,6 +2,9 @@
 
 class FixedClock {
   constructor(date) {
+    if (!(date instanceof Date) || Number.isNaN(date.getTime())) {
+      throw new TypeError('FixedClock requires a valid Date');
+    }
     this._date = date;
   }
   now() {

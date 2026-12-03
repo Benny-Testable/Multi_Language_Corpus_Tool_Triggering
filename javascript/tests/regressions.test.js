@@ -9,3 +9,12 @@ describe('regressions: sanitize', function () {
     assert.strictEqual(out, 'a'.repeat(239));
   });
 });
+
+const { FixedClock } = require('../src/clock');
+
+describe('regressions: clock', function () {
+  it('rejects an invalid date', function () {
+    assert.throws(() => new FixedClock(new Date('nope')), TypeError);
+    assert.throws(() => new FixedClock('2026-03-15'), TypeError);
+  });
+});
