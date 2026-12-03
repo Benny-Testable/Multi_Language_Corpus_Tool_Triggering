@@ -74,11 +74,11 @@
     }
   },
   "entryPoints": {
-    "build": "make build",
-    "test": "make test",
-    "integrationTest": "make test-integration",
-    "serve": "make serve",
-    "audit": "make check",
+    "build": "make -C integration build",
+    "test": "make -C integration test",
+    "integrationTest": "make -C integration test-integration",
+    "serve": "make -C integration serve",
+    "audit": "make -C integration check",
     "ci": ".github/workflows/ci.yml"
   },
   "testDataExpectedFindings": {

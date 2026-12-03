@@ -6,7 +6,7 @@
  * Starts `python/serve.py` as a child process on a free port, then drives it through the
  * JavaScript client in javascript/src. Nothing is stubbed.
  *
- *   node --test integration/            (or `make test-integration`)
+ *   node --test integration/            (or `make -C integration test-integration`)
  *
  * PYTHON selects the interpreter (default: python3, or python on Windows).
  */

@@ -1,7 +1,7 @@
 # One CI workflow for the whole application (Node calls Python).
 #
 # Jobs: python (suite + tool triggers), javascript (suite + tool triggers),
-# integration (root `make build` + JavaScript -> Python round trip), and the weekly
+# integration (`make -C integration build` + JavaScript -> Python round trip), and the weekly
 # security scans (schedule only). The Python notes below describe the python job.
 #
 # Python 3.12.11 is end-of-life, but from 3.8 onward getting it is no longer
@@ -108,7 +108,7 @@ jobs:
       - name: Cross-file consistency audit
         run: node "Tool-Triggering-Synthetic-Data/full_check.js"
 
-  # The whole application: root Makefile builds both languages, then the Node client calls the
+  # The whole application: integration/Makefile builds both languages, then the Node client calls the
   # real Python gateway (integration/js-calls-python.test.js).
   integration:
     if: github.event_name != 'schedule'
@@ -128,13 +128,13 @@ jobs:
           python-version: "3.12"
 
       - name: Install JavaScript dependencies
-        run: make install-js
+        run: make -C integration install-js
 
       - name: Build both languages
-        run: make build PYTHON=python
+        run: make -C integration build PYTHON=python
 
       - name: JavaScript -> Python integration tests
-        run: make test-integration PYTHON=python
+        run: make -C integration test-integration PYTHON=python
 
   secret-scan:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

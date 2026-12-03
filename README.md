@@ -38,16 +38,16 @@ point, one `dataset.json`, one CI workflow, and integration tests that exercise 
 From the repository root:
 
 ```
-make install            # npm ci in javascript/; pip install the pinned sets, then pip install -e python
-make build              # vite build (javascript/) + byte-compile every Python package and service
-make test               # JavaScript suite + Python suite + integration tests
-make test-integration   # only the JavaScript -> Python round trip
-make serve              # start the Python gateway on :8081
-make check              # cross-file consistency audit for both tool-trigger folders
+make -C integration install            # npm ci in javascript/; pip install the pinned sets, then pip install -e python
+make -C integration build              # vite build (javascript/) + byte-compile every Python package and service
+make -C integration test               # JavaScript suite + Python suite + integration tests
+make -C integration test-integration   # only the JavaScript -> Python round trip
+make -C integration serve              # start the Python gateway on :8081
+make -C integration check              # cross-file consistency audit for both tool-trigger folders
 ```
 
-`PYTHON=python3.12 make test` selects the interpreter (the Python project pins CPython 3.12.11).
-Try it by hand: `make serve` in one terminal, then `node javascript/scripts/price-rentals.js`.
+`PYTHON=python3.12 make -C integration test` selects the interpreter (the Python project pins CPython 3.12.11).
+Try it by hand: `make -C integration serve` in one terminal, then `node javascript/scripts/price-rentals.js`.
 
 ### Integration tests
 
@@ -61,9 +61,8 @@ each language: `javascript/tests/pricing-client.test.js` and `python/tests/test_
 
 ```
 .
-├── Makefile                    root build / test / serve / check
 ├── README.md, dataset.json     the application's README and dataset
-├── integration/                JavaScript -> Python integration tests
+├── integration/                Makefile (build / test / serve / check) and the JavaScript -> Python integration tests
 ├── .github/                    ci.yml (one workflow), dependabot.yml
 ├── LICENSE, .gitignore, .editorconfig, renovate.json
 ├── javascript/                 Node project: src/, tests/, scripts/, package.json, infra/
@@ -88,7 +87,7 @@ The platform's analysis does not read any of them.
 ## CI
 
 `.github/workflows/ci.yml` is the only workflow. Jobs: `python` (suite and tool triggers),
-`javascript` (suite and tool triggers), `integration` (root `make build`, then the JavaScript →
+`javascript` (suite and tool triggers), `integration` (`make -C integration build`, then the JavaScript →
 Python tests; runs after the other two), and, on a weekly schedule only, `secret-scan` and
 `dependency-audit`.
 
