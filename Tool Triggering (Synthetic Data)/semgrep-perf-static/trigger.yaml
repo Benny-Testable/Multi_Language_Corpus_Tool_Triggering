@@ -1,0 +1,20 @@
+tool: semgrep-perf-static
+label: "semgrep-perf-static (performance anti-pattern detection)"
+language: typescript
+node_version: "22"
+typescript_version: "5.9.3"
+branch: "TS22_JV11"
+scenario: "2 - Microservices"
+architecture: "Microservices"
+module: "workspace"
+package_manager: "bun"
+bundler: "esbuild"
+project: packages/domain/package.json
+tests: tests/
+tools_project: "Tool Triggering (Synthetic Data)/"
+pinned-version: null  # platform-internal tool
+config: null
+target_files: [packages/domain/src]
+command: "# Platform-internal: semgrep-perf-static runs inside the wb-cpu-worker common analyzer"
+produces: "reports/semgrep-perf-static.json"
+note: "Test data only -- the platform runs semgrep-perf-static internally via the common analyzer."

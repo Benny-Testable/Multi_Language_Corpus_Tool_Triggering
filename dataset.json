@@ -22,7 +22,7 @@
     "packages/*",
     "services/*"
   ],
-  "toolsWired": 53,
+  "toolsWired": 60,
   "bundlerNote": "esbuild 0.28.2 standalone (current major, engines >=18). Transform and linker are both esbuild.",
   "coveragePrimary": "c8",
   "coverageCrossCheck": "nyc + ts-node",
@@ -45,6 +45,6 @@
     ]
   },
   "toolsSkipped": {
-    "_note": "All 29 tools are wired, every one at its current major. Node 22 is an active LTS line, so it is the first runtime in the corpus where no tool is held back by the runtime -- the only ceiling left is madge's TypeScript peer. See TRAPS-NODE22.md."
+    "_note": "All 36 platform TypeScript tools are wired, plus 24 additional tools (total 60 TS manifests). The 7 platform-internal tools (ts-all-defs-uses, ts-condition-probe, ts-path-coverage, typescript-perf-dependency, presidio, semgrep-pii, semgrep-perf-static) have trigger metadata but no run.sh -- the platform runs them from its own worker scripts."
   }
 }

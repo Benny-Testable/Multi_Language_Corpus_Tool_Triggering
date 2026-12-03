@@ -3,7 +3,7 @@ label: "madge"
 language: typescript
 node_version: "22"
 typescript_version: "5.9.3"
-branch: "TS-152"
+branch: "TS22_JV11"
 scenario: "2 - Microservices"
 architecture: "Microservices"
 module: "workspace"

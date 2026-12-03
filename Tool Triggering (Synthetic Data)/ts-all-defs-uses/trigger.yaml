@@ -1,0 +1,20 @@
+tool: ts-all-defs-uses
+label: "ts-all-defs-uses (data flow: all-defs / all-uses)"
+language: typescript
+node_version: "22"
+typescript_version: "5.9.3"
+branch: "TS22_JV11"
+scenario: "2 - Microservices"
+architecture: "Microservices"
+module: "workspace"
+package_manager: "bun"
+bundler: "esbuild"
+project: packages/domain/package.json
+tests: tests/
+tools_project: "Tool Triggering (Synthetic Data)/"
+pinned-version: null  # platform-internal tool
+config: null
+target_files: [packages/domain/src]
+command: "node $WHITEBOX_TOOLS_ROOT/ts_all_defs_uses.mjs packages/domain/src --coverage coverage-nyc"
+produces: "reports/ts-all-defs-uses.json"
+note: "Platform internal tool -- bundled worker script (ts_all_defs_uses.mjs), not an npm package."
