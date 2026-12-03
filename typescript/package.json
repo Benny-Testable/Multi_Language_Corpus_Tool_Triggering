@@ -65,7 +65,7 @@
     "jscpd": "5.0.16",
     "knip": "6.32.2",
     "madge": "8.0.0",
-    "mocha": "11.8.0",
+    "mocha": "12.0.3",
     "npm-check-updates": "23.1.0",
     "nyc": "18.0.0",
     "source-map-support": "0.5.21",
