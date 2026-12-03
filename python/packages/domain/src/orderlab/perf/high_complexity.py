@@ -2,7 +2,7 @@
 
 
 def shipping_class(weight, zone, express, fragile, tier):
-    if weight <= 0:
+    if weight <= 0 or weight > 1000:
         return "invalid"
     if zone == "local":
         if express:

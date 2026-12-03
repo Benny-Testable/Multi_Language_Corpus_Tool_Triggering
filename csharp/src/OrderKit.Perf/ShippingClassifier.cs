@@ -26,6 +26,7 @@ namespace OrderKit.Perf
                 case "apac":
                     if (tier == "gold" || express) return "A-P";
                     else if (weight > 30 && fragile) return "A-HF";
+                    else if (weight > 60) return "A-H";
                     return "A";
                 default:
                     return "other";
