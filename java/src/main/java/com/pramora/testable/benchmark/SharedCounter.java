@@ -10,7 +10,8 @@ public class SharedCounter {
 
     public int addFromThreads(int workers) throws InterruptedException {
         List<Thread> threads = new ArrayList<>();
-        for (int i = 0; i < workers; i++) {
+        int i;
+        for (i = 0; i < workers; i++) {
             Thread thread = new Thread(() -> total++);
             threads.add(thread);
             thread.start();

@@ -15,7 +15,9 @@ public final class OrderLookup {
 
     public static List<String> statuses(PreparedStatement statement, List<String> ids) throws SQLException {
         List<String> found = new ArrayList<>();
-        for (String id : ids) {
+        int i;
+        for (i = 0; i < ids.size(); i++) {
+            String id = ids.get(i);
             statement.setString(1, id);
             try (ResultSet rows = statement.executeQuery()) {
                 if (rows.next()) {

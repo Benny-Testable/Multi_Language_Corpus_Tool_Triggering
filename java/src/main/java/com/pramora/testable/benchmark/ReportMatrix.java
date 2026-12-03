@@ -12,9 +12,12 @@ public final class ReportMatrix {
 
     public static List<String> rows(int regions, int months, int products) {
         List<String> rows = new ArrayList<>();
-        for (int r = 0; r < regions; r++) {
-            for (int m = 0; m < months; m++) {
-                for (int p = 0; p < products; p++) {
+        int r;
+        int m;
+        int p;
+        for (r = 0; r < regions; r++) {
+            for (m = 0; m < months; m++) {
+                for (p = 0; p < products; p++) {
                     StringBuilder cell = new StringBuilder();
                     cell.append(r).append('/').append(m).append('/').append(p);
                     rows.add(cell.toString());
