@@ -34,7 +34,7 @@ complexipy==8.0.0 ; python_version >= "3.8"
 # Opengrep (taint mode)  not a PyPI distribution -- see Tool Triggering (Synthetic Data)/opengrep-taint/
 # Trivy                  not a PyPI distribution -- see Tool Triggering (Synthetic Data)/trivy/
 slipcover==1.1.0 ; python_version >= "3.9"
-mutmut==3.7.0 ; python_version >= "3.10"
+mutmut==3.9.0 ; python_version >= "3.10"
 diff-cover==10.5.1 ; python_version >= "3.10"
 astroid==4.0.4 ; python_version >= "3.10"
 pyan3==2.8.1 ; python_version >= "3.10"
