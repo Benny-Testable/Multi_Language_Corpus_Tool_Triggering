@@ -8,7 +8,6 @@
     "node": ">=22.22 <23"
   },
   "dependencies": {
-    "@orderkit/domain": "*",
     "@orderkit/contracts": "*",
     "@orderkit/order-service": "*"
   },

@@ -136,6 +136,12 @@ python -c "from gateway_service import health; print(health())"
 python -c "from pricing_service import quote; print(quote('gold', 600, 'retail', 'US', 100.0))"
 ```
 
+HTTP adapters for TypeScript integration (stdlib; default ports 18080–18082):
+
+```
+python services/run_python_services.py
+```
+
 
 ## Test
 

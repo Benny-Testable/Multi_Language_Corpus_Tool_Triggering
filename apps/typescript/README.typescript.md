@@ -131,10 +131,10 @@ its own start script. The workspace root lists them under `workspaces`.
 **Documented inter-service call path:**
 
 ```
-http.request -> gateway-service -> order.submitted
-                order-service   -> pricing.quote -> pricing-service
-                pricing-service -> pricing.rate  -> order-service
-                order-service   -> order.priced | order.rejected
+http.request -> gateway-service (TS) -> order.submitted
+                order-service (TS)   -> pricing.quote -> pricing-service (TS) --HTTP--> Python pricing_service
+                order-service (TS)   --HTTP--> Python order_service
+                order-service (TS)   -> order.priced | order.rejected
 ```
 
 This matters because of what the JavaScript corpus got wrong: FlintAtlas's sheet

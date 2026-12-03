@@ -32,6 +32,35 @@ bun install --frozen-lockfile
 bun test
 ```
 
-## Integration note
+## Python ↔ TypeScript service integration
 
-Python and TypeScript are **parallel implementations** of the same evaluation corpus. There is **no runtime Python↔TypeScript service API** in this repository; each language runs and is tested independently.
+Python microservices remain the **source of business logic** (`apps/python/services/*`). TypeScript deployable services under `apps/typescript/services/*` are an **HTTP integration layer** that calls Python REST adapters.
+
+Start the Python HTTP adapters (stdlib, default ports `18080–18082`):
+
+```bash
+python apps/python/services/run_python_services.py
+```
+
+Configure TypeScript (optional env overrides):
+
+| Variable | Default |
+|----------|---------|
+| `ORDERLAB_PYTHON_GATEWAY_URL` | `http://127.0.0.1:18080` |
+| `ORDERLAB_PYTHON_ORDER_URL` | `http://127.0.0.1:18081` |
+| `ORDERLAB_PYTHON_PRICING_URL` | `http://127.0.0.1:18082` |
+
+REST surface (maps to existing Python functions):
+
+| Service | Method | Path | Python handler |
+|---------|--------|------|----------------|
+| gateway | `POST` | `/v1/order-books` | `gateway_service.handle` |
+| gateway | `GET` | `/health` | `gateway_service.health` |
+| order | `POST` | `/v1/orders/price-batch` | `order_service.price_batch` |
+| order | `GET` | `/health` | `order_service.health` |
+| pricing | `POST` | `/v1/quotes` | `pricing_service.quote` |
+| pricing | `GET` | `/health` | `pricing_service.health` |
+
+TypeScript `@orderkit/domain` is unchanged and still tested on its own; service packages use `@orderkit/clients`.
+
+Live cross-language tests: `ORDERLAB_RUN_PYTHON_INTEGRATION=1 bun test` (with Python adapters running).

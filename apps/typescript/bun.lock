@@ -60,6 +60,14 @@
       "name": "@orderkit/contracts",
       "version": "1.0.0",
     },
+    "packages/clients": {
+      "name": "@orderkit/clients",
+      "version": "1.0.0",
+      "dependencies": {
+        "@orderkit/contracts": "workspace:*",
+        "node-fetch": "2.6.0",
+      },
+    },
     "packages/domain": {
       "name": "@orderkit/domain",
       "version": "1.0.0",
@@ -69,7 +77,6 @@
       "version": "1.0.0",
       "dependencies": {
         "@orderkit/contracts": "workspace:*",
-        "@orderkit/domain": "workspace:*",
         "@orderkit/order-service": "workspace:*",
       },
     },
@@ -77,8 +84,8 @@
       "name": "@orderkit/order-service",
       "version": "1.0.0",
       "dependencies": {
+        "@orderkit/clients": "workspace:*",
         "@orderkit/contracts": "workspace:*",
-        "@orderkit/domain": "workspace:*",
         "@orderkit/pricing-service": "workspace:*",
       },
     },
@@ -86,8 +93,8 @@
       "name": "@orderkit/pricing-service",
       "version": "1.0.0",
       "dependencies": {
+        "@orderkit/clients": "workspace:*",
         "@orderkit/contracts": "workspace:*",
-        "@orderkit/domain": "workspace:*",
       },
     },
   },
@@ -464,6 +471,7 @@
 
     "@opentelemetry/semantic-conventions": ["@opentelemetry/semantic-conventions@1.43.0", "", {}, "sha512-eSYWTm620tTk45EKSedaUL8MFYI8hW164hIXsgIHyxu3VobUB3fFCu5t0hQby6OoWRPsG1KkKUG2M5UadiLiVg=="],
 
+    "@orderkit/clients": ["@orderkit/clients@workspace:packages/clients"],
     "@orderkit/contracts": ["@orderkit/contracts@workspace:packages/contracts"],
 
     "@orderkit/domain": ["@orderkit/domain@workspace:packages/domain"],

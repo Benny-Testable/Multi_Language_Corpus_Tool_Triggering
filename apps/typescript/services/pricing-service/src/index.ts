@@ -1,11 +1,11 @@
 /**
- * pricing-service -- owns the rate rules.
+ * pricing-service -- HTTP integration layer to the Python pricing microservice.
  *
- * Deployable unit 3 of 3. A leaf service: it consumes pricing.quote and calls
- * no other service.
+ * Deployable unit 3 of 3. TypeScript no longer implements rate rules locally;
+ * it forwards pricing.quote to Python `pricing_service.quote` over REST.
  */
 import type { ServiceDescriptor } from "@orderkit/contracts";
-import { effectiveRate } from "@orderkit/domain";
+import { quoteDiscountRate } from "@orderkit/clients";
 
 export const DESCRIPTOR: ServiceDescriptor = {
   name: "pricing-service",
@@ -13,11 +13,20 @@ export const DESCRIPTOR: ServiceDescriptor = {
   produces: ["pricing.rate"],
 };
 
-export function quoteRate(tier: string, units: number): number {
-  return effectiveRate(tier as Parameters<typeof effectiveRate>[0], units);
+/** pricing-service -> Python pricing_service (HTTP POST /v1/quotes). */
+export async function quoteRate(tier: string, units: number, amount = 100): Promise<number> {
+  return quoteDiscountRate(tier, units, amount);
 }
 
 /* istanbul ignore next */
 if (require.main === module) {
-  process.stdout.write(JSON.stringify({ gold500: quoteRate("gold", 500) }, null, 2) + "\n");
+  quoteRate("gold", 500)
+    .then((gold500) => {
+      process.stdout.write(JSON.stringify({ gold500 }, null, 2) + "\n");
+    })
+    .catch((error: unknown) => {
+      const message = error instanceof Error ? error.message : String(error);
+      process.stderr.write(message + "\n");
+      process.exitCode = 1;
+    });
 }
