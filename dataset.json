@@ -49,20 +49,20 @@
       "semgrepFindings": 9,
       "locations": [
         {
-          "file": "typescript/packages/domain/src/performance/order-lookup.ts",
+          "file": "typescript/packages/domain/src/perf/order-lookup.ts",
           "rules": [
             "ts-fetch-in-for-await"
           ]
         },
         {
-          "file": "typescript/packages/domain/src/performance/report-matrix.ts",
+          "file": "typescript/packages/domain/src/perf/report-matrix.ts",
           "rules": [
             "ts-triple-for",
             "ts-push-nested-loop"
           ]
         },
         {
-          "file": "typescript/packages/domain/src/performance/shared-totals.ts",
+          "file": "typescript/packages/domain/src/perf/shared-totals.ts",
           "rules": [
             "ts-shared-mutation-async"
           ]
@@ -88,13 +88,13 @@
         }
       ],
       "highComplexity": [
-        "typescript/packages/domain/src/performance/shipping-classifier.ts",
+        "typescript/packages/domain/src/perf/shipping-classifier.ts",
         "java/src/main/java/com/pramora/testable/benchmark/ShippingClassifier.java"
       ],
       "circularDependencies": [
         [
-          "typescript/packages/domain/src/performance/cycle-invoice.ts",
-          "typescript/packages/domain/src/performance/cycle-ledger.ts"
+          "typescript/packages/domain/src/perf/cycle-invoice.ts",
+          "typescript/packages/domain/src/perf/cycle-ledger.ts"
         ],
         [
           "java/src/main/java/com/pramora/testable/benchmark/invoice/InvoiceLabel.java",
