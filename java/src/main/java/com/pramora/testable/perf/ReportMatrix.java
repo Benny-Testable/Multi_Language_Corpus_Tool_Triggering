@@ -1,4 +1,4 @@
-package com.pramora.testable.benchmark;
+package com.pramora.testable.perf;
 
 import java.time.Duration;
 import java.util.ArrayList;

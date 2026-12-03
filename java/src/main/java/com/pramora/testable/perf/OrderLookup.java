@@ -1,4 +1,4 @@
-package com.pramora.testable.benchmark;
+package com.pramora.testable.perf;
 
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

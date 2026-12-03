@@ -68,20 +68,20 @@
           ]
         },
         {
-          "file": "java/src/main/java/com/pramora/testable/benchmark/OrderLookup.java",
+          "file": "java/src/main/java/com/pramora/testable/perf/OrderLookup.java",
           "rules": [
             "java-db-in-for"
           ]
         },
         {
-          "file": "java/src/main/java/com/pramora/testable/benchmark/ReportMatrix.java",
+          "file": "java/src/main/java/com/pramora/testable/perf/ReportMatrix.java",
           "rules": [
             "java-triple-for",
             "java-new-in-double-loop"
           ]
         },
         {
-          "file": "java/src/main/java/com/pramora/testable/benchmark/SharedCounter.java",
+          "file": "java/src/main/java/com/pramora/testable/perf/SharedCounter.java",
           "rules": [
             "java-thread-loop"
           ]
@@ -89,7 +89,7 @@
       ],
       "highComplexity": [
         "typescript/packages/domain/src/perf/shipping-classifier.ts",
-        "java/src/main/java/com/pramora/testable/benchmark/ShippingClassifier.java"
+        "java/src/main/java/com/pramora/testable/perf/ShippingClassifier.java"
       ],
       "circularDependencies": [
         [
@@ -97,8 +97,8 @@
           "typescript/packages/domain/src/perf/cycle-ledger.ts"
         ],
         [
-          "java/src/main/java/com/pramora/testable/benchmark/invoice/InvoiceLabel.java",
-          "java/src/main/java/com/pramora/testable/benchmark/ledger/LedgerLabel.java"
+          "java/src/main/java/com/pramora/testable/perf/invoice/InvoiceLabel.java",
+          "java/src/main/java/com/pramora/testable/perf/ledger/LedgerLabel.java"
         ]
       ]
     },
