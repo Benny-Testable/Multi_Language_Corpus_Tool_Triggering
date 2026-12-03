@@ -48,6 +48,19 @@ cd typescript && npm start
 curl -X POST localhost:3000/orders -d '{"id":"ORD-1","channel":"retail","tier":"gold","lines":[{"sku":"SKU-A","quantity":4,"unitPrice":25}]}'
 ```
 
+## Planted test data
+
+These files are deliberately flawed so the platform's tools have something to find. All secrets and student records are fake. Do not fix or deploy them.
+
+| Area | Where |
+|---|---|
+| Performance anti-patterns | `typescript/packages/domain/src/perf/`, `java/src/main/java/com/pramora/testable/perf/` |
+| Fake secrets | `security-fixtures/` (`.secrets.baseline` approves only some) |
+| Insecure infrastructure | `infra/security-fixtures/` |
+| Student PII and logging | `typescript/compliance-fixtures/`, `java/compliance-fixtures/` |
+
+The expected findings are listed under `expectedFindings` in [`dataset.json`](dataset.json).
+
 ## Project layout
 
 ```
