@@ -1,47 +1,68 @@
-# Python + C# combined tool-triggering repository
+# Python + C# order-pricing app (one project, two languages)
 
-One repository, two independent projects. Each language lives in its own folder with its own
-manifest, build files, tests, README and its own `Tool-Triggering-Synthetic-Data` folder, so the
-platform finds each language's project root without ambiguity.
+**OrderKit (C# / .NET 8)** is the order domain and client. It calls the **pricing-service
+(Python 3.12)** over HTTP to get the tier/volume/promo discount and the channel/region tax of an
+order. The two languages are one working app, built and tested from the repository root.
 
-| Folder | Language | Manifest | Origin |
-|---|---|---|---|
-| `python/` | Python 3.12 (setuptools, pip, microservices) | `python/pyproject.toml` | `python-corpus-testing-` branch `PY_V312_SETUPTOOLS_PIP_MICRO_130_METRICS` |
-| `csharp/` | C# on .NET 8 (SDK MSBuild, Central Package Management, microservices) | `csharp/OrderKit.sln` | `pure-csharp` branch `CS_VNET8_SDKMSBUILD_CPM_MICRO_130_METRICS` |
+## Architecture
 
-## Structure at a glance
+```
+ C# OrderKit (csharp/)                              Python pricing-service (python/)
+ ┌───────────────────────────┐   POST /quote (JSON)  ┌────────────────────────────────┐
+ │ Order, OrderLine, ...     │ ────────────────────▶ │ pricing_service.server         │
+ │ PythonPricingClient       │ ◀──────────────────── │  -> PricingRules + TaxTable    │
+ │ (Services/OrderKit.Pricing)│   quote JSON          │    (packages/domain/orderlab)  │
+ └───────────────────────────┘   GET /health          └────────────────────────────────┘
+                  contract: contracts/pricing-quote.schema.json
+```
+
+- **Who calls whom:** C# → Python, over HTTP. `PythonPricingClient.QuoteAsync(order, channel, region, promo)`
+  (`csharp/src/Services/OrderKit.Pricing/PythonPricingClient.cs`) sends tier, units, channel, region and
+  subtotal; the Python service (`python/services/pricing_service/src/pricing_service/server.py`) answers
+  with discount rate, net, tax and total. OrderKit tier `platinum` maps to Python `gold`.
+- **Contract:** `contracts/pricing-quote.schema.json` (request and response fields). Both test suites check it.
+- **Start the service by hand:** `make serve-pricing` (port 8081) or `python python/serve_pricing.py [port]`.
+
+## Build and test
+
+```
+make build   # python venv + pinned deps + editable install, then dotnet restore/build of OrderKit.sln
+make test    # pytest (python/), then dotnet test (csharp/)
+```
+
+`make test` includes the cross-language tests:
+
+| Test | What it exercises |
+|---|---|
+| `csharp/tests/OrderKit.Tests/PythonPricingIntegrationTests.cs` | Spawns the real Python service as a subprocess and calls it through `PythonPricingClient` (gold/platinum tier, promo stacking, 422 error path) |
+| `python/tests/test_pricing_http_integration.py` | Runs the real HTTP server and checks the response against the shared contract, plus 400/422 error paths |
+
+The C# integration tests find Python through the `PYTHON` variable (the Makefile points it at the venv);
+`REQUIRE_PYTHON=1` makes them fail instead of skip when Python is missing.
+
+Requirements: Python 3.12, .NET SDK 8 (`csharp/global.json`), GNU make.
+
+## Layout
 
 ```
 .
-├── README.md, dataset.json, .gitignore, .editorconfig, LICENSE
-├── .github/
-│   ├── dependabot.yml                          nuget /csharp, pip /python, actions /
-│   └── workflows/ci.yml                        job "python" and job "csharp"
-├── python/    pyproject.toml, requirements*, packages/, services/, tests/, infra/,
-│              Tool-Triggering-Synthetic-Data/<tool>/, dataset.json
-└── csharp/    OrderKit.sln, Directory.*.props, global.json, src/, tests/, infra/, .testable/,
-               Tool-Triggering-Synthetic-Data/<tool>/, dataset.json
+├── Makefile, README.md, dataset.json, contracts/
+├── .github/workflows/ci.yml        one workflow: builds and tests both languages, then runs the tool audits
+├── python/    pyproject.toml, packages/, services/, tests/, infra/, Tool-Triggering-Synthetic-Data/
+└── csharp/    OrderKit.sln, src/, tests/, infra/, Tool-Triggering-Synthetic-Data/
 ```
 
-## Layout rules this repository follows
+Each language keeps its own folder and its own planted tool triggers and version pins
+(Python 3.12 pins in `python/`, .NET 8 / planted NuGet CVEs in `csharp/`).
 
-- Exactly one language folder per language at the top level; the root has no language manifest.
-- No vendored libraries and no minified files, so scanners cannot produce huge outputs from them.
-- Workflows and dependency monitoring live at the root (`.github/`) and point into each folder.
+## Datasets
+
+`dataset.json` at the root is the one dataset for the repository: it covers both languages and the
+integration. `python/dataset.json` and `csharp/dataset.json` are **sub-datasets** (per-language
+tool maps) that the language tool runners read; they are not separate projects.
+
+## Notes
+
+- The `Tool-Triggering-Synthetic-Data` folder name has no spaces or parentheses; audit scripts and
+  ToolRunner reference it by this exact name.
 - The C# tool runner is not vendored: CI checks it out separately and runs it with `REPO_ROOT=csharp`.
-
-## Which `dataset.json` is which
-
-| File | Role |
-|---|---|
-| `dataset.json` (root) | Index only: lists the two projects and points to the files below. No test data. |
-| `python/dataset.json` | The Python data map: branch variables and expected tool results. |
-| `csharp/dataset.json` | The C# data map. Read by ToolRunner through `REPO_ROOT=csharp`. |
-
-The platform's analysis does not read any of them.
-
-## Known limits
-
-- The two projects do not call each other; this is two independent projects side by side, not an
-  integrated application.
-- The `Tool-Triggering-Synthetic-Data` folder name is spelled without spaces or parentheses; the audit scripts and ToolRunner reference it by this exact name.

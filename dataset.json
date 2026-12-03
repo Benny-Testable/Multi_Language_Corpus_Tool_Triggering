@@ -1,30 +1,48 @@
 {
   "repository": "csharp-python-combo-tool-triggering",
-  "layout": "one folder per language; each folder is a self-contained project",
-  "datasetPolicy": {
-    "thisFile": "Index only. Lists the projects and where each one data lives. Holds no branch variables and no expected tool results; do not read it as test data.",
-    "authoritativePerLanguage": {
-      "python": "python/dataset.json",
-      "csharp": "csharp/dataset.json"
-    },
-    "rule": "Each language expected results and branch variables are read ONLY from that language folder dataset.json (Python by its full_check/tool_integration scripts, C# by ToolRunner with REPO_ROOT=csharp). The platform analysis does not read dataset.json."
+  "branch": "PY_V312_CS_V8",
+  "layout": "ONE project, two languages: C# OrderKit calls the Python pricing-service over HTTP",
+  "role": "root dataset: covers both languages and the integration",
+  "build": {
+    "entry": "Makefile",
+    "build": "make build (python venv + dotnet build)",
+    "test": "make test (pytest + dotnet test)"
   },
-  "projects": [
-    {
-      "language": "Python",
+  "ci": ".github/workflows/ci.yml",
+  "integration": {
+    "direction": "C# -> Python",
+    "transport": "HTTP, JSON (POST /quote, GET /health)",
+    "contract": "contracts/pricing-quote.schema.json",
+    "caller": "csharp/src/Services/OrderKit.Pricing/PythonPricingClient.cs",
+    "callee": "python/services/pricing_service/src/pricing_service/server.py",
+    "launcher": "python/serve_pricing.py",
+    "integrationTests": [
+      "csharp/tests/OrderKit.Tests/PythonPricingIntegrationTests.cs",
+      "python/tests/test_pricing_http_integration.py"
+    ]
+  },
+  "languages": {
+    "python": {
       "folder": "python",
-      "manifest": "python/pyproject.toml",
-      "dataset": "python/dataset.json",
-      "toolFolder": "python/Tool-Triggering-Synthetic-Data",
-      "ci": ".github/workflows/ci.yml (job: python)"
+      "version": "3.12",
+      "verified": "3.12.11",
+      "buildBackend": "setuptools",
+      "packageManager": "pip",
+      "architecture": "Microservices",
+      "subDataset": "python/dataset.json"
     },
-    {
-      "language": "C#",
+    "csharp": {
       "folder": "csharp",
-      "manifest": "csharp/OrderKit.sln",
-      "dataset": "csharp/dataset.json",
-      "toolFolder": "csharp/Tool-Triggering-Synthetic-Data",
-      "ci": ".github/workflows/ci.yml (job: csharp)"
+      "targetFramework": "net8.0",
+      "netLabel": ".NET 8",
+      "languageVersion": "12.0",
+      "sdkPin": "8.0.130",
+      "subDataset": "csharp/dataset.json"
     }
-  ]
+  },
+  "subDatasets": {
+    "python/dataset.json": "SUB-DATASET: Python branch variables and expected tool results. Read by python/Tool-Triggering-Synthetic-Data scripts.",
+    "csharp/dataset.json": "SUB-DATASET: C# branch variables and expected tool results. Read by ToolRunner with REPO_ROOT=csharp."
+  },
+  "note": "Per-language tool folders (Tool-Triggering-Synthetic-Data) and planted triggers/version pins are unchanged."
 }

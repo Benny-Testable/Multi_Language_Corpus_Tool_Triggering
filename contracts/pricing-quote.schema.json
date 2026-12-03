@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OrderKit (C#) <-> pricing-service (Python) quote contract",
+  "description": "POST /quote. C# PythonPricingClient sends `request`, python pricing_service.server returns `response`.",
+  "request": {
+    "required": ["tier", "units", "channel", "region", "amount"],
+    "properties": {
+      "tier": "standard | silver | gold",
+      "units": "integer, total units on the order",
+      "channel": "retail | wholesale | marketplace",
+      "region": "US | EU | APAC",
+      "amount": "number, order subtotal in currency units",
+      "promo": "optional promo code"
+    }
+  },
+  "response": {
+    "required": ["service", "discount_rate", "explanation", "net", "tax", "total"]
+  }
+}
