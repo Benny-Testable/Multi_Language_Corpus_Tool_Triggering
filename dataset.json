@@ -223,8 +223,7 @@
       {
         "category": "audited baseline entries",
         "files": [
-          "javascript/security-fixtures/.secrets.baseline",
-          "python/security-fixtures/.secrets.baseline"
+          ".secrets.baseline"
         ],
         "expected": "entries marked is_secret false are reported as audited, not as findings",
         "tools": [
