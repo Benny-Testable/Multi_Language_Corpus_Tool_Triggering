@@ -26,6 +26,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "11"
+          cache: maven
       - run: make build
       - run: make test
 
@@ -157,6 +158,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "11"
+          cache: maven
       - name: Build and test with coverage (JUnit reports in java/target/surefire-reports/)
         run: mvn -B verify
       - name: Lint and static analysis reports
