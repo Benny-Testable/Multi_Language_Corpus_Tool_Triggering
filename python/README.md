@@ -141,7 +141,7 @@ python -c "from pricing_service import quote; print(quote('gold', 600, 'retail',
 
 ```
 python -m pytest -q   # pytest 9.1.1
-python "../Tool Triggering (Synthetic Data)/python/full_check.py"   # cross-file consistency audit
+python "../Tool-Triggering-Synthetic-Data/python/full_check.py"   # cross-file consistency audit
 ```
 
 pytest is pinned at 9.1.1, which is its current latest
@@ -154,7 +154,7 @@ branch.
 
 ```
 python-corpus/  (PY_V312_SETUPTOOLS_PIP_MICRO)
-|-- ../Tool Triggering (Synthetic Data)/python/  (76 files)
+|-- ../Tool-Triggering-Synthetic-Data/python/  (76 files)
 |-- .editorconfig
 |-- .gitignore
 |-- .python-version
@@ -191,9 +191,9 @@ floor, its measured status on this interpreter and what a working run should
 find. Run one tool directly, or all of them:
 
 ```
-bash "../Tool Triggering (Synthetic Data)/python/radon/run_radon.sh"
-python "../Tool Triggering (Synthetic Data)/python/tool_integration.py" --run
-python "../Tool Triggering (Synthetic Data)/python/tool_integration.py" --verify
+bash "../Tool-Triggering-Synthetic-Data/python/radon/run_radon.sh"
+python "../Tool-Triggering-Synthetic-Data/python/tool_integration.py" --run
+python "../Tool-Triggering-Synthetic-Data/python/tool_integration.py" --verify
 ```
 
 `--run` distinguishes three outcomes: a tool that ran, a tool that skipped for

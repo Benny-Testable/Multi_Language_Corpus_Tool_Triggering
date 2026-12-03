@@ -4,8 +4,8 @@ Java 11 and Python 3.12 white-box tool-evaluation fixtures in one repository.
 
 | Language | Build | Architecture | Source | Tool folders |
 |---|---|---|---|---|
-| Java 11 | Maven, thin JAR | Monolith | [`java/`](java/) | `Tool Triggering (Synthetic Data)/java/` (19) |
-| Python 3.12.11 | setuptools, pip | Microservices | [`python/`](python/) | `Tool Triggering (Synthetic Data)/python/` (29) |
+| Java 11 | Maven, thin JAR | Monolith | [`java/`](java/) | `Tool-Triggering-Synthetic-Data/java/` (19) |
+| Python 3.12.11 | setuptools, pip | Microservices | [`python/`](python/) | `Tool-Triggering-Synthetic-Data/python/` (29) |
 
 Branch: `PY_V312_JV11` (Python 3.12, Java 11).
 
@@ -16,7 +16,7 @@ Branch: `PY_V312_JV11` (Python 3.12, Java 11).
 java/                               pom.xml, src/
 python/                             pyproject.toml, requirements, packages/, services/, tests/, perf/
 infra/                              Terraform, CloudFormation and Kubernetes fixtures
-Tool Triggering (Synthetic Data)/   java/<tool>/ and python/<tool>/
+Tool-Triggering-Synthetic-Data/   java/<tool>/ and python/<tool>/
 ```
 
 ## Build and test
@@ -31,8 +31,8 @@ cd python && python -m pip install -r requirements-runtime.txt -r requirements-d
 ## Run tools
 
 ```
-cd python && python "../Tool Triggering (Synthetic Data)/python/tool_integration.py" --run
-cd java   && bash "../Tool Triggering (Synthetic Data)/java/pmd/run.sh"
+cd python && python "../Tool-Triggering-Synthetic-Data/python/tool_integration.py" --run
+cd java   && bash "../Tool-Triggering-Synthetic-Data/java/pmd/run.sh"
 ```
 
 ## Details

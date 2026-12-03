@@ -34,4 +34,4 @@ lib/
 *.iml
 
 # Java runner output
-Tool Triggering (Synthetic Data)/java/*/out/
+Tool-Triggering-Synthetic-Data/java/*/out/

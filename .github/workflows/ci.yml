@@ -22,7 +22,7 @@ jobs:
       - name: Run pylint
         run: |
           uv python install 3.12.11
-          uv run --no-project --python 3.12.11 --with "pylint==4.0.8" python -m pylint --exit-zero --rcfile "../Tool Triggering (Synthetic Data)/python/pylint/pylintrc" packages/domain/src perf
+          uv run --no-project --python 3.12.11 --with "pylint==4.0.8" python -m pylint --exit-zero --rcfile "../Tool-Triggering-Synthetic-Data/python/pylint/pylintrc" packages/domain/src perf
 
   python:
     runs-on: ubuntu-latest
@@ -61,13 +61,13 @@ jobs:
         run: .venv/bin/python -m pytest -q
 
       - name: Cross-file consistency audit
-        run: .venv/bin/python "../Tool Triggering (Synthetic Data)/python/full_check.py"
+        run: .venv/bin/python "../Tool-Triggering-Synthetic-Data/python/full_check.py"
 
       - name: Verify tool wiring
-        run: .venv/bin/python "../Tool Triggering (Synthetic Data)/python/tool_integration.py" --verify
+        run: .venv/bin/python "../Tool-Triggering-Synthetic-Data/python/tool_integration.py" --verify
 
       - name: Run every wired tool
-        run: PYTHON=.venv/bin/python .venv/bin/python "../Tool Triggering (Synthetic Data)/python/tool_integration.py" --run
+        run: PYTHON=.venv/bin/python .venv/bin/python "../Tool-Triggering-Synthetic-Data/python/tool_integration.py" --run
 
       - uses: actions/upload-artifact@v4
         if: always()
