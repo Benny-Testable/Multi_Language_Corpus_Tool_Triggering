@@ -13,7 +13,7 @@ This combined repository exposes **six project roots** that senior review treats
 
 ## CI (every push / PR)
 
-The unified workflow **`.github/workflows/ci.yml`** runs **gitleaks** on the **full repository** after checkout (with `.gitleaks.toml` allowlisting planted analysis fixtures). That single scan covers all six project roots above.
+The unified workflow **`.github/workflows/ci.yml`** runs **gitleaks** on the **full repository** after checkout (default rules; no repo-specific allowlist). That single scan covers all six project roots above.
 
 ## Scheduled (weekly history)
 
@@ -30,4 +30,4 @@ pre-commit run --all-files
 
 ## Planted secrets
 
-Fake credentials in `secrets-fixture.ts`, `sast_fixture.py`, and related analysis files are **intentional** tool targets. They are allowlisted in `.gitleaks.toml` only where the corpus requires them to remain detectable by local tools without blocking CI on fake values.
+Fake credentials in `secrets-fixture.ts`, `sast_fixture.py`, `security-fixtures/`, and related analysis files are **intentional** tool targets. Push/PR **gitleaks** is expected to report them unless removed or relocated; use local tooling and baselines (`detect-secrets`, trufflehog) where partial allowlisting is still required for development.

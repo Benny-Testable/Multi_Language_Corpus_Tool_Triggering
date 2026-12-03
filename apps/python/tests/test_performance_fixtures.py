@@ -1,10 +1,10 @@
-"""Partial unit tests for apps/python/performance-fixtures (not full coverage)."""
+"""Partial unit tests for apps/python/perf (not full coverage)."""
 import os
 import sys
 
 import pytest
 
-FIXTURES = os.path.join(os.path.dirname(os.path.dirname(__file__)), "performance-fixtures")
+FIXTURES = os.path.join(os.path.dirname(os.path.dirname(__file__)), "perf")
 if FIXTURES not in sys.path:
     sys.path.insert(0, FIXTURES)
 
