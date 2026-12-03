@@ -2,6 +2,7 @@
   "branchId": "PY_V312_TS_V22",
   "repository": "Combinationlanguage_corpus_tool",
   "description": "Combined Python (PY-146) and TypeScript (TS-152) tool-evaluation corpus on one branch.",
+  "corpusToolsWired": 60,
   "integration": {
     "typescriptCallsPythonOverHttp": true,
     "pythonAdapterScript": "apps/python/services/run_python_services.py",
@@ -376,7 +377,9 @@
       "packages/*",
       "services/*"
     ],
-    "toolsWired": 53,
+    "toolsWired": 31,
+    "toolsArchived": 22,
+    "toolsArchivedNote": "Optional/redundant TypeScript runners moved under Tool-Triggering-Synthetic-Data/archive/typescript-optional/ to cap wired tasks at 60 corpus-wide (29 Python + 31 TypeScript).",
     "bundlerNote": "esbuild 0.28.2 standalone (current major, engines >=18). Transform and linker are both esbuild.",
     "coveragePrimary": "c8",
     "coverageCrossCheck": "nyc + ts-node",
@@ -399,7 +402,7 @@
       ]
     },
     "toolsSkipped": {
-      "_note": "All 29 tools are wired, every one at its current major. Node 22 is an active LTS line, so it is the first runtime in the corpus where no tool is held back by the runtime -- the only ceiling left is madge's TypeScript peer. See TRAPS-NODE22.md."
+      "_note": "31 TypeScript tools are wired in Tool-Triggering-Synthetic-Data/typescript/ (60 corpus-wide with Python). Twenty-two optional runners live under archive/typescript-optional/. See TRAPS-NODE22.md."
     }
   }
 }
