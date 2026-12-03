@@ -24,3 +24,14 @@ htmlcov/
 reports/
 *.log
 .DS_Store
+
+# Java
+target/
+lib/
+.gradle/
+*.class
+.idea/
+*.iml
+
+# Java runner output
+Tool Triggering (Synthetic Data)/java/*/out/

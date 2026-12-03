@@ -1,19 +1,6 @@
-# CI for PY-146.
-#
-# Python 3.12.11 is end-of-life, but from 3.8 onward getting it is no longer
-# an ordeal: python-build-standalone covers the version, so `uv python install`
-# yields a working interpreter in seconds.
-#
-# The 3.6 and 3.7 families of this corpus cannot do that -- their CI pulls a
-# tarball from the actions/python-versions manifest and then drops Ubuntu
-# 20.04's libssl1.1 and libffi7 in beside libpython, because 22.04+ ship
-# neither and those CPythons link both. Fifteen lines there, four here. That
-# difference is itself a property of the family.
-#
-# A skipped tool exits 3, and that is expected: 13 of the 29 still cannot
-# install on this interpreter, which is the measurement. `tool_integration.py --run`
-# distinguishes an expected skip from a new one.
-name: PY-146
+# CI for the multi-language corpus: one job per language, plus Python lint.
+# A skipped tool exits 3; tool_integration.py --run tells an expected skip from a new one.
+name: ci
 
 on:
   push:
@@ -21,8 +8,11 @@ on:
   workflow_dispatch:
 
 jobs:
-  lint:
+  python-lint:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: python
     steps:
       - uses: actions/checkout@v4
 
@@ -32,10 +22,13 @@ jobs:
       - name: Run pylint
         run: |
           uv python install 3.12.11
-          uv run --no-project --python 3.12.11 --with "pylint==4.0.8" python -m pylint --exit-zero --rcfile "Tool Triggering (Synthetic Data)/pylint/pylintrc" packages/domain/src perf
+          uv run --no-project --python 3.12.11 --with "pylint==4.0.8" python -m pylint --exit-zero --rcfile "../Tool Triggering (Synthetic Data)/python/pylint/pylintrc" packages/domain/src perf
 
-  build:
+  python:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: python
     steps:
       - uses: actions/checkout@v4
         with:
@@ -68,16 +61,35 @@ jobs:
         run: .venv/bin/python -m pytest -q
 
       - name: Cross-file consistency audit
-        run: .venv/bin/python "Tool Triggering (Synthetic Data)/full_check.py"
+        run: .venv/bin/python "../Tool Triggering (Synthetic Data)/python/full_check.py"
 
       - name: Verify tool wiring
-        run: .venv/bin/python "Tool Triggering (Synthetic Data)/tool_integration.py" --verify
+        run: .venv/bin/python "../Tool Triggering (Synthetic Data)/python/tool_integration.py" --verify
 
       - name: Run every wired tool
-        run: PYTHON=.venv/bin/python .venv/bin/python "Tool Triggering (Synthetic Data)/tool_integration.py" --run
+        run: PYTHON=.venv/bin/python .venv/bin/python "../Tool Triggering (Synthetic Data)/python/tool_integration.py" --run
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: reports-PY-146
-          path: reports/
+          name: reports-python
+          path: python/reports/
+
+  java:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: java
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "11"
+          cache: maven
+
+      - name: Build and test
+        run: mvn -B clean package

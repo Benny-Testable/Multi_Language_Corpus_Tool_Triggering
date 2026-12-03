@@ -12,7 +12,7 @@ in this corpus or its TypeScript sibling. Two in particular:
 
   * Expected values are read from the repository, never from a list baked into
     this script. The planted pins come from requirements-runtime.txt, the tool
-    set comes from the Tool Triggering (Synthetic Data)/ tree, and the package name comes from the source
+    set comes from the ../Tool Triggering (Synthetic Data)/python/ tree, and the package name comes from the source
     layout.
 
 This family DOES have tomllib (PEP 680, stdlib from 3.11), so the pyproject
@@ -33,7 +33,7 @@ import re
 import subprocess
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "python")
 
 PROBLEMS = []
 CHECKS = [0]
@@ -86,11 +86,11 @@ def rule_interpreter_agreement():
         if want not in pyproject:
             fail("pyproject.toml [project] is missing %s" % want)
 
-    ruff = read("Tool Triggering (Synthetic Data)/ruff/ruff.toml")
+    ruff = read("../Tool Triggering (Synthetic Data)/python/ruff/ruff.toml")
     if 'target-version = "py%s"' % PY_NODOT not in ruff:
         fail("ruff.toml target-version does not match py%s" % PY_NODOT)
 
-    pylintrc = read("Tool Triggering (Synthetic Data)/pylint/pylintrc")
+    pylintrc = read("../Tool Triggering (Synthetic Data)/python/pylint/pylintrc")
     if "py-version = %s" % PY not in pylintrc:
         fail("pylintrc py-version does not match %s" % PY)
 
@@ -135,16 +135,16 @@ def rule_pyproject_parses():
 
 def rule_triggers():
     check("trigger manifests")
-    tools_dir = os.path.join(ROOT, "Tool Triggering (Synthetic Data)")
+    tools_dir = os.path.join(ROOT, "..", "Tool Triggering (Synthetic Data)", "python")
     dirs = sorted(n for n in os.listdir(tools_dir)
                   if os.path.isdir(os.path.join(tools_dir, n)) and not n.startswith("_"))
     if not dirs:
-        fail("Tool Triggering (Synthetic Data)/ has no tool directories at all")
+        fail("../Tool Triggering (Synthetic Data)/python/ has no tool directories at all")
     if DATA["toolsWired"] != len(dirs):
-        fail("dataset.json toolsWired=%d but Tool Triggering (Synthetic Data)/ has %d directories"
+        fail("dataset.json toolsWired=%d but ../Tool Triggering (Synthetic Data)/python/ has %d directories"
              % (DATA["toolsWired"], len(dirs)))
     for name in dirs:
-        rel = "Tool Triggering (Synthetic Data)/%s/trigger.yaml" % name
+        rel = "../Tool Triggering (Synthetic Data)/python/%s/trigger.yaml" % name
         if not exists(rel):
             fail("missing %s" % rel)
             continue
@@ -178,9 +178,9 @@ def rule_status_matches_dataset():
     for name, bucket in (("active", active), ("inactive", dark),
                          ("inactive-silent", silent)):
         for d in sorted(bucket):
-            rel = "Tool Triggering (Synthetic Data)/%s/trigger.yaml" % d
+            rel = "../Tool Triggering (Synthetic Data)/python/%s/trigger.yaml" % d
             if not exists(rel):
-                fail("dataset.json lists %s in %s but Tool Triggering (Synthetic Data)/%s/ does not exist"
+                fail("dataset.json lists %s in %s but ../Tool Triggering (Synthetic Data)/python/%s/ does not exist"
                      % (d, name, d))
                 continue
             m = re.search(r'^status:\s*(\S+)', read(rel), re.M)
@@ -324,13 +324,13 @@ def rule_readme():
 
 
 def _tool_docs():
-    """Every generated README under Tool Triggering (Synthetic Data)/, relative to the branch root."""
-    base = os.path.join(ROOT, "Tool Triggering (Synthetic Data)")
+    """Every generated README under ../Tool Triggering (Synthetic Data)/python/, relative to the branch root."""
+    base = os.path.join(ROOT, "..", "Tool Triggering (Synthetic Data)", "python")
     if not os.path.isdir(base):
         return []
     out = []
     for name in sorted(os.listdir(base)):
-        rel = os.path.join("Tool Triggering (Synthetic Data)", name, "README.md")
+        rel = os.path.join("..", "Tool Triggering (Synthetic Data)", "python", name, "README.md")
         if os.path.isfile(os.path.join(ROOT, rel)):
             out.append(rel.replace(os.sep, "/"))
     return out
@@ -372,9 +372,9 @@ def rule_prose_matches_repo():
 
     # -- 1. foreign interpreter versions -----------------------------------
     foreign = re.compile(r"(?:Python|CPython|python)\s+3\.(\d+)")
-    # Tool Triggering (Synthetic Data)/*/README.md and language/README.md are generated prose too. They
+    # ../Tool Triggering (Synthetic Data)/python/*/README.md and language/README.md are generated prose too. They
     # were NOT covered by the first version of this rule, and the 3.12 build
-    # found stale 3.7-era text in Tool Triggering (Synthetic Data)/cognitive-ast/README.md that had
+    # found stale 3.7-era text in ../Tool Triggering (Synthetic Data)/python/cognitive-ast/README.md that had
     # survived five forks underneath it -- the same defect this rule exists
     # for, in a file the rule did not read.
     docs = ["README.md", "requirements-dev.txt", "requirements-runtime.txt",
@@ -497,7 +497,7 @@ def rule_branch_identity():
 
 def rule_shell_and_yaml():
     check("shell and yaml parse")
-    for dirpath, dirnames, filenames in os.walk(os.path.join(ROOT, "Tool Triggering (Synthetic Data)")):
+    for dirpath, dirnames, filenames in os.walk(os.path.join(ROOT, "..", "Tool Triggering (Synthetic Data)", "python")):
         dirnames[:] = [d for d in dirnames if d != "__pycache__"]
         for name in sorted(filenames):
             full = os.path.join(dirpath, name)

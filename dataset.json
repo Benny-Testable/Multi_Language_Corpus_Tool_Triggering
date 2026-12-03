@@ -1,0 +1,32 @@
+{
+  "repository": "multi-language-corpus-tool-triggering",
+  "architecture": "Multi-language monorepo",
+  "languages": [
+    {
+      "language": "java",
+      "version": "11",
+      "build": "Maven",
+      "packaging": "Thin jar",
+      "architecture": "Monolith",
+      "root": "java",
+      "tools": "Tool Triggering (Synthetic Data)/java",
+      "dataset": "java/dataset.json",
+      "toolFolders": 19,
+      "sourceRepository": "Benny-Testable/Java_Corpus_Tool_Triggering",
+      "sourceBranch": "JV_V11_MAVEN_THINJAR_MONO"
+    },
+    {
+      "language": "python",
+      "version": "3.12",
+      "build": "setuptools",
+      "packageManager": "pip",
+      "architecture": "Microservices",
+      "root": "python",
+      "tools": "Tool Triggering (Synthetic Data)/python",
+      "dataset": "python/dataset.json",
+      "toolFolders": 29,
+      "sourceRepository": "Benny-Testable/python-corpus-testing-",
+      "sourceBranch": "PY_V312_SETUPTOOLS_PIP_MICRO_130_METRICS"
+    }
+  ]
+}

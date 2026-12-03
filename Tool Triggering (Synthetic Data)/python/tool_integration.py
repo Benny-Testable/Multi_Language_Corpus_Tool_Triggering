@@ -1,9 +1,9 @@
 #!/usr/bin/env python
 """Tool integration entry point for branch PY-146.
 
-  python "Tool Triggering (Synthetic Data)/tool_integration.py"            banner
-  python "Tool Triggering (Synthetic Data)/tool_integration.py" --verify   check every tool is wired
-  python "Tool Triggering (Synthetic Data)/tool_integration.py" --run      run every tool, honouring skips
+  python "../Tool Triggering (Synthetic Data)/python/tool_integration.py"            banner
+  python "../Tool Triggering (Synthetic Data)/python/tool_integration.py" --verify   check every tool is wired
+  python "../Tool Triggering (Synthetic Data)/python/tool_integration.py" --run      run every tool, honouring skips
 
 Exit codes from a --run mirror the runners' own contract:
 
@@ -26,68 +26,68 @@ import os
 import subprocess
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TOOLS_DIR = os.path.join(ROOT, "Tool Triggering (Synthetic Data)")
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "python")
+TOOLS_DIR = os.path.join(ROOT, "..", "Tool Triggering (Synthetic Data)", "python")
 
 WIRING = [
     {"dir": "crosshair", "label": "CrossHair", "role": "primary",
-     "entrypoint": "Tool Triggering (Synthetic Data)/crosshair/run_crosshair.sh", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/crosshair/run_crosshair.sh", "status": "active"},
     {"dir": "coverage", "label": "Coverage.py", "role": "primary",
-     "entrypoint": "Tool Triggering (Synthetic Data)/coverage/run_coverage.sh", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/coverage/run_coverage.sh", "status": "active"},
     {"dir": "pymcdc", "label": "Pymcdc", "role": "primary",
-     "entrypoint": "Tool Triggering (Synthetic Data)/pymcdc/run_pymcdc.sh", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/pymcdc/run_pymcdc.sh", "status": "active"},
     {"dir": "radon", "label": "Radon", "role": "primary",
-     "entrypoint": "Tool Triggering (Synthetic Data)/radon/run_radon.sh", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/radon/run_radon.sh", "status": "active"},
     {"dir": "lizard", "label": "Lizard", "role": "primary",
-     "entrypoint": "Tool Triggering (Synthetic Data)/lizard/run_lizard.sh", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/lizard/run_lizard.sh", "status": "active"},
     {"dir": "testmon", "label": "testmon", "role": "primary",
-     "entrypoint": "Tool Triggering (Synthetic Data)/testmon/run_testmon.sh", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/testmon/run_testmon.sh", "status": "active"},
     {"dir": "cognitive-ast", "label": "cognitive-ast", "role": "primary",
-     "entrypoint": "Tool Triggering (Synthetic Data)/cognitive-ast/run_cognitive_ast.py", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/cognitive-ast/run_cognitive_ast.py", "status": "active"},
     {"dir": "jscpd", "label": "jscpd", "role": "primary",
-     "entrypoint": "Tool Triggering (Synthetic Data)/jscpd/run_jscpd.sh", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/jscpd/run_jscpd.sh", "status": "active"},
     {"dir": "pylint", "label": "pylint", "role": "primary",
-     "entrypoint": "Tool Triggering (Synthetic Data)/pylint/run_pylint.sh", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/pylint/run_pylint.sh", "status": "active"},
     {"dir": "semgrep", "label": "Semgrep OSS", "role": "primary",
-     "entrypoint": "Tool Triggering (Synthetic Data)/semgrep/run_semgrep.sh", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/semgrep/run_semgrep.sh", "status": "active"},
     {"dir": "bandit", "label": "Bandit", "role": "primary",
-     "entrypoint": "Tool Triggering (Synthetic Data)/bandit/run_bandit.sh", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/bandit/run_bandit.sh", "status": "active"},
     {"dir": "pip-audit", "label": "pip-audit", "role": "primary",
-     "entrypoint": "Tool Triggering (Synthetic Data)/pip-audit/run_pip_audit.sh", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/pip-audit/run_pip_audit.sh", "status": "active"},
     {"dir": "cosmic-ray", "label": "cosmic-ray", "role": "primary",
-     "entrypoint": "Tool Triggering (Synthetic Data)/cosmic-ray/run_cosmic_ray.sh", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/cosmic-ray/run_cosmic_ray.sh", "status": "active"},
     {"dir": "beniget", "label": "Beniget", "role": "primary",
-     "entrypoint": "Tool Triggering (Synthetic Data)/beniget/run_beniget.py", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/beniget/run_beniget.py", "status": "active"},
     {"dir": "pydriller", "label": "PyDriller", "role": "primary",
-     "entrypoint": "Tool Triggering (Synthetic Data)/pydriller/run_pydriller.py", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/pydriller/run_pydriller.py", "status": "active"},
     {"dir": "ruff", "label": "Ruff", "role": "alternative",
-     "entrypoint": "Tool Triggering (Synthetic Data)/ruff/run_ruff.sh", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/ruff/run_ruff.sh", "status": "active"},
     {"dir": "complexipy", "label": "complexipy", "role": "alternative",
-     "entrypoint": "Tool Triggering (Synthetic Data)/complexipy/run_complexipy.sh", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/complexipy/run_complexipy.sh", "status": "active"},
     {"dir": "symilar", "label": "symilar (pylint)", "role": "alternative",
-     "entrypoint": "Tool Triggering (Synthetic Data)/symilar/run_symilar.sh", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/symilar/run_symilar.sh", "status": "active"},
     {"dir": "opengrep", "label": "Opengrep", "role": "alternative",
-     "entrypoint": "Tool Triggering (Synthetic Data)/opengrep/run_opengrep.sh", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/opengrep/run_opengrep.sh", "status": "active"},
     {"dir": "opengrep-taint", "label": "Opengrep (taint mode)", "role": "alternative",
-     "entrypoint": "Tool Triggering (Synthetic Data)/opengrep-taint/run_opengrep_taint.sh", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/opengrep-taint/run_opengrep_taint.sh", "status": "active"},
     {"dir": "trivy", "label": "Trivy", "role": "alternative",
-     "entrypoint": "Tool Triggering (Synthetic Data)/trivy/run_trivy.sh", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/trivy/run_trivy.sh", "status": "active"},
     {"dir": "slipcover", "label": "SlipCover", "role": "alternative",
-     "entrypoint": "Tool Triggering (Synthetic Data)/slipcover/run_slipcover.sh", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/slipcover/run_slipcover.sh", "status": "active"},
     {"dir": "mutmut", "label": "mutmut", "role": "alternative",
-     "entrypoint": "Tool Triggering (Synthetic Data)/mutmut/run_mutmut.sh", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/mutmut/run_mutmut.sh", "status": "active"},
     {"dir": "diff-cover", "label": "diff-cover", "role": "alternative",
-     "entrypoint": "Tool Triggering (Synthetic Data)/diff-cover/run_diff_cover.sh", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/diff-cover/run_diff_cover.sh", "status": "active"},
     {"dir": "astroid", "label": "astroid", "role": "alternative",
-     "entrypoint": "Tool Triggering (Synthetic Data)/astroid/run_astroid.py", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/astroid/run_astroid.py", "status": "active"},
     {"dir": "pyan3", "label": "pyan3 + astroid", "role": "alternative",
-     "entrypoint": "Tool Triggering (Synthetic Data)/pyan3/run_pyan3.sh", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/pyan3/run_pyan3.sh", "status": "active"},
     {"dir": "vulture", "label": "pylint + vulture", "role": "alternative",
-     "entrypoint": "Tool Triggering (Synthetic Data)/vulture/run_vulture.sh", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/vulture/run_vulture.sh", "status": "active"},
     {"dir": "dulwich", "label": "dulwich", "role": "alternative",
-     "entrypoint": "Tool Triggering (Synthetic Data)/dulwich/run_dulwich.py", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/dulwich/run_dulwich.py", "status": "active"},
     {"dir": "settrace", "label": "sys.settrace driver (stdlib)", "role": "alternative",
-     "entrypoint": "Tool Triggering (Synthetic Data)/settrace/run_settrace.py", "status": "active"},
+     "entrypoint": "../Tool Triggering (Synthetic Data)/python/settrace/run_settrace.py", "status": "active"},
 ]
 
 
@@ -121,11 +121,11 @@ def verify():
     for row in WIRING:
         folder = os.path.join(TOOLS_DIR, row["dir"])
         if not os.path.isdir(folder):
-            problems.append("missing directory: Tool Triggering (Synthetic Data)/%s" % row["dir"])
+            problems.append("missing directory: ../Tool Triggering (Synthetic Data)/python/%s" % row["dir"])
             continue
         manifest = os.path.join(folder, "trigger.yaml")
         if not os.path.isfile(manifest):
-            problems.append("missing manifest: Tool Triggering (Synthetic Data)/%s/trigger.yaml" % row["dir"])
+            problems.append("missing manifest: ../Tool Triggering (Synthetic Data)/python/%s/trigger.yaml" % row["dir"])
         entry = os.path.join(ROOT, row["entrypoint"])
         if not os.path.isfile(entry):
             problems.append("missing entrypoint: %s" % row["entrypoint"])
@@ -134,9 +134,9 @@ def verify():
     present = set(n for n in os.listdir(TOOLS_DIR)
                   if os.path.isdir(os.path.join(TOOLS_DIR, n)) and not n.startswith("_"))
     for extra in sorted(present - declared):
-        problems.append("orphan tool directory with no wiring row: Tool Triggering (Synthetic Data)/%s" % extra)
+        problems.append("orphan tool directory with no wiring row: ../Tool Triggering (Synthetic Data)/python/%s" % extra)
     for missing in sorted(declared - present):
-        problems.append("wiring row with no directory: Tool Triggering (Synthetic Data)/%s" % missing)
+        problems.append("wiring row with no directory: ../Tool Triggering (Synthetic Data)/python/%s" % missing)
 
     if data["toolsWired"] != len(WIRING):
         problems.append("dataset.json says %d tools wired, wiring table has %d"
@@ -191,7 +191,7 @@ def run_all():
     if absent:
         print("INCOMPLETE  these tools are recorded ACTIVE but are not installed here: %s"
               % " ".join(sorted(absent)))
-        print("            See Tool Triggering (Synthetic Data)/<name>/INSTALL.md. Not a Python 3.12 finding.")
+        print("            See ../Tool Triggering (Synthetic Data)/python/<name>/INSTALL.md. Not a Python 3.12 finding.")
         return 1
     missing_active = sorted(expected_active - set(ran))
     if missing_active:

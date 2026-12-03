@@ -6,7 +6,7 @@ import json
 import os
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), "python")
 
 # Order matters. The INTERPRETER check comes first: a tool that cannot run here
 # is SKIPPED (3), which is a family finding. Reporting it as NOT INSTALLED (4)
@@ -22,7 +22,7 @@ except ImportError as exc:
     print("  import error: %s" % exc)
     sys.exit(3)
 
-if not os.path.isdir(os.path.join(ROOT, ".git")):
+if not os.path.isdir(os.path.join(os.path.dirname(ROOT), ".git")):
     print("STATUS: NOT INSTALLED")
     print("  tool   : dulwich")
     print("  reason : %s is not a git repository, and this tool mines history."
@@ -31,10 +31,10 @@ if not os.path.isdir(os.path.join(ROOT, ".git")):
 
 
 def main():
-    repo = Repo(ROOT)
+    repo = Repo(os.path.dirname(ROOT))
     authors = {}
     total = 0
-    for entry in repo.get_walker():
+    for entry in repo.get_walker(paths=[b"python", b"Tool Triggering (Synthetic Data)/python", b"infra"]):
         total += 1
         message = entry.commit.message.decode("utf-8", "replace")
         who = entry.commit.author.decode("utf-8", "replace").split("<")[0].strip()

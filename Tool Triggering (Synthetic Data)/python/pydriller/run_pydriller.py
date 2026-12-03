@@ -18,7 +18,7 @@ import json
 import os
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), "python")
 
 try:
     from pydriller import Repository
@@ -39,7 +39,7 @@ except ImportError as exc:
 
 # Interpreter first, host precondition second. History mining needs history; no
 # .git is a HOST gap (exit 4), not an interpreter finding (exit 3).
-if not os.path.isdir(os.path.join(ROOT, ".git")):
+if not os.path.isdir(os.path.join(os.path.dirname(ROOT), ".git")):
     print("STATUS: NOT INSTALLED")
     print("  tool   : pydriller")
     print("  reason : %s is not a git repository, and this tool mines history."
@@ -52,7 +52,12 @@ def main():
     authors = {}
     files = {}
     total = 0
-    for commit in Repository(ROOT).traverse_commits():
+    scope = ("python/", "Tool Triggering (Synthetic Data)/python/", "infra/")
+    for commit in Repository(os.path.dirname(ROOT)).traverse_commits():
+        # monorepo: count only history that touches the Python side
+        if not any((m.new_path or m.old_path or "").replace(os.sep, "/").startswith(scope)
+                   for m in commit.modified_files):
+            continue
         total += 1
         authors[commit.author.name] = authors.get(commit.author.name, 0) + 1
         for trailer_line in commit.msg.splitlines():
