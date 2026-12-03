@@ -38,7 +38,7 @@ point, one `dataset.json`, one CI workflow, and integration tests that exercise 
 From the repository root:
 
 ```
-make install            # npm ci in javascript/, pip install the pinned runtime and dev sets
+make install            # npm ci in javascript/; pip install the pinned sets, then pip install -e python
 make build              # vite build (javascript/) + byte-compile every Python package and service
 make test               # JavaScript suite + Python suite + integration tests
 make test-integration   # only the JavaScript -> Python round trip

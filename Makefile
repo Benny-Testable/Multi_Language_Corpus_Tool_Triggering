@@ -22,6 +22,7 @@ install-js:
 
 install-py:
 	$(PYTHON) -m pip install -r python/requirements-runtime.txt -r python/requirements-dev.txt
+	$(PYTHON) -m pip install -e python
 
 build: build-js build-py
 
