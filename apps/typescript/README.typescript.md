@@ -23,7 +23,7 @@ real Node 22.23.2 interpreter. None was written from memory.
 
 ## Supported tools
 
-53 tool families are wired. Each has a folder under `Tool-Triggering-Synthetic-Data/` containing a
+31 tool families are wired (60 corpus-wide with Python). Each has a folder under `Tool-Triggering-Synthetic-Data/typescript/` containing a
 `trigger.yaml` manifest, a runner, and its configuration.
 
 | Family | Pinned | Family | Pinned |
