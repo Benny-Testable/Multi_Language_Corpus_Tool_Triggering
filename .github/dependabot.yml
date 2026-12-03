@@ -6,7 +6,7 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 10
   - package-ecosystem: "github-actions"
-    directory: "/typescript"
+    directory: "/"
     schedule:
       interval: "weekly"
   # Java (Maven). Limit 0: versions are kept on purpose.
