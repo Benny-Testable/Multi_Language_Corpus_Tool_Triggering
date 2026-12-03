@@ -1,0 +1,11 @@
+# Monorepo-wide secret prevention (Python + TypeScript + tooling trees).
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.18.4
+    hooks:
+      - id: gitleaks
+        args: [--config-path=.gitleaks.toml]
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+      - id: detect-secrets

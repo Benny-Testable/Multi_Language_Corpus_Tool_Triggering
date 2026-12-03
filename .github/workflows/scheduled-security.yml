@@ -1,7 +1,12 @@
 name: scheduled-security
+# Weekly trufflehog history scan (complements gitleaks on every push in ci.yml).
 on:
   schedule:
     - cron: "0 3 * * 1"
+  push:
+    branches: ["PY_V312_TS_V22"]
+  pull_request:
+    branches: ["PY_V312_TS_V22"]
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,0 +1,4 @@
+# Pre-commit hooks moved to the repository root for the combined monorepo.
+# Run from the repo root: pre-commit install && pre-commit run --all-files
+#
+# See: ../../.pre-commit-config.yaml

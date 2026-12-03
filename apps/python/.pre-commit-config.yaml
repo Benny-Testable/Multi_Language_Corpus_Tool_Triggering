@@ -1,9 +1,4 @@
-repos:
-  - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.18.4
-    hooks:
-      - id: gitleaks
-  - repo: https://github.com/Yelp/detect-secrets
-    rev: v1.5.0
-    hooks:
-      - id: detect-secrets
+# Pre-commit hooks moved to the repository root for the combined monorepo.
+# Run from the repo root: pre-commit install && pre-commit run --all-files
+#
+# See: ../../.pre-commit-config.yaml

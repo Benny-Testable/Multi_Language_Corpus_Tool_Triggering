@@ -13,6 +13,7 @@ Polyglot monorepo combining the Python (PY-146 / 3.12) and TypeScript (TS-152 / 
 | `.github/workflows/` | `ci.yml` (unified Python + TypeScript + integration) |
 | `dataset.json` | Combined corpus metadata (`python` + `typescript` keys) |
 | `Makefile` | `make build`, `make test` |
+| `docs/compliance/` | Secret-scanning map and SOC inventory (no fake audit docs) |
 
 ## Python app
 
