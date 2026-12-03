@@ -185,7 +185,7 @@ This branch carries planted test data so each Testable whitebox metric has somet
 | Circular requires | `src/analysis/cycle-a.js`, `src/analysis/cycle-b.js` | Circular Dependency Detection |
 | Invented student records | `src/analysis/student-pii-fixture.js`, `docs/student-records.md` | PII in Codebase Detection |
 | Old vulnerable dependency pins and one unused package (`left-pad`) | `package.json`, `package-lock.json`, `src/integrations.js` | Dependency Risk (SCA): Vulnerability and Outdated Dependency Detection, Unused Dependency Detection |
-| Dependabot, Renovate and a scheduled security workflow | `.github/dependabot.yml`, `renovate.json`, `.github/workflows/scheduled-security.yml` | Continuous Dependency Monitoring |
+| Dependabot, Renovate and a scheduled security workflow | `.github/dependabot.yml`, `renovate.json`, `.github/workflows/ci.yml` (weekly schedule jobs) | Continuous Dependency Monitoring |
 | Tests that run the planted code | `tests/analysis.test.js` | Statement, Branch, Path and Data Flow coverage, Mutation Score |
 | Performance tests | `tests/perf-throughput.test.js` | Performance Test Code Coverage |
 | Git history: five edits to performance and production files with tests, and a fake secret committed then removed | git log | Code Churn rows, Code Churn in Performance-Critical Paths, Secrets in Git History |

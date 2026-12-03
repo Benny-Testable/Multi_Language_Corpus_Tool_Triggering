@@ -1,67 +1,101 @@
-# Python + JavaScript combined tool-triggering repository
+# GraniteMill + orderlab: one application, JavaScript calling Python
 
-One repository, two independent projects. Each language lives in its own folder with its own
-manifest, build files, tests, README, licence and ignore files, so the platform finds each
-language's project root without ambiguity.
+One project, not two side by side. The **Node** application (`javascript/`) prices garden-plot
+rentals by calling a **Python** HTTP gateway (`python/`). There is one root build and test entry
+point, one `dataset.json`, one CI workflow, and integration tests that exercise the real call.
 
-| Folder | Language | Manifest | Origin |
-|---|---|---|---|
-| `python/` | Python 3.12 (setuptools, pip, microservices) | `python/pyproject.toml` | `python-corpus-testing-` branch `PY_V312_SETUPTOOLS_PIP_MICRO_130_METRICS` |
-| `javascript/` | JavaScript, Node 20 (Vite, npm) | `javascript/package.json` | `jscrossfix` branch `JS_V20_VITE_NPM_MONO-METRICS` |
+## Architecture
 
-## Layout rules this repository follows
+```
+  javascript/  (Node 20, npm)                         python/  (CPython 3.12, pip)
+ ┌──────────────────────────────────┐   HTTP/JSON   ┌────────────────────────────────────────┐
+ │ createApp({ pricing })           │  ───────────▶ │ serve.py → gateway_service.server      │
+ │   src/pricing-client.js          │  POST /orders │   POST /orders → gateway_service.handle│
+ │   src/service.js (plot records)  │  POST /quote  │   POST /quote  → pricing_service.quote │
+ │   scripts/price-rentals.js (CLI) │  GET  /health │   GET  /health                         │
+ └──────────────────────────────────┘               │ contracts (order book envelope v1.0)   │
+                                                    │ orderlab (pricing rules, tax, orders)  │
+                                                    └────────────────────────────────────────┘
+```
 
-- Exactly one language folder per language at the top level; the root has no language manifest.
-- No `tsconfig.json` anywhere (a folder with one counts as TypeScript, not JavaScript).
-- No vendored libraries and no minified files, so scanners cannot produce huge outputs from them.
-- Dependency monitoring and workflows live at the root (`.github/`) and point into each folder.
+- **Who calls whom:** JavaScript → Python only. A plot rental becomes one order (the plot is the
+  SKU, the rented months are the quantity); the Python side applies tier, volume and promo
+  discounts and tax and returns the total.
+- **Contract:** the order book envelope, version `1.0`, defined in `python/packages/contracts`.
+  The JavaScript client builds it; the Python gateway validates it and answers `422` with the
+  problems if it is malformed.
+- **Transport:** REST over HTTP with JSON bodies. The server uses only the Python standard
+  library and the client only Node's built-in `http`, so no dependency or planted pin changed.
 
-Each folder keeps its own README with the metric test data map for that language.
+| Route | Calls | Purpose |
+|---|---|---|
+| `GET /health` | `gateway_service.health`, `pricing_service.health` | liveness and service names |
+| `POST /orders` | `gateway_service.handle` | price an order book envelope |
+| `POST /quote` | `pricing_service.quote` | one quote: discount, net, tax, total |
 
-## Structure at a glance
+## Build and test
+
+From the repository root:
+
+```
+make install            # npm ci in javascript/, pip install the pinned runtime and dev sets
+make build              # vite build (javascript/) + byte-compile every Python package and service
+make test               # JavaScript suite + Python suite + integration tests
+make test-integration   # only the JavaScript -> Python round trip
+make serve              # start the Python gateway on :8081
+make check              # cross-file consistency audit for both tool-trigger folders
+```
+
+`PYTHON=python3.12 make test` selects the interpreter (the Python project pins CPython 3.12.11).
+Try it by hand: `make serve` in one terminal, then `node javascript/scripts/price-rentals.js`.
+
+### Integration tests
+
+`integration/js-calls-python.test.js` starts `python/serve.py` as a child process on a free port
+and drives it through the real JavaScript client: health, a quote priced by the Python rules, a
+rental batch priced by the Python order pipeline, and the two rejection paths (a line the domain
+cannot accept, a quote with missing fields). Nothing is stubbed. Contract-level tests sit beside
+each language: `javascript/tests/pricing-client.test.js` and `python/tests/test_http_gateway.py`.
+
+## Layout
 
 ```
 .
-├── README.md, dataset.json, .gitignore, .editorconfig, LICENSE, renovate.json
-├── .github/
-│   ├── dependabot.yml                          npm /javascript, pip /python, actions /
-│   └── workflows/
-│       ├── ci.yml                              job "python" and job "javascript"
-│       └── javascript-scheduled-security.yml   weekly secret scan + npm audit
-├── python/        pyproject.toml, requirements*, packages/, services/, tests/, infra/,
-│                  Tool-Triggering-Synthetic-Data/<tool>/
-└── javascript/    package.json, package-lock.json, src/, tests/, infra/,
-                   Tool-Triggering-Synthetic-Data/<tool>/
+├── Makefile                    root build / test / serve / check
+├── README.md, dataset.json     the application's README and dataset
+├── integration/                JavaScript -> Python integration tests
+├── .github/                    ci.yml (one workflow), dependabot.yml
+├── LICENSE, .gitignore, .editorconfig, renovate.json
+├── javascript/                 Node project: src/, tests/, scripts/, package.json, infra/
+│   └── Tool-Triggering-Synthetic-Data/    its tool triggers
+└── python/                     Python project: packages/, services/, tests/, serve.py, infra/
+    └── Tool-Triggering-Synthetic-Data/    its tool triggers
 ```
 
-## Design choices
+Each language keeps its own folder, manifest and tool triggers; the planted fixtures and version
+pins are unchanged.
 
-- **No duplicated modules.** Python services use underscores (`order_service`); the JavaScript
-  project has its own `src/`. Nothing appears twice at the same level.
-- **One package manager per language.** JavaScript uses npm with a single `package-lock.json`;
-  Python uses pip with `requirements*.txt`.
-- **Tool folders stay beside the project they audit.** Each language's tool scripts and its
-  consistency audit (`full_check.py`, `full_check.js`) resolve paths from their own folder, so
-  they are separated from the other language and from each other.
-- **The two projects are intentionally independent.** The repository exists to trigger each
-  language's analysis tools in one checkout, not to be one running application.
+## dataset.json
 
-## Which `dataset.json` is which
+- **`dataset.json` (root)** describes the whole application: both languages, the integration
+  contract, the routes, and the root entry points.
+- **`python/dataset.json`** and **`javascript/dataset.json`** are marked
+  `"role": "sub-dataset"`. They hold each language's tool-trigger map (planted pins, expected
+  tool results) and are read by that language's `full_check` and `tool_integration` scripts.
 
-There are three `dataset.json` files, with different jobs:
+The platform's analysis does not read any of them.
 
-| File | Role |
-|---|---|
-| `dataset.json` (root) | Index only: lists the two projects and points to the files below. No test data. |
-| `python/dataset.json` | The Python data map: branch variables and expected tool results. The only one the Python scripts read. |
-| `javascript/dataset.json` | The JavaScript data map. The only one the JavaScript scripts read. |
+## CI
 
-The platform's analysis does not read any of them. They are read by `full_check` and
-`tool_integration` in each language's `Tool-Triggering-Synthetic-Data` folder.
+`.github/workflows/ci.yml` is the only workflow. Jobs: `python` (suite and tool triggers),
+`javascript` (suite and tool triggers), `integration` (root `make build`, then the JavaScript →
+Python tests; runs after the other two), and, on a weekly schedule only, `secret-scan` and
+`dependency-audit`.
 
 ## Known limits
 
-- The two projects do not call each other; this repository is two independent projects side by side,
-  not an integrated application.
-- The `Tool-Triggering-Synthetic-Data` folder name keeps its spaces and parentheses because the
-  audit scripts reference it by that exact name.
+- The call goes one way, JavaScript → Python. The Python services do not call back.
+- Adding the gateway, client and tests added files to both languages, so size-based metrics differ
+  slightly from the standalone branches.
+- `Tool-Triggering-Synthetic-Data` replaces the earlier folder name that contained spaces and
+  parentheses.

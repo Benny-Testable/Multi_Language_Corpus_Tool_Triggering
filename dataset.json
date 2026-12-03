@@ -1,30 +1,84 @@
 {
   "repository": "js-python-combo-tool-triggering",
-  "layout": "one folder per language; each folder is a self-contained project",
+  "application": "GraniteMill plot rentals (Node) priced by the orderlab Python gateway",
+  "layout": "one application, two language folders connected over HTTP; one root build and test entry point",
   "datasetPolicy": {
-    "thisFile": "Index only. Lists the projects and where each one's data lives. Holds no branch variables and no expected tool results; do not read it as test data.",
-    "authoritativePerLanguage": {
-      "python": "python/dataset.json",
-      "javascript": "javascript/dataset.json"
+    "thisFile": "The dataset for the whole application: both languages, the integration contract and the root entry points.",
+    "subDatasets": {
+      "python": "python/dataset.json -- the Python tool-trigger map (branch variables, planted pins, expected tool results). Read by python/Tool-Triggering-Synthetic-Data/full_check.py and tool_integration.py.",
+      "javascript": "javascript/dataset.json -- the JavaScript tool-trigger map (planted pins, metrics, expected tool results). Read by javascript/Tool-Triggering-Synthetic-Data/full_check.js and tool_integration.js."
     },
-    "rule": "Each language's expected results and branch variables are read ONLY from that language folder's dataset.json, by that language's full_check and tool_integration scripts. The platform's analysis does not read dataset.json."
+    "rule": "Application-level facts live here. A language's tool-trigger detail stays in its sub-dataset and is not duplicated here. The platform's analysis does not read dataset.json."
   },
-  "projects": [
-    {
-      "language": "Python",
-      "folder": "python",
-      "manifest": "python/pyproject.toml",
-      "dataset": "python/dataset.json",
-      "toolFolder": "python/Tool-Triggering-Synthetic-Data",
-      "ci": ".github/workflows/ci.yml (job: python)"
-    },
-    {
-      "language": "JavaScript",
+  "languages": {
+    "javascript": {
       "folder": "javascript",
+      "role": "client / application layer (Node)",
       "manifest": "javascript/package.json",
-      "dataset": "javascript/dataset.json",
+      "node": "20.20.2",
+      "packageManager": "npm",
+      "bundler": "Vite (built as esbuild)",
+      "testRunner": "mocha@11.8.0",
+      "toolsWired": 27,
       "toolFolder": "javascript/Tool-Triggering-Synthetic-Data",
-      "ci": ".github/workflows/ci.yml (job: javascript)"
+      "subDataset": "javascript/dataset.json"
+    },
+    "python": {
+      "folder": "python",
+      "role": "pricing gateway and order services (HTTP)",
+      "manifest": "python/pyproject.toml",
+      "python": "3.12.11",
+      "buildBackend": "setuptools 84.0.0",
+      "packageManager": "pip 26.2.1",
+      "testRunner": "pytest==9.1.1",
+      "toolsWired": 29,
+      "toolFolder": "python/Tool-Triggering-Synthetic-Data",
+      "subDataset": "python/dataset.json"
     }
-  ]
+  },
+  "integration": {
+    "style": "REST over HTTP, JSON bodies",
+    "direction": "javascript -> python",
+    "contract": "python/packages/contracts: order book envelope, version 1.0",
+    "server": {
+      "file": "python/services/gateway_service/src/gateway_service/server.py",
+      "launcher": "python/serve.py",
+      "defaultPort": 8081
+    },
+    "client": {
+      "file": "javascript/src/pricing-client.js",
+      "entry": "createApp({ pricing }).pricing",
+      "cli": "javascript/scripts/price-rentals.js"
+    },
+    "routes": [
+      {
+        "method": "GET",
+        "path": "/health",
+        "calls": "gateway_service.health + pricing_service.health"
+      },
+      {
+        "method": "POST",
+        "path": "/orders",
+        "calls": "gateway_service.handle (contract v1.0 envelope)"
+      },
+      {
+        "method": "POST",
+        "path": "/quote",
+        "calls": "pricing_service.quote"
+      }
+    ],
+    "tests": {
+      "integration": "integration/js-calls-python.test.js (starts the real Python server, no stubs)",
+      "javascriptContract": "javascript/tests/pricing-client.test.js (in-process stub of the gateway)",
+      "pythonServer": "python/tests/test_http_gateway.py"
+    }
+  },
+  "entryPoints": {
+    "build": "make build",
+    "test": "make test",
+    "integrationTest": "make test-integration",
+    "serve": "make serve",
+    "audit": "make check",
+    "ci": ".github/workflows/ci.yml"
+  }
 }

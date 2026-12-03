@@ -1,4 +1,8 @@
-# CI for PY-146.
+# One CI workflow for the whole application (Node calls Python).
+#
+# Jobs: python (suite + tool triggers), javascript (suite + tool triggers),
+# integration (root `make build` + JavaScript -> Python round trip), and the weekly
+# security scans (schedule only). The Python notes below describe the python job.
 #
 # Python 3.12.11 is end-of-life, but from 3.8 onward getting it is no longer
 # an ordeal: python-build-standalone covers the version, so `uv python install`
@@ -19,9 +23,15 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1"   # weekly security scans only
+
+permissions:
+  contents: read
 
 jobs:
   python:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -69,10 +79,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: reports-PY-146
-          path: reports/
+          name: reports-python
+          path: python/reports/
 
   javascript:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -96,3 +107,54 @@ jobs:
 
       - name: Cross-file consistency audit
         run: node "Tool-Triggering-Synthetic-Data/full_check.js"
+
+  # The whole application: root Makefile builds both languages, then the Node client calls the
+  # real Python gateway (integration/js-calls-python.test.js).
+  integration:
+    if: github.event_name != 'schedule'
+    needs: [python, javascript]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: javascript/.nvmrc
+          cache: npm
+          cache-dependency-path: javascript/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install JavaScript dependencies
+        run: make install-js
+
+      - name: Build both languages
+        run: make build PYTHON=python
+
+      - name: JavaScript -> Python integration tests
+        run: make test-integration PYTHON=python
+
+  secret-scan:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: trufflehog weekly history scan
+        uses: trufflesecurity/trufflehog@main
+        with:
+          extra_args: --only-verified
+
+  dependency-audit:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm audit --omit=dev --audit-level=high
+        working-directory: javascript
