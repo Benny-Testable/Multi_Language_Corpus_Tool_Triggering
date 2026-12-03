@@ -27,6 +27,9 @@ export function classifyShipment(weight: number, zone: string, express: boolean,
     case "remote":
       band += express ? "-air" : "-sea";
       break;
+    case "pickup":
+      band += "-counter";
+      break;
     default:
       band += "-unknown";
   }
