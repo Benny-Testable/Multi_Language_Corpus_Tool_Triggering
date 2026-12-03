@@ -19,7 +19,7 @@ Pull requests into `PY_V312_TS_V22` receive the same gate as direct pushes, incl
 Single job on `ubuntu-latest`, roughly in this order:
 
 1. **Checkout** (`fetch-depth: 0` for history-aware tooling downstream).
-2. **gitleaks** — full-repo secret scan using `.gitleaks.toml`.
+2. **gitleaks** — full-repo secret scan (default gitleaks rules).
 3. **Python toolchain** — uv-managed CPython 3.12.11 venv under `apps/python/`.
 4. **Node 22 + Bun 1.3.13** — TypeScript workspace install path matches local Bun pin.
 5. **`make build`** — root `scripts/build.sh`.

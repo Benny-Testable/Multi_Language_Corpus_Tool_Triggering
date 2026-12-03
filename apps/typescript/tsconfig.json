@@ -24,7 +24,7 @@
     "packages/contracts/src/**/*.ts",
     "packages/clients/src/**/*.ts",
     "services/*/src/**/*.ts",
-    "performance-fixtures/**/*.ts",
+    "perf/**/*.ts",
     "compliance-fixtures/**/*.ts",
     "tests/**/*.ts",
     "vitest.config.ts",
