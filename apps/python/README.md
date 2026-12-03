@@ -197,7 +197,7 @@ floor, its measured status on this interpreter and what a working run should
 find. Run one tool directly, or all of them:
 
 ```
-bash "Tool-Triggering-Synthetic-Data/radon/run_radon.sh"
+bash "Tool-Triggering-Synthetic-Data/python/radon/run_radon.sh"
 python "Tool-Triggering-Synthetic-Data/tool_integration.py" --run
 python "Tool-Triggering-Synthetic-Data/tool_integration.py" --verify
 ```
@@ -214,14 +214,14 @@ no-opped.
 
 | Fixture | File | Planted for |
 |---|---|---|
-| Duplication | [`apps/typescript/apps/python/apps/python/packages/domain/src/orderlab/services/retail_order_processor.py`](apps/typescript/apps/python/apps/python/packages/domain/src/orderlab/services/retail_order_processor.py) + [`wholesale_order_processor.py`](apps/typescript/apps/python/apps/python/packages/domain/src/orderlab/services/wholesale_order_processor.py) | jscpd, symilar |
-| Complexity | [`apps/typescript/apps/python/apps/python/packages/domain/src/orderlab/analysis/complexity_sample.py`](apps/typescript/apps/python/apps/python/packages/domain/src/orderlab/analysis/complexity_sample.py) | Radon, Lizard, complexipy, cognitive-ast |
-| Lint | [`apps/typescript/apps/python/apps/python/packages/domain/src/orderlab/analysis/lint_violations.py`](apps/typescript/apps/python/apps/python/packages/domain/src/orderlab/analysis/lint_violations.py) | pylint, Ruff |
-| SAST | [`apps/typescript/apps/python/apps/python/packages/domain/src/orderlab/analysis/sast_fixture.py`](apps/typescript/apps/python/apps/python/packages/domain/src/orderlab/analysis/sast_fixture.py) | Semgrep + Bandit, Opengrep |
-| Taint | [`apps/typescript/apps/python/apps/python/packages/domain/src/orderlab/analysis/taint_fixture.py`](apps/typescript/apps/python/apps/python/packages/domain/src/orderlab/analysis/taint_fixture.py) | Opengrep taint mode |
-| Dead code | [`apps/typescript/apps/python/apps/python/packages/domain/src/orderlab/analysis/dead_code.py`](apps/typescript/apps/python/apps/python/packages/domain/src/orderlab/analysis/dead_code.py) | vulture, pylint |
-| Call graph | [`apps/typescript/apps/python/apps/python/packages/domain/src/orderlab/analysis/call_graph_sample.py`](apps/typescript/apps/python/apps/python/packages/domain/src/orderlab/analysis/call_graph_sample.py) | pyan3 + astroid, Beniget |
-| Vulnerable pins | [`apps/python/requirements-runtime.txt`](apps/python/requirements-runtime.txt) | pip-audit, Trivy |
+| Duplication | [`packages/domain/src/orderlab/services/retail_order_processor.py`](packages/domain/src/orderlab/services/retail_order_processor.py) + [`wholesale_order_processor.py`](packages/domain/src/orderlab/services/wholesale_order_processor.py) | jscpd, symilar |
+| Complexity | [`packages/domain/src/orderlab/analysis/complexity_sample.py`](packages/domain/src/orderlab/analysis/complexity_sample.py) | Radon, Lizard, complexipy, cognitive-ast |
+| Lint | [`packages/domain/src/orderlab/analysis/lint_violations.py`](packages/domain/src/orderlab/analysis/lint_violations.py) | pylint, Ruff |
+| SAST | [`packages/domain/src/orderlab/analysis/sast_fixture.py`](packages/domain/src/orderlab/analysis/sast_fixture.py) | Semgrep + Bandit, Opengrep |
+| Taint | [`packages/domain/src/orderlab/analysis/taint_fixture.py`](packages/domain/src/orderlab/analysis/taint_fixture.py) | Opengrep taint mode |
+| Dead code | [`packages/domain/src/orderlab/analysis/dead_code.py`](packages/domain/src/orderlab/analysis/dead_code.py) | vulture, pylint |
+| Call graph | [`packages/domain/src/orderlab/analysis/call_graph_sample.py`](packages/domain/src/orderlab/analysis/call_graph_sample.py) | pyan3 + astroid, Beniget |
+| Vulnerable pins | [`requirements-runtime.txt`](requirements-runtime.txt) | pip-audit, Trivy |
 
 The duplicate pair also co-changes three times in the git history, so a
 change-coupling tool and a duplication tool should agree on it.
@@ -235,7 +235,7 @@ families.
 `six` sits beside them in a clearly separated support section — paramiko
 2.10.1 imports it without declaring it, and cryptography 42 no
 longer supplies it by accident. Every one is genuinely imported by
-[`apps/typescript/apps/python/apps/python/packages/domain/src/orderlab/platform/integrations.py`](apps/typescript/apps/python/apps/python/packages/domain/src/orderlab/platform/integrations.py) --
+[`packages/domain/src/orderlab/platform/integrations.py`](packages/domain/src/orderlab/platform/integrations.py) --
 a pin nothing imports produces a manifest-versus-source disagreement that looks
 like a tool defect and is not.
 

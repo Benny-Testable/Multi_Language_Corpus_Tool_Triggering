@@ -28,4 +28,6 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - run: npm audit --omit=dev --audit-level=high
+      - name: npm audit (TypeScript workspace lockfile)
+        working-directory: apps/typescript
+        run: npm audit --omit=dev --audit-level=high
