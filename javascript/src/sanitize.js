@@ -2,7 +2,7 @@
 
 function sanitizeText(input) {
   if (typeof input !== 'string') return '';
-  return input.replace(/[<>]/g, '').trim().slice(0, 240);
+  return input.replace(/[<>]/g, '').trim().slice(0, 240).trimEnd();
 }
 
 function allowRole(role) {
