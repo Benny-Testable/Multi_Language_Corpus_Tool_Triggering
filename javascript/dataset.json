@@ -59,7 +59,7 @@
       "pin": "cccc==3.2.0 (distro package)",
       "status": "not_installed",
       "measured": false,
-      "note": "CCCC (C and C++ Code Counter) is a native program, not installable via npm/pip on this host. It parses C, C++, Ada and Java, not JavaScript, so on this branch's JavaScript it is not expected to produce meaningful metrics (see Tool Clean (Synthetic Data)/cccc/README.md). Version 3.2.0 is the Debian package's upstream version; it was not confirmed against the upstream project."
+      "note": "CCCC (C and C++ Code Counter) is a native program, not installable via npm/pip on this host. It parses C, C++, Ada and Java, not JavaScript, so on this branch's JavaScript it is not expected to produce meaningful metrics (see Tool-Triggering-Synthetic-Data/cccc/README.md). Version 3.2.0 is the Debian package's upstream version; it was not confirmed against the upstream project."
     },
     {
       "tool": "jscpd",
@@ -311,7 +311,7 @@
       "pin": "cccc==3.2.0 (distro package)",
       "status": "not_installed",
       "measured": false,
-      "note": "CCCC (C and C++ Code Counter) is a native program, not installable via npm/pip on this host. It parses C, C++, Ada and Java, not JavaScript, so on this branch's JavaScript it is not expected to produce meaningful metrics (see Tool Clean (Synthetic Data)/cccc/README.md). Version 3.2.0 is the Debian package's upstream version; it was not confirmed against the upstream project."
+      "note": "CCCC (C and C++ Code Counter) is a native program, not installable via npm/pip on this host. It parses C, C++, Ada and Java, not JavaScript, so on this branch's JavaScript it is not expected to produce meaningful metrics (see Tool-Triggering-Synthetic-Data/cccc/README.md). Version 3.2.0 is the Debian package's upstream version; it was not confirmed against the upstream project."
     },
     {
       "tool": "Dolos",
@@ -398,7 +398,7 @@
       "alternativeTool": "cccc",
       "alternativeVersion": "3.2.0",
       "compatNotes": [
-        "CCCC parses C, C++, Ada and Java, not JavaScript (see Tool Clean (Synthetic Data)/cccc/README.md)."
+        "CCCC parses C, C++, Ada and Java, not JavaScript (see Tool-Triggering-Synthetic-Data/cccc/README.md)."
       ]
     },
     {

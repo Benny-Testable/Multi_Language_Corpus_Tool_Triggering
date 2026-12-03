@@ -22,14 +22,14 @@ status on this Node family vary.
 
 ## Supported tools
 
-24 tool folders are wired on this corpus (one `Tool Triggering (Synthetic Data)/<dir>/` folder
+24 tool folders are wired on this corpus (one `Tool-Triggering-Synthetic-Data/<dir>/` folder
 each, covering the 103-metric white-box framework): the 23 tools of the tool list,
 plus `eslint-scope`, the data-flow script behind the "ESLint (eslint-scope)" entry.
 **16 of them run on Node 20; 8 do not.**
 
 That is the measurement, not a defect. A tool that cannot run exits **3**,
 not 0 -- a skip that looks like a pass is the failure mode this corpus
-exists to expose. Every `Tool Triggering (Synthetic Data)/<dir>/trigger.yaml` records whether its status
+exists to expose. Every `Tool-Triggering-Synthetic-Data/<dir>/trigger.yaml` records whether its status
 here was actually invoked and observed by Claude Code (`measured: true`) or
 is a real npm-registry `engines.node` claim not yet individually
 invoke-verified on this exact family (`measured: false`) -- declared support
@@ -61,7 +61,7 @@ is a claim, invoking is the fact, and this corpus never blurs the two.
 | Tool | Role | Status | Why |
 | --- | --- | --- | --- |
 | `debtmap` | alternative | not installed | debtmap is a Rust CLI (`cargo install debtmap`; version 0.24.1 on crates.io), not present on this host. The Clean corpus's debtmap README records it built from crates.io and run for real there. |
-| `cccc` | alternative | not installed | CCCC (C and C++ Code Counter) is a native program, not installable via npm/pip on this host. It parses C, C++, Ada and Java, not JavaScript, so on this branch's JavaScript it is not expected to produce meaningful metrics (see Tool Clean (Synthetic Data)/cccc/README.md). Version 3.2.0 is the Debian package's upstream version; it was not confirmed against the upstream project. |
+| `cccc` | alternative | not installed | CCCC (C and C++ Code Counter) is a native program, not installable via npm/pip on this host. It parses C, C++, Ada and Java, not JavaScript, so on this branch's JavaScript it is not expected to produce meaningful metrics (see Tool-Triggering-Synthetic-Data/cccc/README.md). Version 3.2.0 is the Debian package's upstream version; it was not confirmed against the upstream project. |
 | `Dolos` | alternative | not installed | dolos's native tree-sitter step needs a C++ toolchain -- already documented as absent on this host by the C#/Python sibling corpora's own precedent; installs with --ignore-scripts, which skips the native build |
 | `oxlint` | alternative | skipped | same oxlint 1.16.0-vs-1.83.0 range-drift break as N18; 1.83.0 resolves here even more often since N20 favours newer optional native bindings. |
 | `OpenGrep` | alternative | not installed | standalone binary, not installable via npm/pip on this host -- same category as Dolos's native step and the Python corpus's own Trivy/OpenGrep entries |
@@ -87,7 +87,7 @@ node src/index.js
 ```
 npm test              # mocha tests/**/*.test.js
 npm run coverage      # nyc + mocha
-node "Tool Triggering (Synthetic Data)/full_check.js"   # cross-file consistency audit
+node "Tool-Triggering-Synthetic-Data/full_check.js"   # cross-file consistency audit
 ```
 
 
@@ -98,9 +98,9 @@ declared status and what a working run should find. Run one tool directly,
 or all of them:
 
 ```
-bash "Tool Triggering (Synthetic Data)/eslint/run_eslint.sh"
-node "Tool Triggering (Synthetic Data)/tool_integration.js" --run
-node "Tool Triggering (Synthetic Data)/tool_integration.js" --verify
+bash "Tool-Triggering-Synthetic-Data/eslint/run_eslint.sh"
+node "Tool-Triggering-Synthetic-Data/tool_integration.js" --run
+node "Tool-Triggering-Synthetic-Data/tool_integration.js" --verify
 ```
 
 `--run` distinguishes three outcomes: a tool that ran, a tool that skipped
@@ -118,7 +118,7 @@ reason it does not. Only the third is a finding.
 ```
 javascript-combos/  (JS_V20_VITE_NPM_MONO)
 |-- .github/
-|-- Tool Triggering (Synthetic Data)/  (24 tool directories + _skip.sh, tool_integration.js, full_check.js)
+|-- Tool-Triggering-Synthetic-Data/  (24 tool directories + _skip.sh, tool_integration.js, full_check.js)
 |-- scripts/
 |-- src/
 |-- tests/

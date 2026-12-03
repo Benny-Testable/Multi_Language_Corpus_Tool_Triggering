@@ -29,9 +29,9 @@ Each folder keeps its own README with the metric test data map for that language
 │       ├── ci.yml                              job "python" and job "javascript"
 │       └── javascript-scheduled-security.yml   weekly secret scan + npm audit
 ├── python/        pyproject.toml, requirements*, packages/, services/, tests/, infra/,
-│                  Tool Triggering (Synthetic Data)/<tool>/
+│                  Tool-Triggering-Synthetic-Data/<tool>/
 └── javascript/    package.json, package-lock.json, src/, tests/, infra/,
-                   Tool Triggering (Synthetic Data)/<tool>/
+                   Tool-Triggering-Synthetic-Data/<tool>/
 ```
 
 ## Design choices
@@ -57,11 +57,11 @@ There are three `dataset.json` files, with different jobs:
 | `javascript/dataset.json` | The JavaScript data map. The only one the JavaScript scripts read. |
 
 The platform's analysis does not read any of them. They are read by `full_check` and
-`tool_integration` in each language's `Tool Triggering (Synthetic Data)` folder.
+`tool_integration` in each language's `Tool-Triggering-Synthetic-Data` folder.
 
 ## Known limits
 
 - The two projects do not call each other; this repository is two independent projects side by side,
   not an integrated application.
-- The `Tool Triggering (Synthetic Data)` folder name keeps its spaces and parentheses because the
+- The `Tool-Triggering-Synthetic-Data` folder name keeps its spaces and parentheses because the
   audit scripts reference it by that exact name.

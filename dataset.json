@@ -15,7 +15,7 @@
       "folder": "python",
       "manifest": "python/pyproject.toml",
       "dataset": "python/dataset.json",
-      "toolFolder": "python/Tool Triggering (Synthetic Data)",
+      "toolFolder": "python/Tool-Triggering-Synthetic-Data",
       "ci": ".github/workflows/ci.yml (job: python)"
     },
     {
@@ -23,7 +23,7 @@
       "folder": "javascript",
       "manifest": "javascript/package.json",
       "dataset": "javascript/dataset.json",
-      "toolFolder": "javascript/Tool Triggering (Synthetic Data)",
+      "toolFolder": "javascript/Tool-Triggering-Synthetic-Data",
       "ci": ".github/workflows/ci.yml (job: javascript)"
     }
   ]

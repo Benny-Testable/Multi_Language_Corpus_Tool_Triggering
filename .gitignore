@@ -3,6 +3,6 @@ node_modules/
 __pycache__/
 *.pyc
 .pytest_cache/
-coverage/
+/javascript/coverage/
 reports/
 .DS_Store
