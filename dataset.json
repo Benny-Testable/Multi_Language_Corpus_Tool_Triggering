@@ -43,5 +43,96 @@
   "commands": {
     "build": "make build",
     "test": "make test"
+  },
+  "expectedFindings": {
+    "performance": {
+      "semgrepFindings": 9,
+      "locations": [
+        {
+          "file": "typescript/packages/domain/src/performance/order-lookup.ts",
+          "rules": [
+            "ts-fetch-in-for-await"
+          ]
+        },
+        {
+          "file": "typescript/packages/domain/src/performance/report-matrix.ts",
+          "rules": [
+            "ts-triple-for",
+            "ts-push-nested-loop"
+          ]
+        },
+        {
+          "file": "typescript/packages/domain/src/performance/shared-totals.ts",
+          "rules": [
+            "ts-shared-mutation-async"
+          ]
+        },
+        {
+          "file": "java/src/main/java/com/pramora/testable/benchmark/OrderLookup.java",
+          "rules": [
+            "java-db-in-for"
+          ]
+        },
+        {
+          "file": "java/src/main/java/com/pramora/testable/benchmark/ReportMatrix.java",
+          "rules": [
+            "java-triple-for",
+            "java-new-in-double-loop"
+          ]
+        },
+        {
+          "file": "java/src/main/java/com/pramora/testable/benchmark/SharedCounter.java",
+          "rules": [
+            "java-thread-loop"
+          ]
+        }
+      ],
+      "highComplexity": [
+        "typescript/packages/domain/src/performance/shipping-classifier.ts",
+        "java/src/main/java/com/pramora/testable/benchmark/ShippingClassifier.java"
+      ],
+      "circularDependencies": [
+        [
+          "typescript/packages/domain/src/performance/cycle-invoice.ts",
+          "typescript/packages/domain/src/performance/cycle-ledger.ts"
+        ],
+        [
+          "java/src/main/java/com/pramora/testable/benchmark/invoice/InvoiceLabel.java",
+          "java/src/main/java/com/pramora/testable/benchmark/ledger/LedgerLabel.java"
+        ]
+      ]
+    },
+    "security": {
+      "unapprovedSecrets": [
+        "security-fixtures/settings.sample.json"
+      ],
+      "baselineApprovedSecrets": [
+        "security-fixtures/config.sample.env"
+      ],
+      "secretsInHistoryOnly": [
+        "security-fixtures/old-deploy.env"
+      ],
+      "iacMisconfigurations": [
+        "infra/security-fixtures/main.tf",
+        "infra/security-fixtures/pod.yaml"
+      ]
+    },
+    "compliance": {
+      "piiLoggingSemgrepFindings": 5,
+      "locations": [
+        {
+          "file": "typescript/compliance-fixtures/student-logger.ts",
+          "findings": 3
+        },
+        {
+          "file": "java/compliance-fixtures/StudentLogger.java",
+          "findings": 2
+        }
+      ],
+      "piiData": [
+        "typescript/compliance-fixtures/students.sample.json",
+        "java/compliance-fixtures/students.sample.csv"
+      ]
+    }
   }
 }
