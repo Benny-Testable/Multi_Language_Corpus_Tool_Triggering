@@ -74,6 +74,7 @@ dataset.json             covers both languages; typescript/ and java/ hold sub-d
 Makefile                 build and test entry point
 .github/workflows/       ci.yml builds, tests and runs the tool triggers
 infra/, docs/            IaC test data, documentation
+security-fixtures/       planted fake secrets for the secret scanners
 ```
 
 Both git histories (TypeScript from `TS_V22_ESBUILD_BUN_MICRO` and Java
