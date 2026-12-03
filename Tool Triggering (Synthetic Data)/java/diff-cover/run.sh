@@ -21,7 +21,7 @@ case "diff-cover" in
   diff-cover) [ -n "${JACOCO_XML:-}" ] || exit 3 ;;
 esac
 
-diff-cover "$JACOCO_XML" --compare-branch="${BASE_BRANCH:-main}" --html-report "../Tool Triggering (Synthetic Data)/java/diff-cover/out/report.html"
+diff-cover "$JACOCO_XML" --compare-branch="${BASE_BRANCH:-HEAD~1}" --html-report "../Tool Triggering (Synthetic Data)/java/diff-cover/out/report.html"
 rc=$?
 # propagate the tool's own skipped/not-installed codes instead of flattening them to 1
 case $rc in

@@ -7,6 +7,8 @@ Java 11 and Python 3.12 white-box tool-evaluation fixtures in one repository.
 | Java 11 | Maven, thin JAR | Monolith | [`java/`](java/) | `Tool Triggering (Synthetic Data)/java/` (19) |
 | Python 3.12.11 | setuptools, pip | Microservices | [`python/`](python/) | `Tool Triggering (Synthetic Data)/python/` (29) |
 
+Branch: `PY_V312_JV11` (Python 3.12, Java 11).
+
 ## Layout
 
 ```
@@ -37,7 +39,7 @@ cd java   && bash "../Tool Triggering (Synthetic Data)/java/pmd/run.sh"
 
 - [Java notes](java/README.md) and [`java/dataset.json`](java/dataset.json)
 - [Python notes](python/README.md) and [`python/dataset.json`](python/dataset.json)
-- [`dataset.json`](dataset.json): index of both languages
+- [`dataset.json`](dataset.json): index only. Each language's own `dataset.json` is its answer key.
 
 The dependency pins that look old are planted vulnerabilities. Do not upgrade them.
 

@@ -1,5 +1,8 @@
 {
   "repository": "multi-language-corpus-tool-triggering",
+  "branch": "PY_V312_JV11",
+  "role": "index",
+  "note": "Index only. java/dataset.json and python/dataset.json are the answer keys for their own language.",
   "architecture": "Multi-language monorepo",
   "languages": [
     {
