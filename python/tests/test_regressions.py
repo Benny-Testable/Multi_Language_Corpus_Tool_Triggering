@@ -18,3 +18,8 @@ def test_tax_channel_lookup_ignores_case_and_whitespace():
     assert TaxTable().rate_for(' Retail ', 'US') == 0.0825
     with pytest.raises(UnknownChannel):
         TaxTable().rate_for('kiosk', 'US')
+
+
+def test_volume_bonus_rejects_negative_units():
+    with pytest.raises(ValueError):
+        PricingRules().volume_bonus(-1)

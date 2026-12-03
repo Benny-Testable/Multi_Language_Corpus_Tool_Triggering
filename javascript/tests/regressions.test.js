@@ -26,3 +26,12 @@ describe('regressions: result', function () {
     assert.throws(() => mapResult(ok(1), null), /requires a function/);
   });
 });
+
+const { toProductId } = require('../src/ids');
+
+describe('regressions: ids', function () {
+  it('rejects sequences beyond the safe integer range', function () {
+    assert.throws(() => toProductId(2 ** 60), TypeError);
+    assert.strictEqual(toProductId(7), 'GM-0007');
+  });
+});
