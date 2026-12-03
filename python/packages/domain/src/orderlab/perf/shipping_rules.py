@@ -34,4 +34,6 @@ def shipping_fee(region: str, weight: int, express: bool, member: bool, fragile:
             fee += 15
         else:
             fee += 5
+    if region not in ("US", "EU", "APAC") and weight > 70:
+        fee += 30
     return fee

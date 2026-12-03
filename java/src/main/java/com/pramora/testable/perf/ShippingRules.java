@@ -48,6 +48,9 @@ public class ShippingRules {
                 fee += 5;
             }
         }
+        if (weight > 70 && !"US".equals(region) && !"EU".equals(region) && !"APAC".equals(region)) {
+            fee += 30;
+        }
         return fee;
     }
 }
