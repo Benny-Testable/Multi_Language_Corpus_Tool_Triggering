@@ -42,7 +42,9 @@
   },
   "commands": {
     "build": "make build",
-    "test": "make test"
+    "test": "make test",
+    "testIntegration": "make test-integration",
+    "lint": "make lint"
   },
   "expectedFindings": {
     "performance": {
