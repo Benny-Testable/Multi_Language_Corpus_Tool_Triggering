@@ -1,0 +1,22 @@
+{
+  "repository": "js-python-combo-tool-triggering",
+  "layout": "one folder per language; each folder is a self-contained project",
+  "projects": [
+    {
+      "language": "Python",
+      "folder": "python",
+      "manifest": "python/pyproject.toml",
+      "dataset": "python/dataset.json",
+      "toolFolder": "python/Tool Triggering (Synthetic Data)",
+      "ci": ".github/workflows/ci.yml (job: python)"
+    },
+    {
+      "language": "JavaScript",
+      "folder": "javascript",
+      "manifest": "javascript/package.json",
+      "dataset": "javascript/dataset.json",
+      "toolFolder": "javascript/Tool Triggering (Synthetic Data)",
+      "ci": ".github/workflows/ci.yml (job: javascript)"
+    }
+  ]
+}
