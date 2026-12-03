@@ -25,7 +25,7 @@ namespace OrderKit.Perf
             string text = "";
             foreach (int row in rows)
             {
-                var buffer = new int[100_000];      // large array on every iteration
+                var buffer = new int[250_000];      // large array on every iteration
                 text = text + row + ",";            // string rebuilt on every iteration
                 buffer[0] = text.Length;
             }

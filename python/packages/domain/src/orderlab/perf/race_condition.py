@@ -5,7 +5,7 @@ counter = {"value": 0}
 
 
 def _bump(times):
-    for _ in range(times):
+    for _ in range(times * 2):
         current = counter["value"]
         counter["value"] = current + 1   # read-modify-write, no lock
 
