@@ -15,6 +15,18 @@ public class MatrixTotals {
         return total;
     }
 
+    public String pairGrid(int size) {
+        String cells = "";
+        for (int x = 0; x < size; x++) {
+            for (int y = 0; y < size; y++) {
+                for (int z = 0; z < size; z++) {
+                    cells += x + "," + y + "," + z + ";";
+                }
+            }
+        }
+        return cells;
+    }
+
     public int matchingQuads(int[] values, int target) {
         int found = 0;
         for (int a : values) {
