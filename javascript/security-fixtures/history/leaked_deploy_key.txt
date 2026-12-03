@@ -1,5 +1,0 @@
-# FAKE. Committed on purpose and deleted in a later commit, so it stays in git history only (javascript copy).
------BEGIN FAKE DEPLOY KEY-----
-ZmFrZS1kZXBsb3kta2V5LW5vdC1hLXJlYWwtc2VjcmV0LTAwMDEyMzQ1Njc4OWFiY2RlZg==
------END FAKE DEPLOY KEY-----
-FAKE_DEPLOY_TOKEN=fake-deploy-token-0000-not-real-1111
