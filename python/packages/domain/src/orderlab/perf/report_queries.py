@@ -29,3 +29,10 @@ def padded_rows(count: int) -> List[str]:
         buffer = ["x"] * 10000  # large list allocated on every pass
         rows.append("".join(buffer)[:8] + str(index))
     return rows
+
+
+def labels_for(repository: FakeOrderRepository, order_ids: List[int]) -> List[str]:
+    labels = []
+    for order_id in order_ids:
+        labels.append("{0}:{1}".format(order_id, repository.find_total(order_id)))
+    return labels

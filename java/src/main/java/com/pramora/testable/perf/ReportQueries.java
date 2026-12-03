@@ -16,6 +16,14 @@ public class ReportQueries {
         return total;
     }
 
+    public List<String> labelsFor(FakeOrderRepository repository, List<Integer> orderIds) {
+        List<String> labels = new ArrayList<>();
+        for (int orderId : orderIds) {
+            labels.add(orderId + ":" + repository.findTotal(orderId));
+        }
+        return labels;
+    }
+
     public List<String> paddedRows(int count) {
         List<String> rows = new ArrayList<>();
         for (int i = 0; i < count; i++) {
