@@ -9,3 +9,8 @@ recommended replacement now that ba-dua is ruled out by its Java 10 ceiling.
 Requires a small driver class against the Spoon API; the analyser itself is not a CLI.
 Pinned: Spoon 11.5.1. Requires JDK 17+, so it is unavailable on the java8 and java11
 families — the runner exits 3 there.
+
+## Folder contents
+
+Only `README.md`, `run.sh` and `trigger.yaml`. There is no source code here, so nothing
+needs to be added to `java/pom.xml`. This tool does not run on this branch (see above).

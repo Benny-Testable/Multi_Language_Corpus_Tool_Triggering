@@ -8,3 +8,8 @@ version it links.
 
 Not published to Maven Central under a stable coordinate; the runner exits 4
 (not-installed) until a jar is placed here. Documented rather than silently omitted.
+
+## Folder contents
+
+Only `README.md`, `run.sh` and `trigger.yaml`. There is no source code here, so nothing
+needs to be added to `java/pom.xml`. This tool does not run on this branch (see above).

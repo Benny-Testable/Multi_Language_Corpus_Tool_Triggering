@@ -8,3 +8,8 @@ standalone analyser, so it changes the compiler invocation rather than adding a 
 
 The runner exits 3 (skipped-cannot-run) unless the build is configured with Error Prone.
 Wiring Error Prone into all four build systems is a separate decision, not a default.
+
+## Folder contents
+
+Only `README.md`, `run.sh` and `trigger.yaml`. There is no source code here, so nothing
+needs to be added to `java/pom.xml`. This tool does not run on this branch (see above).

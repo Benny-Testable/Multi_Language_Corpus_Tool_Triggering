@@ -12,3 +12,8 @@ tops out at **Java 10** class files. It cannot read java11 bytecode or above.
 
 The runner exits 3 (skipped-cannot-run) on any family above java10 rather than pretending
 to have run. This corpus's `active-degraded` tool.
+
+## Folder contents
+
+Only `README.md`, `run.sh` and `trigger.yaml`. There is no source code here, so nothing
+needs to be added to `java/pom.xml`. This tool does not run on this branch (see above).

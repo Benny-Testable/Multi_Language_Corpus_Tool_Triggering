@@ -10,3 +10,8 @@ the fabricated `unilyze` entry in the C# sheet.
 
 The runner always exits 3 (skipped-cannot-run). It will keep doing so until the block is
 reassigned to Spoon or a repaired ba-dua.
+
+## Folder contents
+
+Only `README.md`, `run.sh` and `trigger.yaml`. There is no source code here, so nothing
+needs to be added to `java/pom.xml`. This tool does not run on this branch (see above).
