@@ -1,0 +1,15 @@
+# Deliberately insecure Kubernetes pod for the IaC scanners. Fake image and names.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: fake-privileged-pod
+spec:
+  hostNetwork: true
+  hostPID: true
+  containers:
+    - name: fake-app
+      image: example.invalid/fake-app:latest
+      securityContext:
+        privileged: true
+        runAsUser: 0
+        allowPrivilegeEscalation: true
