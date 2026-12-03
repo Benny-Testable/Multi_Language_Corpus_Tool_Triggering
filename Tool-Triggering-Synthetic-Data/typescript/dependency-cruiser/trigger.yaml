@@ -9,11 +9,13 @@ architecture: "Microservices"
 module: "workspace"
 package_manager: "bun"
 bundler: "esbuild"
+workspace_root: apps/typescript
+analysis_units: [apps/typescript]
 project: packages/domain/package.json
 tests: tests/
 tools_project: "Tool-Triggering-Synthetic-Data/typescript/"
 pinned-version: "18.2.0"
-config: "Tool-Triggering-Synthetic-Data/typescript/dependency-cruiser/.dependency-cruiser.cjs"
+config: ".dependency-cruiser.cjs"
 target_files: [packages/domain/src]
-command: "node_modules/.bin/depcruise --config 'Tool-Triggering-Synthetic-Data/typescript/dependency-cruiser/.dependency-cruiser.cjs' 'packages/domain/src/**/*.ts'"
+command: "node_modules/.bin/depcruise --config .dependency-cruiser.cjs 'packages/domain/src/**/*.ts'"
 produces: "dependency graph + rule violations + fan-in/fan-out"
