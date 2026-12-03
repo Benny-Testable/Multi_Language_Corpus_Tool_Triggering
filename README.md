@@ -35,6 +35,9 @@ Needs Node 22, JDK 11 or newer, Maven and make.
 ```bash
 make build    # Java jar, then TypeScript
 make test     # both test suites, then the TypeScript -> Java integration tests
+make test-integration   # only the TypeScript -> Java integration tests (run make build first)
+make lint     # ESLint, then Checkstyle, PMD and SpotBugs reports
+make clean    # remove build output and reports
 ```
 
 Run it (two terminals), or use `make docker`:
