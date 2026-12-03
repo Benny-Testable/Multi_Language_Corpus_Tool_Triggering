@@ -109,5 +109,97 @@
     "testCount": 7
   },
   "build": "make build",
-  "test": "make test"
+  "test": "make test",
+  "testDataExpectedFindings": {
+    "note": "Expected findings for the added test data. Entries above are unchanged and describe the corpus before this data was added.",
+    "performance": {
+      "folders": [
+        "python/packages/domain/src/orderlab/perf",
+        "java/src/main/java/com/pramora/testable/perf"
+      ],
+      "nPlusOne": [
+        "python/packages/domain/src/orderlab/perf/report_queries.py#total_for",
+        "python/packages/domain/src/orderlab/perf/report_queries.py#labels_for",
+        "java/src/main/java/com/pramora/testable/perf/ReportQueries.java#totalFor",
+        "java/src/main/java/com/pramora/testable/perf/ReportQueries.java#labelsFor"
+      ],
+      "nestedLoops": [
+        "python/packages/domain/src/orderlab/perf/matrix.py#triple_sum",
+        "python/packages/domain/src/orderlab/perf/matrix.py#matching_quads",
+        "python/packages/domain/src/orderlab/perf/matrix.py#pair_grid",
+        "java/src/main/java/com/pramora/testable/perf/MatrixTotals.java#tripleSum",
+        "java/src/main/java/com/pramora/testable/perf/MatrixTotals.java#matchingQuads",
+        "java/src/main/java/com/pramora/testable/perf/MatrixTotals.java#pairGrid"
+      ],
+      "allocationInLoop": [
+        "python/packages/domain/src/orderlab/perf/report_queries.py#padded_rows",
+        "python/packages/domain/src/orderlab/perf/matrix.py#pair_grid",
+        "java/src/main/java/com/pramora/testable/perf/ReportQueries.java#paddedRows",
+        "java/src/main/java/com/pramora/testable/perf/MatrixTotals.java#pairGrid"
+      ],
+      "raceCondition": [
+        "python/packages/domain/src/orderlab/perf/shared_counter.py#_add",
+        "java/src/main/java/com/pramora/testable/perf/SharedCounter.java#runWorkers"
+      ],
+      "highComplexity": [
+        "python/packages/domain/src/orderlab/perf/shipping_rules.py#shipping_fee",
+        "java/src/main/java/com/pramora/testable/perf/ShippingRules.java#fee"
+      ],
+      "circularDependency": [
+        [
+          "python/packages/domain/src/orderlab/perf/cycle_a.py",
+          "python/packages/domain/src/orderlab/perf/cycle_b.py"
+        ],
+        [
+          "java/src/main/java/com/pramora/testable/perf/CycleA.java",
+          "java/src/main/java/com/pramora/testable/perf/CycleB.java"
+        ]
+      ],
+      "unusedImports": [
+        "python/packages/domain/src/orderlab/perf/report_queries.py: os",
+        "python/packages/domain/src/orderlab/perf/matrix.py: math",
+        "python/packages/domain/src/orderlab/perf/shipping_rules.py: sys",
+        "java/src/main/java/com/pramora/testable/perf/ReportQueries.java: LinkedList, Set",
+        "java/src/main/java/com/pramora/testable/perf/ShippingRules.java: java.io.File"
+      ],
+      "partialTests": [
+        "python/tests/perf_fixtures/test_perf_partial.py",
+        "java/src/test/java/com/pramora/testable/perf/PerfPartialTest.java"
+      ],
+      "pythonPerfStatementCoveragePercent": 40,
+      "followUpCommits": 3
+    },
+    "security": {
+      "secretFiles": [
+        "security-fixtures/config.sample.env",
+        "security-fixtures/settings.sample.json"
+      ],
+      "baseline": ".secrets.baseline",
+      "approvedInBaseline": "detect-secrets findings in security-fixtures/config.sample.env (4)",
+      "notApproved": "detect-secrets findings in security-fixtures/settings.sample.json (3)",
+      "secretOnlyInHistory": "security-fixtures/history-only.sample.env",
+      "iac": {
+        "openPorts22And3389": "infra/security-fixtures/main.tf",
+        "unencryptedBucket": "infra/security-fixtures/main.tf",
+        "publicBucket": "infra/security-fixtures/main.tf",
+        "privilegedRootPod": "infra/security-fixtures/privileged-pod.yaml"
+      }
+    },
+    "compliance": {
+      "piiData": [
+        "python/compliance-fixtures/students.sample.json",
+        "java/compliance-fixtures/students.sample.csv"
+      ],
+      "piiLogging": [
+        "python/compliance-fixtures/enrollment_logger.py",
+        "java/compliance-fixtures/EnrollmentLogger.java"
+      ],
+      "fakeRecordsPerDataFile": 3
+    },
+    "testCountsAfterAddition": {
+      "javaUnit": 33,
+      "pythonUnit": 71,
+      "integration": 7
+    }
+  }
 }
