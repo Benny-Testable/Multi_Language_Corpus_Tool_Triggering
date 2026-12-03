@@ -7,7 +7,7 @@ branch: "TS22_JV11"
 scenario: "2 - Microservices"
 architecture: "Microservices"
 module: "workspace"
-package_manager: "bun"
+package_manager: "npm"
 bundler: "esbuild"
 project: packages/domain/package.json
 tests: tests/

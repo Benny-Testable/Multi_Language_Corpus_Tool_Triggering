@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# TypeScript compiler (tsc) runner -- branch TS-152 (Node 22, bun, Microservices).
+# TypeScript compiler (tsc) runner -- branch TS-152 (Node 22, npm, Microservices).
 set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$REPO_ROOT"
@@ -20,7 +20,7 @@ pkgver() {
 # pins. @cyclonedx/cdxgen depends on @appthreat/atom-parsetools, which depends on
 # @typescript/typescript6, which depends on "@typescript/old": "npm:typescript@^6"
 # -- an aliased TypeScript that declares its own `tsc` bin. npm, yarn and pnpm
-# give the DIRECT dependency's bin priority; **bun does not**, and links the
+# give the DIRECT dependency's bin priority; **some runners do not**, and links the
 # transitive TypeScript 6.0.3 over the declared 5.9.3.
 #
 # The result is a repo where `require('typescript')` is 5.9.3 (so
