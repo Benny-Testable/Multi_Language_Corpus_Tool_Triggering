@@ -30,4 +30,4 @@ def shipping_class(weight, zone, express, fragile, tier):
         elif weight > 30 and fragile:
             return "A-HF"
         return "A"
-    return "other"
+    return "unknown"

@@ -29,7 +29,7 @@ namespace OrderKit.Perf
                     else if (weight > 60) return "A-H";
                     return "A";
                 default:
-                    return "other";
+                    return "unknown";
             }
         }
     }
