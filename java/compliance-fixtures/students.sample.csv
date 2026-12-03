@@ -1,0 +1,3 @@
+name,email,phone,dob,student_id,ssn
+Test Student One,student.one@example.com,555-0101,2012-04-09,STU-0001,000-12-3456
+Test Student Two,student.two@example.com,555-0102,2013-09-21,STU-0002,000-12-3457

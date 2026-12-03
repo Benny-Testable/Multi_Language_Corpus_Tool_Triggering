@@ -1,0 +1,4 @@
+[
+  { "name": "Test Student One", "email": "student.one@example.com", "phone": "555-0101", "dob": "2012-04-09", "student_id": "STU-0001", "ssn": "000-12-3456" },
+  { "name": "Test Student Two", "email": "student.two@example.com", "phone": "555-0102", "dob": "2013-09-21", "student_id": "STU-0002", "ssn": "000-12-3457" }
+]
