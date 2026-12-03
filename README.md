@@ -45,3 +45,23 @@ Each folder keeps its own README with the metric test data map for that language
   they are separated from the other language and from each other.
 - **The two projects are intentionally independent.** The repository exists to trigger each
   language's analysis tools in one checkout, not to be one running application.
+
+## Which `dataset.json` is which
+
+There are three `dataset.json` files, with different jobs:
+
+| File | Role |
+|---|---|
+| `dataset.json` (root) | Index only: lists the two projects and points to the files below. No test data. |
+| `python/dataset.json` | The Python data map: branch variables and expected tool results. The only one the Python scripts read. |
+| `javascript/dataset.json` | The JavaScript data map. The only one the JavaScript scripts read. |
+
+The platform's analysis does not read any of them. They are read by `full_check` and
+`tool_integration` in each language's `Tool Triggering (Synthetic Data)` folder.
+
+## Known limits
+
+- The two projects do not call each other; this repository is two independent projects side by side,
+  not an integrated application.
+- The `Tool Triggering (Synthetic Data)` folder name keeps its spaces and parentheses because the
+  audit scripts reference it by that exact name.

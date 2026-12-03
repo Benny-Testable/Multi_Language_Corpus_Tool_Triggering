@@ -1,6 +1,14 @@
 {
   "repository": "js-python-combo-tool-triggering",
   "layout": "one folder per language; each folder is a self-contained project",
+  "datasetPolicy": {
+    "thisFile": "Index only. Lists the projects and where each one's data lives. Holds no branch variables and no expected tool results; do not read it as test data.",
+    "authoritativePerLanguage": {
+      "python": "python/dataset.json",
+      "javascript": "javascript/dataset.json"
+    },
+    "rule": "Each language's expected results and branch variables are read ONLY from that language folder's dataset.json, by that language's full_check and tool_integration scripts. The platform's analysis does not read dataset.json."
+  },
   "projects": [
     {
       "language": "Python",
