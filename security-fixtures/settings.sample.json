@@ -1,0 +1,8 @@
+{
+  "_comment": "FAKE VALUES FOR SECRET-SCANNER TESTING. No real account, key or password.",
+  "service": "orderkit-sample",
+  "password": "Fake-Passw0rd-Not-Real-4826",
+  "api_key": "fake_Bw4Nk8Tz1Qx6Lm3Vd9Rh2Yc7Pf0Sj5Ga",
+  "private_key": "-----BEGIN RSA PRIVATE KEY-----\nFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKE\n-----END RSA PRIVATE KEY-----",
+  "aws_access_key_id": "AKIAIOSFODNN7EXAMPLE"
+}
