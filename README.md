@@ -7,8 +7,8 @@ One repository, two projects:
 | TypeScript (Node 22, esbuild, bun, Microservices) | repository root: `packages/`, `services/`, `tests/` | `bun install --frozen-lockfile` | `TS_V22_ESBUILD_BUN_MICRO` |
 | Java 11 (Maven, thin jar, monolith) | [`java/`](java/README.md) | `cd java && mvn -B verify` | `JV_V11_MAVEN_THINJAR_MONO_2` |
 
-Shared by both: `.github/` (workflows with a `typescript` and a `java` job), `Tool Triggering (Synthetic Data)/` (one folder per tool;
-diff-cover, grype, lizard and pydriller serve both languages), `infra/` (IaC test data) and `docs/`. Both git histories are kept.
+Shared by both: `.github/` (workflows with a `typescript` and a `java` job), `tool-triggering/` (TypeScript + shared tools) and `java/tool-triggering/` (Java-only tools;
+diff-cover, grype, lizard and pydriller serve both languages). Java-only tool folders (`jacoco`, `pmd`, `spotbugs`, etc.) live in `java/tool-triggering/`), `infra/` (IaC test data) and `docs/`. Both git histories are kept.
 
 The sections below describe the TypeScript project; the Java project is described in [`java/README.md`](java/README.md).
 
@@ -35,7 +35,7 @@ real Node 22.23.2 interpreter. None was written from memory.
 
 ## Supported tools
 
-53 tool families are wired. Each has a folder under `Tool Triggering (Synthetic Data)/` containing a
+53 tool families are wired. Each has a folder under `tool-triggering/` containing a
 `trigger.yaml` manifest, a runner, and its configuration.
 
 | Family | Pinned | Family | Pinned |
@@ -81,7 +81,7 @@ Declaring any of these would have produced a metric that cannot be computed.
 ## Build
 
 ```bash
-# bun is a standalone binary, not an npm package -- see Tool Triggering (Synthetic Data)/npm-audit/run_npm_audit.sh
+# bun is a standalone binary, not an npm package -- see tool-triggering/npm-audit/run_npm_audit.sh
 bun install --frozen-lockfile
 bun run build
 bun run bundle
@@ -152,7 +152,7 @@ http.request -> gateway-service -> order.submitted
 This matters because of what the JavaScript corpus got wrong: FlintAtlas's sheet
 said `Microservices` while the repository was a flat monolith with no
 workspaces, and its own README and `dataset.json` both said "monolith". Nothing
-in that repo compared the two. Here `Tool Triggering (Synthetic Data)/full_check.ts` fails the build if the
+in that repo compared the two. Here `tool-triggering/full_check.ts` fails the build if the
 declared architecture and the actual layout disagree.
 
 
@@ -170,7 +170,7 @@ with no extra flags**.
 | [`packages/domain/src/analysis/taint-fixture.ts`](packages/domain/src/analysis/taint-fixture.ts) | 4 taint flows + 1 sanitised control |
 | [`packages/domain/src/analysis/dead-code.ts`](packages/domain/src/analysis/dead-code.ts) | ts-prune, eslint-scope |
 | [`packages/domain/src/analysis/call-graph-sample.ts`](packages/domain/src/analysis/call-graph-sample.ts) | madge, dependency-cruiser -- depth 5, fan-out 6 |
-| Five pinned dependencies | npm audit, Grype, GitHub Advisories -- see [`Tool Triggering (Synthetic Data)/grype/PLANTED-CVES.md`](<Tool Triggering (Synthetic Data)/grype/PLANTED-CVES.md>) |
+| Five pinned dependencies | npm audit, Grype, GitHub Advisories -- see [`tool-triggering/grype/PLANTED-CVES.md`](<tool-triggering/grype/PLANTED-CVES.md>) |
 
 The duplicate pair sits in real service code, not in `analysis/`, because
 duplication inside a fixtures folder is trivially dismissed.
@@ -179,22 +179,22 @@ duplication inside a fixtures folder is trivially dismissed.
 ## Tool entry points
 
 ```bash
-ts-node "Tool Triggering (Synthetic Data)/tool_integration.ts"             # wiring banner
-ts-node "Tool Triggering (Synthetic Data)/tool_integration.ts" --list      # machine-readable list
-ts-node "Tool Triggering (Synthetic Data)/tool_integration.ts" --verify    # folder + manifest + runner for every tool
-ts-node "Tool Triggering (Synthetic Data)/tool_integration.ts" --run jscpd # one tool
-ts-node "Tool Triggering (Synthetic Data)/tool_integration.ts" --run-all   # every tool, in order
-ts-node "Tool Triggering (Synthetic Data)/full_check.ts"                   # cross-file consistency audit
+ts-node "tool-triggering/tool_integration.ts"             # wiring banner
+ts-node "tool-triggering/tool_integration.ts" --list      # machine-readable list
+ts-node "tool-triggering/tool_integration.ts" --verify    # folder + manifest + runner for every tool
+ts-node "tool-triggering/tool_integration.ts" --run jscpd # one tool
+ts-node "tool-triggering/tool_integration.ts" --run-all   # every tool, in order
+ts-node "tool-triggering/full_check.ts"                   # cross-file consistency audit
 ```
 
-Every tool can also be run directly: `bash "Tool Triggering (Synthetic Data)/<tool>/run_<tool>.sh"`.
+Every tool can also be run directly: `bash "tool-triggering/<tool>/run_<tool>.sh"`.
 
 CI runs **every one of these runners** and uploads their output as artifacts.
 A CI file that only installs and tests would leave the declared tools unproven.
 
 ## Verification
 
-Every claim in this README is checked by `ts-node "Tool Triggering (Synthetic Data)/full_check.ts"`, which
+Every claim in this README is checked by `ts-node "tool-triggering/full_check.ts"`, which
 reads its expectations **from the repository** rather than from a hard-coded
 list -- including that `.nvmrc`, `package.json` engines, `dataset.json`, the CI
 workflow and all 26 `trigger.yaml` manifests agree on the Node version, the

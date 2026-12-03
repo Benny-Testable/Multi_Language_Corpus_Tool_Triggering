@@ -1,0 +1,20 @@
+tool: ts-path-coverage
+label: "ts-path-coverage (control-flow path coverage)"
+language: typescript
+node_version: "22"
+typescript_version: "5.9.3"
+branch: "TS22_JV11"
+scenario: "2 - Microservices"
+architecture: "Microservices"
+module: "workspace"
+package_manager: "bun"
+bundler: "esbuild"
+project: packages/domain/package.json
+tests: tests/
+tools_project: "tool-triggering/"
+pinned-version: null  # platform-internal tool
+config: null
+target_files: [packages/domain/src]
+command: "node $WHITEBOX_TOOLS_ROOT/ts_path_coverage.mjs packages/domain/src --coverage coverage-nyc"
+produces: "reports/ts-path-coverage.json"
+note: "Platform internal tool -- bundled worker script, not an npm package."

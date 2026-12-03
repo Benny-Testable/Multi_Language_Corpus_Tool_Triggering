@@ -27,4 +27,8 @@ java/target/
 .idea/
 *.iml
 # Java runner output
-Tool Triggering (Synthetic Data)/*/out/
+tool-triggering/*/out/
+
+# Single lockfile: package-lock.json (platform uses npm)
+bun.lock
+bun.lockb

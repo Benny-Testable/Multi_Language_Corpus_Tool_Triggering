@@ -1,0 +1,15 @@
+tool: ck
+language: java
+project: java/pom.xml
+block: "Cyclomatic Complexity"
+metrics: 6
+kind: standalone
+java_version: "11"
+host_jdk: "11"
+build_system: "Maven"
+command: "./tool-triggering/ck/run.sh"
+exit_codes:
+  0: ran
+  1: failed
+  3: skipped-cannot-run
+  4: not-installed

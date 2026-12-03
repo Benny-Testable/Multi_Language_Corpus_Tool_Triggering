@@ -5,7 +5,7 @@
   "eslint": false,
   "vite": false,
   "vitest": false,
-  "ignore": ["Tool Triggering (Synthetic Data)/**", "dist/**", "build/**"],
+  "ignore": ["tool-triggering/**", "dist/**", "build/**"],
   "ignoreBinaries": ["biome", "depcruise", "grype", "lizard"],
   "ignoreExportsUsedInFile": true,
   "ignoreDependencies": [

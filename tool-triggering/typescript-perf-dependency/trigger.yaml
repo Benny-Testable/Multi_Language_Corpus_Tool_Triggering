@@ -1,0 +1,20 @@
+tool: typescript-perf-dependency
+label: "typescript-perf-dependency (performance-sensitive dependency detection)"
+language: typescript
+node_version: "22"
+typescript_version: "5.9.3"
+branch: "TS22_JV11"
+scenario: "2 - Microservices"
+architecture: "Microservices"
+module: "workspace"
+package_manager: "bun"
+bundler: "esbuild"
+project: packages/domain/package.json
+tests: tests/
+tools_project: "tool-triggering/"
+pinned-version: null  # platform-internal tool
+config: null
+target_files: [packages/domain/src]
+command: "node $WHITEBOX_TOOLS_ROOT/typescript_perf_dependency.mjs packages/domain/src"
+produces: "reports/typescript-perf-dependency.json"
+note: "Platform internal tool -- identifies performance-sensitive dependencies in the dependency graph."

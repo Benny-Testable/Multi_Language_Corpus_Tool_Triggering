@@ -4,4 +4,4 @@
  * file (.dependency-cruiser.(c|m)js) at the default location" when there is none.
  * A bare `depcruise` therefore failed from the repo root. The real rules stay
  * in one place; this file just re-exports them. */
-module.exports = require("./Tool Triggering (Synthetic Data)/dependency-cruiser/.dependency-cruiser.cjs");
+module.exports = require("./tool-triggering/dependency-cruiser/.dependency-cruiser.cjs");

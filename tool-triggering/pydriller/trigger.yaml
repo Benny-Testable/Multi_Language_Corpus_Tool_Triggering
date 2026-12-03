@@ -1,0 +1,26 @@
+tool: pydriller
+label: "pydriller"
+language: "typescript, java"
+node_version: "22"
+typescript_version: "5.9.3"
+branch: "TS22_JV11"
+scenario: "2 - Microservices"
+architecture: "Microservices"
+module: "workspace"
+package_manager: "bun"
+bundler: "esbuild"
+project: packages/domain/package.json
+tests: tests/
+tools_project: "tool-triggering/"
+pinned-version: null  # no PyDriller: a TypeScript port of the same git-history mining (git CLI)
+config: null
+target_files: [.git]
+command: "ts-node 'tool-triggering/pydriller/run_pydriller.ts'"
+produces: "reports/history.json -- churn, coupling and ownership"
+# Java half of this tool (same folder, same runner)
+java_project: java/pom.xml
+java_version: "11"
+java_build_system: "Maven"
+java_block: "Code Churn - alternative"
+java_metrics: 5
+note: "Git history mining tool -- the platform invokes pydriller (Python) to analyze commit history for any language."

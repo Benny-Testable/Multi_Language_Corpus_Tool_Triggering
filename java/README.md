@@ -25,7 +25,7 @@ only. See `dataset.json` for the machine-readable description of this branch.
 
 ## Supported tools
 
-19 tools are wired on this branch (one `../Tool Triggering (Synthetic Data)/<dir>/` folder
+19 tools are wired on this branch (one `tool-triggering/<dir>/` folder
 each). **13 of them run on JDK 11 (host JDK 11); 6 do not.**
 
 That is the measurement, not a defect. A tool that cannot run exits **3**,
@@ -55,7 +55,7 @@ when a tool can't run on this family.
 
 | Tool | Role | Block | Why |
 |---|---|---|---|
-| `asm-defuse` | primary | Data Flow Testing | no jar published under a stable coordinate - place one in Tool Triggering (Synthetic Data)/asm-defuse/ |
+| `asm-defuse` | primary | Data Flow Testing | no jar published under a stable coordinate - place one in tool-triggering/asm-defuse/ |
 | `ba-dua` | primary | All Definition Coverage | ba-dua 0.8.0 links JaCoCo 0.8.1, which stops at Java 10 class files |
 | `custom-def-use` | n/a (placeholder) | Data Flow Testing | not a tool - the sheet names no package, version or vendor |
 | `nullaway` | primary | All Definition Coverage | runs as an Error Prone compiler plugin, not a standalone step |
@@ -95,11 +95,11 @@ mvn -B test
 
 ## Layout in this repository
 
-This Java project lives in `java/`; run Maven from that folder. Tool folders are shared with the TypeScript project in `../Tool Triggering (Synthetic Data)/`.
+This Java project lives in `java/`; run Maven from that folder. Java-only tool folders are in `tool-triggering/` (this directory). Shared tool folders (diff-cover, grype, lizard, pydriller) are in `../tool-triggering/` in `tool-triggering/`.
 
 ## Tool entry points
 
-Each tool has `../Tool Triggering (Synthetic Data)/<tool>/trigger.yaml` and `../Tool Triggering (Synthetic Data)/<tool>/run.sh`. Runners follow the
+Each tool has `tool-triggering/<tool>/trigger.yaml` and `tool-triggering/<tool>/run.sh`. Runners follow the
 exit-code contract: 0 ran, 1 failed, 3 skipped-cannot-run, 4 not-installed.
 
 ## Planted CVE pins
