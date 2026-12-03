@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+*.user
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+reports/
+.DS_Store
