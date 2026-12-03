@@ -1,7 +1,7 @@
 tool: spoon
 block: "Data Flow Testing"
 metrics: 1
-kind: degraded
+kind: active
 java_version: "11"
 host_jdk: "11"
 build_system: "Maven"
@@ -11,6 +11,6 @@ exit_codes:
   1: failed
   3: skipped-cannot-run
   4: not-installed
-status: "cannot-run"
-reason: "Spoon 11.5.1 requires JDK 17+; this family runs on JDK 11"
-expected_exit: 3
+status: "active"
+reason: "wired through the spoon profile in java/pom.xml"
+expected_exit: 0

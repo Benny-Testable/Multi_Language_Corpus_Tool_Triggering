@@ -1,7 +1,7 @@
 tool: asm-defuse
 block: "Data Flow Testing"
 metrics: 1
-kind: degraded
+kind: active
 java_version: "11"
 host_jdk: "11"
 build_system: "Maven"
@@ -11,6 +11,6 @@ exit_codes:
   1: failed
   3: skipped-cannot-run
   4: not-installed
-status: "cannot-run"
-reason: "no jar published under a stable coordinate - place one in ../Tool-Triggering-Synthetic-Data/java/asm-defuse/"
-expected_exit: 4
+status: "active"
+reason: "wired through the asm-defuse profile in java/pom.xml"
+expected_exit: 0

@@ -36,6 +36,18 @@ jobs:
       - name: Test both languages and the calls between them
         run: make test
 
+      - name: Run the Java def-use and null-analysis triggers
+        run: |
+          set -u
+          failed=0
+          for tool in nullaway asm-defuse spoon custom-def-use ba-dua; do
+            want=0; [ "$tool" = ba-dua ] && want=3
+            rc=0; bash "Tool-Triggering-Synthetic-Data/java/$tool/run.sh" || rc=$?
+            echo "$tool exit=$rc expected=$want"
+            [ "$rc" = "$want" ] || failed=1
+          done
+          exit $failed
+
       - name: Install opengrep and Trivy
         run: |
           curl -fsSL https://raw.githubusercontent.com/opengrep/opengrep/main/install.sh | bash

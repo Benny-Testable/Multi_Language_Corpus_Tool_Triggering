@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
 # Runner for asm-defuse. Exit contract: 0 ran / 1 failed / 3 skipped-cannot-run / 4 not-installed.
-#
-# This tool is named by the metric roster but cannot run on this branch:
-#   no jar published under a stable coordinate - place one in ../Tool-Triggering-Synthetic-Data/java/asm-defuse/
-#
-# It ships anyway, exiting 4, so the metrics that name it are visibly accounted for
-# rather than silently missing. See ../Tool-Triggering-Synthetic-Data/java/asm-defuse/README.md.
+# Runs our own def-use analyser built on ASM 9.8 (src/ in this folder).
 set -u
 cd "$(dirname "$0")/../../../java" || exit 1
-command -v java >/dev/null 2>&1 || exit 4
-exit 4
+command -v mvn >/dev/null 2>&1 || exit 4
+OUT="../Tool-Triggering-Synthetic-Data/java/asm-defuse/out"
+mkdir -p "$OUT"
+{ mvn -B -Pasm-defuse clean process-classes; } > "$OUT/asm-defuse.log" 2>&1 || { tail -40 "$OUT/asm-defuse.log"; exit 1; }
+grep -E "^asm-defuse:" "$OUT/asm-defuse.log"
+exit 0

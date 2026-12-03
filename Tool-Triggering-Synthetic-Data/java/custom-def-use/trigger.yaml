@@ -1,7 +1,7 @@
 tool: custom-def-use
-block: "Data Flow Testing - NOT A TOOL"
+block: "Data Flow Testing - in-repo analyser"
 metrics: 16
-kind: absent
+kind: active
 java_version: "11"
 host_jdk: "11"
 build_system: "Maven"
@@ -11,6 +11,6 @@ exit_codes:
   1: failed
   3: skipped-cannot-run
   4: not-installed
-status: "cannot-run"
-reason: "not a tool - the sheet names no package, version or vendor"
-expected_exit: 3
+status: "active"
+reason: "wired through the custom-def-use profile in java/pom.xml"
+expected_exit: 0

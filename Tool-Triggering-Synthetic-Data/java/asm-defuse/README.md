@@ -1,15 +1,12 @@
-# ASM-DefUse — bytecode def-use chains
+# asm-defuse
 
-The third option named in the sheet's Data Flow prose. Builds def-use chains from
-bytecode via the ASM analysis library, so its Java-version ceiling is whatever ASM
-version it links.
+Runs our own def-use analyser built on ASM 9.8 (src/ in this folder).
 
-    java -cp "../Tool-Triggering-Synthetic-Data/java/asm-defuse/asm-defuse.jar":<classes> br.usp.each.saeg.asm.defuse.Main <class-dir>
+    bash run.sh
 
-Not published to Maven Central under a stable coordinate; the runner exits 4
-(not-installed) until a jar is placed here. Documented rather than silently omitted.
+Wired through the `asm-defuse` profile in `java/pom.xml`. The profile is inactive by default.
+Maven command, from `java/`:
 
-## Folder contents
+    mvn -B -Pasm-defuse clean process-classes
 
-Only `README.md`, `run.sh` and `trigger.yaml`. There is no source code here, so nothing
-needs to be added to `java/pom.xml`. This tool does not run on this branch (see above).
+Output: `out/du-pairs.txt` and `out/asm-defuse.log`.

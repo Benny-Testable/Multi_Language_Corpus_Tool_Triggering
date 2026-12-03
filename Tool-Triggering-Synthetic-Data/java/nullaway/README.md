@@ -1,15 +1,12 @@
-# NullAway / Checker Framework — null-dereference analysis
+# nullaway
 
-Named in the sheet's prose for 1 All-Definition-Coverage metric, alongside SpotBugs'
-`NP_*` detectors. NullAway runs as an Error Prone plugin at compile time rather than as a
-standalone analyser, so it changes the compiler invocation rather than adding a step.
+Runs NullAway 0.12.3 on Error Prone 2.31.0, as a compiler plugin.
 
-    -XepOpt:NullAway:AnnotatedPackages=com.pramora.testable
+    bash run.sh
 
-The runner exits 3 (skipped-cannot-run) unless the build is configured with Error Prone.
-Wiring Error Prone into all four build systems is a separate decision, not a default.
+Wired through the `nullaway` profile in `java/pom.xml`. The profile is inactive by default.
+Maven command, from `java/`:
 
-## Folder contents
+    mvn -B -Pnullaway clean compile
 
-Only `README.md`, `run.sh` and `trigger.yaml`. There is no source code here, so nothing
-needs to be added to `java/pom.xml`. This tool does not run on this branch (see above).
+Output: `out/nullaway.log` and `out/nullaway.log`.

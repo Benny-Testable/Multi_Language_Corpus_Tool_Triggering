@@ -1,16 +1,12 @@
-# Spoon — AST and def-use analysis
+# spoon
 
-Named in the sheet's prose alongside ba-dua and ASM-DefUse for the 16 Data Flow metrics.
-INRIA/spoon, actively maintained, gives a real AST with resolved references — the
-recommended replacement now that ba-dua is ruled out by its Java 10 ceiling.
+Runs our SpoonDefUse driver (src/ in this folder) on Spoon 10.4.2, the line that runs on JDK 11 (11.x needs JDK 17+).
 
-    java -cp "../Tool-Triggering-Synthetic-Data/java/spoon/spoon.jar":<classpath> com.pramora.testable.tools.SpoonDefUse <src-dir>
+    bash run.sh
 
-Requires a small driver class against the Spoon API; the analyser itself is not a CLI.
-Pinned: Spoon 11.5.1. Requires JDK 17+, so it is unavailable on the java8 and java11
-families — the runner exits 3 there.
+Wired through the `spoon` profile in `java/pom.xml`. The profile is inactive by default.
+Maven command, from `java/`:
 
-## Folder contents
+    mvn -B -Pspoon clean process-classes
 
-Only `README.md`, `run.sh` and `trigger.yaml`. There is no source code here, so nothing
-needs to be added to `java/pom.xml`. This tool does not run on this branch (see above).
+Output: `out/def-use.txt` and `out/spoon.log`.

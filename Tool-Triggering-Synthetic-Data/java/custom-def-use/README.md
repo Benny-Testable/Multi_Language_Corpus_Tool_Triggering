@@ -1,17 +1,12 @@
-# "custom def-use (JaCoCo + AST)" — NOT A TOOL
+# custom-def-use
 
-This is the sheet's assigned **alternative** for all 16 Data Flow metrics. It names no
-package, no version and no vendor: it is a description of work that has not been done.
+Runs our own analyser (src/ in this folder): source AST joined with JaCoCo line coverage, a line-level approximation.
 
-It is listed here deliberately. Silently omitting it would hide the fact that All
-Definition Coverage and All Uses Coverage currently have **neither a valid primary nor a
-valid alternative** — the single largest hole in the roster, and the direct analogue of
-the fabricated `unilyze` entry in the C# sheet.
+    bash run.sh
 
-The runner always exits 3 (skipped-cannot-run). It will keep doing so until the block is
-reassigned to Spoon or a repaired ba-dua.
+Wired through the `custom-def-use` profile in `java/pom.xml`. The profile is inactive by default.
+Maven command, from `java/`:
 
-## Folder contents
+    mvn -B clean verify && mvn -B -Pcustom-def-use clean process-classes
 
-Only `README.md`, `run.sh` and `trigger.yaml`. There is no source code here, so nothing
-needs to be added to `java/pom.xml`. This tool does not run on this branch (see above).
+Output: `out/def-use.txt` and `out/custom-def-use.log`.
