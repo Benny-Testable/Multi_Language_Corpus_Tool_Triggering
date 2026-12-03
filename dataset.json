@@ -44,5 +44,116 @@
     "python/dataset.json": "SUB-DATASET: Python branch variables and expected tool results. Read by python/Tool-Triggering-Synthetic-Data scripts.",
     "csharp/dataset.json": "SUB-DATASET: C# branch variables and expected tool results. Read by ToolRunner with REPO_ROOT=csharp."
   },
-  "note": "Per-language tool folders (Tool-Triggering-Synthetic-Data) and planted triggers/version pins are unchanged."
+  "note": "Per-language tool folders (Tool-Triggering-Synthetic-Data) and planted triggers/version pins are unchanged.",
+  "expectedFindings": {
+    "note": "Appended after the perf/security/compliance fixtures were merged (PRs #1-#4). Fake data only. Existing entries above are unchanged.",
+    "performance": {
+      "folders": [
+        "python/packages/domain/src/orderlab/perf/",
+        "csharp/src/OrderKit.Perf/"
+      ],
+      "findings": {
+        "nPlusOne": [
+          "python/packages/domain/src/orderlab/perf/n_plus_one.py",
+          "csharp/src/OrderKit.Perf/NPlusOne.cs"
+        ],
+        "nestedLoops(4 levels)": [
+          "python/packages/domain/src/orderlab/perf/nested_loops.py",
+          "csharp/src/OrderKit.Perf/LoopHotspots.cs (CountMatchingCells)"
+        ],
+        "allocationInLoop": [
+          "python/packages/domain/src/orderlab/perf/alloc_in_loop.py",
+          "csharp/src/OrderKit.Perf/LoopHotspots.cs (BuildReport)"
+        ],
+        "raceConditionRisk": [
+          "python/packages/domain/src/orderlab/perf/race_condition.py",
+          "csharp/src/OrderKit.Perf/LoopHotspots.cs (RunWorkers)"
+        ],
+        "highComplexity": [
+          "python/packages/domain/src/orderlab/perf/high_complexity.py",
+          "csharp/src/OrderKit.Perf/ShippingClassifier.cs"
+        ],
+        "circularDependency": [
+          [
+            "python/packages/domain/src/orderlab/perf/circular_a.py",
+            "python/packages/domain/src/orderlab/perf/circular_b.py"
+          ],
+          [
+            "csharp/src/OrderKit.Perf/CircularAlpha.cs",
+            "csharp/src/OrderKit.Perf/CircularBeta.cs"
+          ]
+        ],
+        "unusedImports": [
+          "python/packages/domain/src/orderlab/perf/n_plus_one.py (os, sys)",
+          "python/packages/domain/src/orderlab/perf/nested_loops.py (json)",
+          "python/packages/domain/src/orderlab/perf/alloc_in_loop.py (re)",
+          "csharp/src/OrderKit.Perf/NPlusOne.cs",
+          "csharp/src/OrderKit.Perf/LoopHotspots.cs",
+          "csharp/src/OrderKit.Perf/ShippingClassifier.cs"
+        ]
+      },
+      "tests": {
+        "python": "python/tests/test_perf_partial.py",
+        "csharp": "csharp/tests/OrderKit.Tests/PerfPartialTests.cs",
+        "coverage": "partial: n_plus_one, nested_loops, high_complexity covered; alloc_in_loop, race_condition, circular_* not covered"
+      },
+      "churn": "perf files changed in 3 follow-up commits after the initial add (d8ad07d, 6d79959, 64067ed on feature/perf-fixtures)"
+    },
+    "security": {
+      "secrets": {
+        "folder": "security-fixtures/",
+        "files": [
+          "config.sample.env",
+          "settings.sample.json"
+        ],
+        "baseline": ".secrets.baseline",
+        "baselineFindings": 9,
+        "baselineApproved": 5,
+        "baselineUnapproved": 4,
+        "types": [
+          "AWS Access Key",
+          "Base64 High Entropy String",
+          "Secret Keyword",
+          "Private Key"
+        ]
+      },
+      "secretInHistory": {
+        "file": "security-fixtures/history-only.env",
+        "addedIn": "bb14928",
+        "removedIn": "fba17c3",
+        "presentInHead": false
+      },
+      "iac": {
+        "folder": "infra/security-fixtures/",
+        "terraform": [
+          "aws_security_group.open_admin: 0.0.0.0/0 on 22 and 3389",
+          "aws_s3_bucket.unencrypted: no encryption",
+          "aws_s3_bucket.public: acl public-read",
+          "aws_s3_bucket_public_access_block.public: all blocks off"
+        ],
+        "kubernetes": [
+          "privileged-pod.yaml: privileged true, runAsUser 0, runAsNonRoot false, allowPrivilegeEscalation true, hostNetwork true"
+        ]
+      }
+    },
+    "compliance": {
+      "ferpaCoppa": {
+        "folders": [
+          "python/compliance-fixtures/",
+          "csharp/src/compliance-fixtures/"
+        ],
+        "data": "students.sample.json: 3 fake students (name, email, phone, date_of_birth, student_id, ssn 000-12-34xx)",
+        "piiLogging": [
+          "python/compliance-fixtures/pii_logging.py (4 statements)",
+          "csharp/src/compliance-fixtures/PiiLogging.cs (4 statements)"
+        ]
+      },
+      "soc2": {
+        "mergedPullRequests": 4,
+        "withoutReview": 4,
+        "approvedByTeammate": 0,
+        "note": "Teammate approvals and Admin/Write collaborators still need a teammate's GitHub account and cannot be done from this workspace."
+      }
+    }
+  }
 }
