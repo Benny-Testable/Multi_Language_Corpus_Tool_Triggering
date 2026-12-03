@@ -38,7 +38,9 @@ echo "[test] Starting Python HTTP adapters"
 "$PY_PYTHON" "$PY_APP/services/run_python_services.py" &
 PY_ADAPTER_PID=$!
 
+wait_http "$ORDERLAB_PYTHON_GATEWAY_URL/health" "Python gateway adapter"
 wait_http "$ORDERLAB_PYTHON_ORDER_URL/health" "Python order adapter"
+wait_http "$ORDERLAB_PYTHON_PRICING_URL/health" "Python pricing adapter"
 
 echo "[test] Python pytest"
 (
