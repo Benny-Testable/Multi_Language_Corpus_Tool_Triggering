@@ -5,7 +5,7 @@ function buildLabelGrid(rows, columns) {
   const grid = [];
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < columns; c++) {
-      const cell = new Array(1024).fill(0);
+      const cell = new Array(2048).fill(0);
       cell.push(r * c);
       grid.push(cell);
     }
