@@ -27,7 +27,7 @@ jobs:
       run:
         working-directory: python
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0        # PyDriller and dulwich need real history
 
@@ -78,7 +78,7 @@ jobs:
       run:
         working-directory: csharp
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0        # PyDriller, git-churn and unilyze hotspot need real history
 
@@ -97,7 +97,7 @@ jobs:
 
       # ToolRunner is not part of this repo (its .csproj would be a 3rd project in the
       # platform's scan). It lives in its own repository and runs against csharp/.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: VISVANTHA/pure-csharp-toolrunner
           path: _toolrunner
