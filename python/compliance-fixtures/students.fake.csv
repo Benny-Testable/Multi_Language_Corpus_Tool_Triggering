@@ -1,0 +1,5 @@
+student_id,first_name,last_name,date_of_birth,ssn,email,phone,home_address,guardian_name,grade
+STU-0001,Test,Student-One,2009-01-15,900-70-0001,student001@example.invalid,555-0100,123 Fake Street Faketown,Test Guardian One,9
+STU-0002,Test,Student-Two,2008-06-02,900-70-0002,student002@example.invalid,555-0101,124 Fake Street Faketown,Test Guardian Two,10
+STU-0003,Test,Student-Three,2007-11-23,900-70-0003,student003@example.invalid,555-0102,125 Fake Street Faketown,Test Guardian Three,11
+STU-0004,Test,Student-Four,2010-03-30,900-70-0004,student004@example.invalid,555-0103,126 Fake Street Faketown,Test Guardian Four,8
