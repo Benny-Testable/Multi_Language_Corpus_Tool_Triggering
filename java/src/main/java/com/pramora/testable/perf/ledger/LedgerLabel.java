@@ -1,6 +1,6 @@
-package com.pramora.testable.benchmark.ledger;
+package com.pramora.testable.perf.ledger;
 
-import com.pramora.testable.benchmark.invoice.InvoiceLabel;
+import com.pramora.testable.perf.invoice.InvoiceLabel;
 import java.util.Set;
 
 /** Planted performance data: circular dependency with the invoice package. */

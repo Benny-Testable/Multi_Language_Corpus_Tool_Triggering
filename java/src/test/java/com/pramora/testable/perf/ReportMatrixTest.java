@@ -1,4 +1,4 @@
-package com.pramora.testable.benchmark;
+package com.pramora.testable.perf;
 
 import static org.junit.Assert.assertEquals;
 

@@ -1,6 +1,6 @@
-package com.pramora.testable.benchmark.invoice;
+package com.pramora.testable.perf.invoice;
 
-import com.pramora.testable.benchmark.ledger.LedgerLabel;
+import com.pramora.testable.perf.ledger.LedgerLabel;
 import java.util.Map;
 
 /** Planted performance data: circular dependency with the ledger package. */
