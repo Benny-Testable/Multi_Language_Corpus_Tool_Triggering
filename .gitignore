@@ -30,5 +30,3 @@ java/target/
 tool-triggering/*/out/
 
 # Single lockfile: package-lock.json (platform uses npm)
-bun.lock
-bun.lockb

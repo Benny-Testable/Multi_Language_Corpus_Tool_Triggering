@@ -4,7 +4,7 @@ One repository, two projects that work together:
 
 | Language | Directory | Build | Purpose |
 |---|---|---|---|
-| TypeScript (Node 22, esbuild, bun) | [`typescript/`](typescript/README.md) | `cd typescript && npm ci && npm run build` | Gateway, order service, pricing facade |
+| TypeScript (Node 22, esbuild, npm) | [`typescript/`](typescript/README.md) | `cd typescript && npm ci && npm run build` | Gateway, order service, pricing facade |
 | Java 11 (Maven, thin jar) | [`java/`](java/README.md) | `cd java && mvn -B verify` | Pricing engine, risk scoring |
 
 ## How they connect
