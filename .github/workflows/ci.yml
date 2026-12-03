@@ -66,7 +66,7 @@ jobs:
       - name: Run every wired tool
         run: PYTHON=.venv/bin/python .venv/bin/python "Tool Triggering (Synthetic Data)/tool_integration.py" --run
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: reports-python
@@ -118,7 +118,7 @@ jobs:
           REPO_ROOT: ${{ github.workspace }}/csharp
         run: dotnet run --project ${{ github.workspace }}/_toolrunner/ToolRunner -- --run
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: reports-csharp
