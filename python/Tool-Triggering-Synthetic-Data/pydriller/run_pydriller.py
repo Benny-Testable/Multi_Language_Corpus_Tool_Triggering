@@ -20,6 +20,21 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+def _git_root(start):
+    """The git work tree holding `start`. python/ is a subfolder of the combined repo,
+    so .git is above ROOT, not inside it."""
+    here = start
+    while True:
+        if os.path.exists(os.path.join(here, ".git")):
+            return here
+        parent = os.path.dirname(here)
+        if parent == here:
+            return None
+        here = parent
+
+
+GIT_ROOT = _git_root(ROOT)
+
 try:
     from pydriller import Repository
 except SyntaxError as exc:
@@ -39,7 +54,7 @@ except ImportError as exc:
 
 # Interpreter first, host precondition second. History mining needs history; no
 # .git is a HOST gap (exit 4), not an interpreter finding (exit 3).
-if not os.path.isdir(os.path.join(ROOT, ".git")):
+if GIT_ROOT is None:
     print("STATUS: NOT INSTALLED")
     print("  tool   : pydriller")
     print("  reason : %s is not a git repository, and this tool mines history."
@@ -52,7 +67,7 @@ def main():
     authors = {}
     files = {}
     total = 0
-    for commit in Repository(ROOT).traverse_commits():
+    for commit in Repository(GIT_ROOT).traverse_commits():
         total += 1
         authors[commit.author.name] = authors.get(commit.author.name, 0) + 1
         for trailer_line in commit.msg.splitlines():

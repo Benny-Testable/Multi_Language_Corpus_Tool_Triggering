@@ -8,6 +8,21 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+def _git_root(start):
+    """The git work tree holding `start`. python/ is a subfolder of the combined repo,
+    so .git is above ROOT, not inside it."""
+    here = start
+    while True:
+        if os.path.exists(os.path.join(here, ".git")):
+            return here
+        parent = os.path.dirname(here)
+        if parent == here:
+            return None
+        here = parent
+
+
+GIT_ROOT = _git_root(ROOT)
+
 # Order matters. The INTERPRETER check comes first: a tool that cannot run here
 # is SKIPPED (3), which is a family finding. Reporting it as NOT INSTALLED (4)
 # would misattribute that finding to a host gap.
@@ -22,7 +37,7 @@ except ImportError as exc:
     print("  import error: %s" % exc)
     sys.exit(3)
 
-if not os.path.isdir(os.path.join(ROOT, ".git")):
+if GIT_ROOT is None:
     print("STATUS: NOT INSTALLED")
     print("  tool   : dulwich")
     print("  reason : %s is not a git repository, and this tool mines history."
@@ -31,7 +46,7 @@ if not os.path.isdir(os.path.join(ROOT, ".git")):
 
 
 def main():
-    repo = Repo(ROOT)
+    repo = Repo(GIT_ROOT)
     authors = {}
     total = 0
     for entry in repo.get_walker():

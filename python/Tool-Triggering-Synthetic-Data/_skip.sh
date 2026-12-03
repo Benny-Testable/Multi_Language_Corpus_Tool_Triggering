@@ -113,7 +113,7 @@ require_smoke() {
 # precondition failure of the HOST, not of the interpreter -- exit 4, not 3.
 require_git_repo() {
   local dir="$1"
-  [ -d "$ROOT/.git" ] && return 0
+  git -C "$ROOT" rev-parse --git-dir >/dev/null 2>&1 && return 0
   echo "STATUS: NOT INSTALLED"
   echo "  tool   : $dir"
   echo "  reason : $ROOT is not a git repository, and this tool mines history."
