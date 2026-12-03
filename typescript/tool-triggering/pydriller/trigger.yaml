@@ -1,5 +1,5 @@
 tool: pydriller
-label: "pydriller"
+label: "pydriller (git history miner)"
 language: "typescript, java"
 node_version: "22"
 typescript_version: "5.9.3"

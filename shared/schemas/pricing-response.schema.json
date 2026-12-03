@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pricing-response.schema.json",
+  "title": "PricingResponse",
+  "description": "Response from the Java pricing engine, consumed by the TypeScript gateway.",
+  "type": "object",
+  "required": [
+    "orderId",
+    "totalCents",
+    "riskScore"
+  ],
+  "properties": {
+    "orderId": {
+      "type": "string"
+    },
+    "totalCents": {
+      "type": "integer"
+    },
+    "riskScore": {
+      "type": "number"
+    },
+    "requiresReview": {
+      "type": "boolean"
+    }
+  }
+}

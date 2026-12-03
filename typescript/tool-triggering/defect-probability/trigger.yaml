@@ -1,5 +1,5 @@
-tool: scikit-learn
-label: "scikit-learn"
+tool: defect-probability
+label: "defect-probability (isolation forest)"
 language: typescript
 node_version: "22"
 typescript_version: "5.9.3"
@@ -12,9 +12,9 @@ bundler: "esbuild"
 project: packages/domain/package.json
 tests: tests/
 tools_project: "tool-triggering/"
-pinned-version: null  # no scikit-learn: a TypeScript isolation forest (see defect_probability.ts for the differences)
+pinned-version: null  # TypeScript isolation forest (see defect_probability.ts for the differences)
 config: null
 target_files: [packages/domain/src, .git]
 command: "ts-node 'tool-triggering/scikit-learn/defect_probability.ts'"
 produces: "reports/defect-probability.json -- per-file defect risk from git history and source shape"
-note: "TypeScript tool -- uses wasm/native bindings for ML-based code analysis, not a Python dependency."
+note: "Pure TypeScript implementation of an isolation forest for defect-risk scoring."

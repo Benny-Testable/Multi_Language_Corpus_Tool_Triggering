@@ -1,8 +1,8 @@
 node_modules/
-dist/
+typescript/dist/
 build/
-reports/
-/coverage/
+typescript/reports/
+typescript/coverage/
 coverage-nyc/
 .nyc_output/
 .c8_output/

@@ -1,0 +1,18 @@
+services:
+  typescript:
+    build:
+      context: typescript
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    depends_on:
+      - java
+    environment:
+      JAVA_PRICING_URL: http://java:8080/price
+
+  java:
+    build:
+      context: java
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"

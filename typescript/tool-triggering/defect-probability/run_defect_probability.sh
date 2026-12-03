@@ -6,4 +6,4 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$REPO_ROOT"
 mkdir -p reports
-node_modules/.bin/ts-node "tool-triggering/scikit-learn/defect_probability.ts"
+node_modules/.bin/ts-node "tool-triggering/defect-probability/defect_probability.ts"

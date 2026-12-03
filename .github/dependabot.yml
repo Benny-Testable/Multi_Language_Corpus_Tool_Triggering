@@ -1,12 +1,12 @@
 version: 2
 updates:
   - package-ecosystem: "npm"
-    directory: "/"
+    directory: "/typescript"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 10
   - package-ecosystem: "github-actions"
-    directory: "/"
+    directory: "/typescript"
     schedule:
       interval: "weekly"
   # Java (Maven). Limit 0: versions are kept on purpose.

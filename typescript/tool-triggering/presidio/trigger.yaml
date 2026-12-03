@@ -1,5 +1,5 @@
 tool: presidio
-label: "presidio (PII detection)"
+label: "presidio (platform PII scanner, not a local dependency)"
 language: typescript
 node_version: "22"
 typescript_version: "5.9.3"
