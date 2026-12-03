@@ -8,7 +8,7 @@ namespace OrderKit
 {
     /// <summary>
     /// Security Code Scan fixture, compiled into OrderKit so the SCS analyzer sees it.
-    /// The sinks in "Tool Triggering (Synthetic Data)/roslyn-sast" sit outside every
+    /// The sinks in "Tool-Triggering-Synthetic-Data/roslyn-sast" sit outside every
     /// project, so a build-driven analyzer never binds them and scs.sarif stays empty.
     /// These rules fire on the API call itself (no taint source needed):
     /// SCS0006 weak hash, SCS0010 weak cipher, SCS0013 ECB mode, SCS0005 weak random,

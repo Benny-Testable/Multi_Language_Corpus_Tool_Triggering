@@ -1,7 +1,7 @@
 # Python + C# combined tool-triggering repository
 
 One repository, two independent projects. Each language lives in its own folder with its own
-manifest, build files, tests, README and its own `Tool Triggering (Synthetic Data)` folder, so the
+manifest, build files, tests, README and its own `Tool-Triggering-Synthetic-Data` folder, so the
 platform finds each language's project root without ambiguity.
 
 | Folder | Language | Manifest | Origin |
@@ -18,9 +18,9 @@ platform finds each language's project root without ambiguity.
 │   ├── dependabot.yml                          nuget /csharp, pip /python, actions /
 │   └── workflows/ci.yml                        job "python" and job "csharp"
 ├── python/    pyproject.toml, requirements*, packages/, services/, tests/, infra/,
-│              Tool Triggering (Synthetic Data)/<tool>/, dataset.json
+│              Tool-Triggering-Synthetic-Data/<tool>/, dataset.json
 └── csharp/    OrderKit.sln, Directory.*.props, global.json, src/, tests/, infra/, .testable/,
-               Tool Triggering (Synthetic Data)/<tool>/, dataset.json
+               Tool-Triggering-Synthetic-Data/<tool>/, dataset.json
 ```
 
 ## Layout rules this repository follows
@@ -44,5 +44,4 @@ The platform's analysis does not read any of them.
 
 - The two projects do not call each other; this is two independent projects side by side, not an
   integrated application.
-- The `Tool Triggering (Synthetic Data)` folder name keeps its spaces and parentheses because the
-  audit scripts and ToolRunner reference it by that exact name.
+- The `Tool-Triggering-Synthetic-Data` folder name is spelled without spaces or parentheses; the audit scripts and ToolRunner reference it by this exact name.

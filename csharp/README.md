@@ -112,11 +112,11 @@ dotnet test OrderKit.sln --collect:"XPlat Code Coverage"
 
 ## Tool data folders
 
-This repo carries only `Tool Triggering (Synthetic Data)` from testable-platform/csharp-corpus's original per-branch task-data folders.
+This repo carries only `Tool-Triggering-Synthetic-Data` from testable-platform/csharp-corpus's original per-branch task-data folders.
 
 | Folder | What it holds |
 |---|---|
-| `Tool Triggering (Synthetic Data)` | 19 folders of planted data, one per runner, written to trigger its tool at this family's language version. Each folder's `DATA.md` says what is planted and what a correct run should measure. |
+| `Tool-Triggering-Synthetic-Data` | 19 folders of planted data, one per runner, written to trigger its tool at this family's language version. Each folder's `DATA.md` says what is planted and what a correct run should measure. |
 
 **This repo's own folder contains no project
 manifest** -- no `.csproj`, `.sln`, `packages.config` or lockfile. One there

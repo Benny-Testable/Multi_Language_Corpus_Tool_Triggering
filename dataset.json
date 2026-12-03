@@ -15,7 +15,7 @@
       "folder": "python",
       "manifest": "python/pyproject.toml",
       "dataset": "python/dataset.json",
-      "toolFolder": "python/Tool Triggering (Synthetic Data)",
+      "toolFolder": "python/Tool-Triggering-Synthetic-Data",
       "ci": ".github/workflows/ci.yml (job: python)"
     },
     {
@@ -23,7 +23,7 @@
       "folder": "csharp",
       "manifest": "csharp/OrderKit.sln",
       "dataset": "csharp/dataset.json",
-      "toolFolder": "csharp/Tool Triggering (Synthetic Data)",
+      "toolFolder": "csharp/Tool-Triggering-Synthetic-Data",
       "ci": ".github/workflows/ci.yml (job: csharp)"
     }
   ]
