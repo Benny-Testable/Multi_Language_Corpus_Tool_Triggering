@@ -31,5 +31,5 @@ docker:
 	docker compose up
 
 clean:
-	cd typescript && rm -rf node_modules dist coverage reports
+	cd typescript && rm -rf node_modules dist coverage coverage-nyc reports
 	cd java && mvn -B clean
