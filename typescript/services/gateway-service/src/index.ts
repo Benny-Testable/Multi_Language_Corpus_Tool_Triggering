@@ -6,7 +6,7 @@
  * inter-service call path required by gate G1 for a Microservices branch.
  */
 import type { OrderEvent, OrderSubmitted, ServiceDescriptor } from "@orderkit/contracts";
-import { handleSubmitted } from "@orderkit/order-service";
+import { handleSubmitted, handleSubmittedRemote } from "@orderkit/order-service";
 
 export const DESCRIPTOR: ServiceDescriptor = {
   name: "gateway-service",
@@ -27,9 +27,17 @@ export function toSubmitted(payload: {
   };
 }
 
-/** gateway -> order-service. */
+/** gateway -> order-service, priced in process. */
 export function submit(payload: Parameters<typeof toSubmitted>[0]): OrderEvent {
   return handleSubmitted(toSubmitted(payload));
+}
+
+/** gateway -> order-service -> pricing-service -> Java pricing engine. Used by server.ts. */
+export function submitRemote(
+  payload: Parameters<typeof toSubmitted>[0],
+  pricingUrl?: string,
+): Promise<OrderEvent> {
+  return handleSubmittedRemote(toSubmitted(payload), pricingUrl);
 }
 
 /* istanbul ignore next */

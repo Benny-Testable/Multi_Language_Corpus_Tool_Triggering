@@ -1,4 +1,5 @@
 {
+  "subDatasetOf": "../dataset.json",
   "branch": "JV-025",
   "combo": "MVN-THIN-M",
   "repository": "java-j11-025-029",

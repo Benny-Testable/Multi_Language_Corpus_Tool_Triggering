@@ -14,7 +14,9 @@
   "scripts": {
     "build": "bash \"tool-triggering/typescript/run_tsc.sh\"",
     "bundle": "bash \"tool-triggering/esbuild/run_esbuild.sh\"",
+    "start": "node -r ts-node/register services/gateway-service/src/server.ts",
     "test": "bash \"tool-triggering/mocha/run_mocha.sh\"",
+    "test:integration": "mocha --no-config --require ts-node/register --extension ts --timeout 60000 \"tests/integration/*.itest.ts\"",
     "coverage": "bash \"tool-triggering/c8/run_c8.sh\"",
     "coverage:nyc": "bash \"tool-triggering/nyc/run_nyc.sh\"",
     "lint": "bash \"tool-triggering/eslint/run_eslint.sh\"",

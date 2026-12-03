@@ -1,25 +1,35 @@
-# Build both projects
-.PHONY: all typescript java test clean
+# One build and test entry point for both languages.
+.PHONY: all build build-java build-ts test test-java test-ts test-integration lint docker clean
 
-all: typescript java
+all: build
 
-typescript:
+build: build-java build-ts
+
+build-java:
+	cd java && mvn -B -DskipTests package
+
+build-ts:
 	cd typescript && npm ci && npm run build
 
-java:
+test: build test-java test-ts test-integration
+
+test-java:
 	cd java && mvn -B verify
 
-test: typescript java
+test-ts:
 	cd typescript && npm test
-	cd java && mvn -B test
 
-clean:
-	cd typescript && rm -rf node_modules dist coverage reports
-	cd java && mvn clean
+# TypeScript -> REST -> Java, with both processes running
+test-integration:
+	cd typescript && npm run test:integration
 
 lint:
 	cd typescript && npm run lint
 	cd java && mvn -B checkstyle:checkstyle pmd:pmd spotbugs:spotbugs
 
 docker:
-	docker compose up --build
+	docker compose up
+
+clean:
+	cd typescript && rm -rf node_modules dist coverage reports
+	cd java && mvn -B clean

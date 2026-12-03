@@ -61,7 +61,8 @@ if (dataset.nodeVersion !== nodeMajor) {
   } else ok(`package.json engines.node = ${declared} (targets Node ${nodeMajor})`);
 }
 
-const ci = exists(".github/workflows/ci.yml") ? read(".github/workflows/ci.yml") : "";
+// Workflows and .git live at the repository root, one level above this project.
+const ci = exists("../.github/workflows/ci.yml") ? read("../.github/workflows/ci.yml") : "";
 if (!ci.includes(nvmrc)) fail(`CI node-version does not pin ${nvmrc}`);
 else ok(`CI pins node-version ${nvmrc}`);
 
@@ -129,7 +130,7 @@ for (const dir of toolDirs) {
     const p = raw.trim();
     if (p.length === 0) continue;
     if (p.startsWith("reports/")) continue;   // produced at run time
-    if (!exists(p)) fail(`${trigRel}: target_files entry does not resolve -> ${p}`);
+    if (!exists(p === ".git" ? "../.git" : p)) fail(`${trigRel}: target_files entry does not resolve -> ${p}`);
   }
   const runners = fs.readdirSync(path.join(toolsDir, dir)).filter((f) => /^run_/.test(f));
   if (runners.length === 0) fail(`tool-triggering/${dir} has a manifest but no runner`);

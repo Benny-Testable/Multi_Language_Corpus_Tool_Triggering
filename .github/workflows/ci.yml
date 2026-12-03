@@ -1,4 +1,4 @@
-# CI for branch TS22_JV11: one job per language (TypeScript, Java).
+# CI for branch TS22_JV11: build-and-test covers the whole application; then one tool job per language.
 #
 # The point of this file: it INVOKES EVERY WIRED TOOL and uploads what they
 # produce. FlintAtlas and WillowBrook ran only `npm install` and `npm test`, so
@@ -13,6 +13,22 @@ on:
   workflow_dispatch:
 
 jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.23.2"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "11"
+      - run: make build
+      - run: make test
+
   typescript:
     runs-on: ubuntu-latest
     defaults:
@@ -124,9 +140,9 @@ jobs:
         with:
           name: typescript-tool-reports
           path: |
-            reports/
-            coverage/
-            coverage-nyc/
+            typescript/reports/
+            typescript/coverage/
+            typescript/coverage-nyc/
 
   java:
     runs-on: ubuntu-latest

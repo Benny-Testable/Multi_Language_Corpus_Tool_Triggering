@@ -1,0 +1,47 @@
+{
+  "branch": "TS22_JV11",
+  "project": "order-platform",
+  "description": "One application: TypeScript services call the Java pricing engine over REST.",
+  "languages": {
+    "typescript": {
+      "path": "typescript",
+      "role": "gateway, order service, pricing service",
+      "version": "5.9.3",
+      "nodeVersion": "22.23.2",
+      "packageManager": "npm",
+      "bundler": "esbuild",
+      "toolsWired": 60,
+      "subDataset": "typescript/dataset.json"
+    },
+    "java": {
+      "path": "java",
+      "role": "pricing engine and risk scoring",
+      "version": "11",
+      "buildSystem": "Maven",
+      "packaging": "Thin jar",
+      "subDataset": "java/dataset.json"
+    }
+  },
+  "integration": {
+    "type": "REST",
+    "caller": "typescript/packages/domain/src/platform/java-pricing-client.ts",
+    "callee": "java/src/main/java/com/pramora/testable/app/PricingEndpoint.java",
+    "callPath": [
+      "gateway-service POST /orders",
+      "order-service",
+      "pricing-service",
+      "Java POST /price"
+    ],
+    "contract": [
+      "shared/schemas/order.schema.json",
+      "shared/schemas/pricing-response.schema.json"
+    ],
+    "tests": [
+      "typescript/tests/integration/java-pricing.itest.ts"
+    ]
+  },
+  "commands": {
+    "build": "make build",
+    "test": "make test"
+  }
+}

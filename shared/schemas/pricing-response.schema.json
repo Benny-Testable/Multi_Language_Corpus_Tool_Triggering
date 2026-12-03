@@ -2,25 +2,17 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "pricing-response.schema.json",
   "title": "PricingResponse",
-  "description": "Response from the Java pricing engine, consumed by the TypeScript gateway.",
+  "description": "Response of POST /price: produced by the Java pricing engine, consumed by the TypeScript pricing-service.",
   "type": "object",
-  "required": [
-    "orderId",
-    "totalCents",
-    "riskScore"
-  ],
+  "required": ["orderId", "subtotalCents", "discountCents", "shippingCents", "totalCents", "riskScore", "requiresReview"],
+  "additionalProperties": false,
   "properties": {
-    "orderId": {
-      "type": "string"
-    },
-    "totalCents": {
-      "type": "integer"
-    },
-    "riskScore": {
-      "type": "number"
-    },
-    "requiresReview": {
-      "type": "boolean"
-    }
+    "orderId": { "type": "string" },
+    "subtotalCents": { "type": "integer", "minimum": 0 },
+    "discountCents": { "type": "integer", "minimum": 0 },
+    "shippingCents": { "type": "integer", "minimum": 0 },
+    "totalCents": { "type": "integer", "minimum": 0 },
+    "riskScore": { "type": "integer", "minimum": 0 },
+    "requiresReview": { "type": "boolean" }
   }
 }

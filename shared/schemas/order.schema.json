@@ -2,48 +2,28 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "order.schema.json",
   "title": "Order",
-  "description": "Shared order schema used by both the TypeScript gateway and the Java pricing engine.",
+  "description": "Request body of POST /price: sent by the TypeScript pricing-service, read by the Java pricing engine.",
   "type": "object",
-  "required": [
-    "id",
-    "customerId",
-    "lines"
-  ],
+  "required": ["id", "customerId", "lines"],
+  "additionalProperties": false,
   "properties": {
-    "id": {
-      "type": "string",
-      "pattern": "^O-[A-Z0-9]+$"
-    },
-    "customerId": {
-      "type": "string"
-    },
+    "id": { "type": "string", "pattern": "^[A-Z]+-[A-Z0-9]+$" },
+    "customerId": { "type": "string" },
+    "customerTier": { "type": "string", "enum": ["STANDARD", "SILVER", "GOLD", "PLATINUM"] },
+    "orderCount": { "type": "integer", "minimum": 0 },
     "lines": {
       "type": "array",
+      "minItems": 1,
       "items": {
         "type": "object",
-        "required": [
-          "sku",
-          "quantity",
-          "unitPriceCents"
-        ],
+        "required": ["sku", "quantity", "unitPriceCents"],
+        "additionalProperties": false,
         "properties": {
-          "sku": {
-            "type": "string"
-          },
-          "quantity": {
-            "type": "integer",
-            "minimum": 1
-          },
-          "unitPriceCents": {
-            "type": "integer",
-            "minimum": 0
-          }
+          "sku": { "type": "string" },
+          "quantity": { "type": "integer", "minimum": 1 },
+          "unitPriceCents": { "type": "integer", "minimum": 0 }
         }
       }
-    },
-    "placedOn": {
-      "type": "string",
-      "format": "date-time"
     }
   }
 }

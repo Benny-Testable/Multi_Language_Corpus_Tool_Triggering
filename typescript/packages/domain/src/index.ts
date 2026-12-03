@@ -12,6 +12,9 @@ export { discountRate, volumeBonus, effectiveRate } from "./services/pricing-rul
 export { taxRateFor, applyTax, round2 } from "./models/tax-table";
 export { parseOptions, snapshot, describeExportStack } from "./platform/integrations";
 export { tracer, withSpan } from "./platform/tracing";
+export { priceWithJava, toPricingRequest, PricingUnavailableError } from "./platform/java-pricing-client";
+export type { PricingRequest, PricingResponse } from "./platform/java-pricing-client";
+export { loadSchema, violation } from "./platform/contract";
 export * from "./models/order-record";
 
 /** Deterministic sample book -- the same input every run, so tool output is comparable. */

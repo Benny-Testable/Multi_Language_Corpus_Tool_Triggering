@@ -1,53 +1,63 @@
 # Order Platform — TypeScript + Java (TS22_JV11)
 
-One repository, two projects that work together:
+One application in two languages. The TypeScript services call the Java pricing engine over REST.
 
 | Language | Directory | Build | Purpose |
 |---|---|---|---|
-| TypeScript (Node 22, esbuild, npm) | [`typescript/`](typescript/README.md) | `cd typescript && npm ci && npm run build` | Gateway, order service, pricing facade |
+| TypeScript (Node 22, esbuild, npm) | [`typescript/`](typescript/README.md) | `cd typescript && npm ci && npm run build` | Gateway, order service, pricing service |
 | Java 11 (Maven, thin jar) | [`java/`](java/README.md) | `cd java && mvn -B verify` | Pricing engine, risk scoring |
 
-## How they connect
-
-The TypeScript gateway delegates pricing to the Java engine over HTTP
-(`typescript/packages/domain/src/platform/java-pricing-client.ts` →
-`java/.../PricingEndpoint.java`). Both projects validate orders against
-the shared schema in `shared/schemas/order.schema.json`.
+## Architecture
 
 ```
-┌──────────────┐   HTTP /price   ┌──────────────┐
-│  TS Gateway   │ ──────────────► │ Java Pricing  │
-│  (port 3000)  │ ◄────────────── │  (port 8080)  │
-└──────────────┘    JSON response └──────────────┘
+client --POST /orders--> gateway-service --> order-service --> pricing-service   (TypeScript, :3000)
+                                                                    |
+                                                              POST /price (REST)
+                                                                    v
+                                          PricingEndpoint --> PricingService, DiscountPolicy, RiskScorer   (Java, :8080)
 ```
 
-## Quick start
+- **TypeScript calls Java.** [`java-pricing-client.ts`](typescript/packages/domain/src/platform/java-pricing-client.ts) calls
+  [`PricingEndpoint.java`](java/src/main/java/com/pramora/testable/app/PricingEndpoint.java). Java never calls TypeScript.
+- **Contract.** [`order.schema.json`](shared/schemas/order.schema.json) and
+  [`pricing-response.schema.json`](shared/schemas/pricing-response.schema.json). TypeScript checks both messages at run time;
+  Java validates the request, and a Java test pins the response fields to the schema.
+- **Who computes what.** Java: discount, shipping, risk score. TypeScript: validation and tax by sales channel.
+- **Tier mapping.** The Java engine has no bronze tier, so bronze orders are priced as STANDARD.
+- **Failures.** An invalid order answers 422; an unreachable or broken Java reply answers 502.
+- The older in-process `submit()` path, which prices with TypeScript rules, remains for the existing tests and tool fixtures.
+  The running server does not use it.
+
+## Build and test
+
+Needs Node 22, JDK 11 or newer, Maven and make.
 
 ```bash
-make all          # build both projects
-make test         # run both test suites
-make docker       # start both via docker compose
+make build    # Java jar, then TypeScript
+make test     # both test suites, then the TypeScript -> Java integration tests
+```
+
+Run it (two terminals), or use `make docker`:
+
+```bash
+java -cp java/target/jv-025-1.0.0.jar com.pramora.testable.app.PricingEndpoint
+cd typescript && npm start
+```
+
+```bash
+curl -X POST localhost:3000/orders -d '{"id":"ORD-1","channel":"retail","tier":"gold","lines":[{"sku":"SKU-A","quantity":4,"unitPrice":25}]}'
 ```
 
 ## Project layout
 
 ```
-├── typescript/              TypeScript project (Node 22, Microservices)
-│   ├── packages/            domain logic (workspace)
-│   ├── services/            gateway, order, pricing services
-│   ├── tests/               *.spec.ts
-│   ├── tool-triggering/     60 TS + shared analysis tools
-│   └── package.json
-├── java/                    Java project (Maven, JDK 11)
-│   ├── src/main, src/test
-│   ├── tool-triggering/     15 Java-only analysis tools
-│   └── pom.xml
-├── shared/schemas/          JSON schemas shared by both projects
-├── .github/workflows/       CI: separate typescript and java jobs
-├── infra/                   IaC test data (Terraform, CloudFormation)
-├── docs/                    ADRs, threat model, incident response
-├── docker-compose.yml       runs both services together
-└── Makefile                 build / test / lint / docker shortcuts
+typescript/              TypeScript services and domain (npm workspaces)
+java/                    Java pricing engine (Maven)
+shared/schemas/          the REST contract
+dataset.json             covers both languages; typescript/ and java/ hold sub-datasets
+Makefile                 build and test entry point
+.github/workflows/       ci.yml builds, tests and runs the tool triggers
+infra/, docs/            IaC test data, documentation
 ```
 
 Both git histories (TypeScript from `TS_V22_ESBUILD_BUN_MICRO` and Java

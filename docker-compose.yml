@@ -1,18 +1,24 @@
+# Runs the application: gateway (TypeScript, 3000) -> pricing engine (Java, 8080).
 services:
-  typescript:
-    build:
-      context: typescript
-      dockerfile: Dockerfile
+  java:
+    image: maven:3.9-eclipse-temurin-11
+    working_dir: /repo/java
+    volumes:
+      - ./:/repo
+    command: sh -c "mvn -B -q -DskipTests package && java -cp target/jv-025-1.0.0.jar com.pramora.testable.app.PricingEndpoint"
+    ports:
+      - "8080:8080"
+
+  gateway:
+    image: node:22.23.2
+    working_dir: /repo/typescript
+    volumes:
+      - ./:/repo
+      - /repo/typescript/node_modules
+    command: sh -c "npm ci && npm start"
+    environment:
+      JAVA_PRICING_URL: http://java:8080
     ports:
       - "3000:3000"
     depends_on:
       - java
-    environment:
-      JAVA_PRICING_URL: http://java:8080/price
-
-  java:
-    build:
-      context: java
-      dockerfile: Dockerfile
-    ports:
-      - "8080:8080"

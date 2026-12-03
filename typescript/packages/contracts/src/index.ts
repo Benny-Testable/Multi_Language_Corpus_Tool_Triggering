@@ -15,6 +15,10 @@ export interface OrderPriced {
   readonly discount: number;
   readonly tax: number;
   readonly total: number;
+  /** Set when the Java engine priced the order. */
+  readonly shipping?: number;
+  readonly riskScore?: number;
+  readonly requiresReview?: boolean;
 }
 
 export interface OrderRejected {
