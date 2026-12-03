@@ -80,5 +80,222 @@
     "serve": "make serve",
     "audit": "make check",
     "ci": ".github/workflows/ci.yml"
+  },
+  "testDataExpectedFindings": {
+    "status": "expected results for the planted fake test data; written from the fixtures and not yet confirmed by a platform run",
+    "addedBy": [
+      "pull request 1",
+      "pull request 2",
+      "pull request 3",
+      "pull request 4"
+    ],
+    "performance": [
+      {
+        "category": "high cyclomatic complexity",
+        "files": [
+          "javascript/src/perf/complex-pricing.js",
+          "python/packages/domain/src/orderlab/perf/complex_pricing.py"
+        ],
+        "expected": "shipping cost function flagged, complexity well above 15",
+        "tools": [
+          "lizard",
+          "radon",
+          "complexipy",
+          "eslint",
+          "pylint"
+        ]
+      },
+      {
+        "category": "circular dependency",
+        "files": [
+          "javascript/src/perf/ledger.js",
+          "javascript/src/perf/reporting.js",
+          "python/packages/domain/src/orderlab/perf/ledger.py",
+          "python/packages/domain/src/orderlab/perf/reporting.py"
+        ],
+        "expected": "ledger and reporting import each other, one cycle per language",
+        "tools": [
+          "madge",
+          "dependency-cruiser",
+          "pylint"
+        ]
+      },
+      {
+        "category": "unused imports",
+        "files": [
+          "javascript/src/perf/unused-imports.js",
+          "python/packages/domain/src/orderlab/perf/unused_imports.py"
+        ],
+        "expected": "4 unused requires in the JavaScript file, 5 unused imports in the Python file",
+        "tools": [
+          "eslint",
+          "knip",
+          "pylint",
+          "vulture"
+        ]
+      },
+      {
+        "category": "nested loops",
+        "files": [
+          "javascript/src/perf/nested-loops.js",
+          "python/packages/domain/src/orderlab/perf/nested_loops.py"
+        ],
+        "expected": "three levels of nested loops flagged",
+        "tools": [
+          "semgrep-perf-static"
+        ]
+      },
+      {
+        "category": "allocation inside a loop",
+        "files": [
+          "javascript/src/perf/allocation-in-loop.js",
+          "python/packages/domain/src/orderlab/perf/allocation_in_loop.py"
+        ],
+        "expected": "new array or string built on every inner iteration",
+        "tools": [
+          "semgrep-perf-static"
+        ]
+      },
+      {
+        "category": "N+1 call",
+        "files": [
+          "javascript/src/perf/n-plus-one.js",
+          "python/packages/domain/src/orderlab/perf/n_plus_one.py"
+        ],
+        "expected": "one remote or repository call per item inside a loop",
+        "tools": [
+          "semgrep-perf-static"
+        ]
+      },
+      {
+        "category": "race condition risk",
+        "files": [
+          "javascript/src/perf/race-condition.js",
+          "python/packages/domain/src/orderlab/perf/race_condition.py"
+        ],
+        "expected": "shared state changed from parallel callbacks or threads with no lock",
+        "tools": [
+          "semgrep-perf-static"
+        ]
+      },
+      {
+        "category": "partial test coverage",
+        "files": [
+          "javascript/tests/perf-partial.test.js",
+          "python/tests/test_perf_partial.py"
+        ],
+        "expected": "only some perf functions have tests; the rest show as uncovered",
+        "tools": [
+          "coverage-py",
+          "c8",
+          "stryker",
+          "cosmic-ray"
+        ]
+      }
+    ],
+    "security": [
+      {
+        "category": "hard-coded secrets",
+        "files": [
+          "javascript/security-fixtures/fakeCredentials.js",
+          "javascript/security-fixtures/.env.fake",
+          "python/security-fixtures/fake_credentials.py",
+          "python/security-fixtures/settings.fake.env"
+        ],
+        "expected": "AWS documentation example key, passwords, fake token and a URL with a password reported as findings",
+        "tools": [
+          "gitleaks",
+          "detect-secrets"
+        ]
+      },
+      {
+        "category": "private key",
+        "files": [
+          "javascript/security-fixtures/fake_private_key.txt",
+          "python/security-fixtures/fake_private_key.txt"
+        ],
+        "expected": "private key block reported",
+        "tools": [
+          "gitleaks",
+          "detect-secrets"
+        ]
+      },
+      {
+        "category": "audited baseline entries",
+        "files": [
+          "javascript/security-fixtures/.secrets.baseline",
+          "python/security-fixtures/.secrets.baseline"
+        ],
+        "expected": "entries marked is_secret false are reported as audited, not as findings",
+        "tools": [
+          "detect-secrets"
+        ]
+      },
+      {
+        "category": "secret committed then deleted",
+        "files": [
+          "javascript/security-fixtures/history/leaked_deploy_key.txt",
+          "python/security-fixtures/history/leaked_deploy_key.txt"
+        ],
+        "expected": "fake deploy key appears only in git history (commit 69fe394 deleted it), not in the working tree",
+        "tools": [
+          "gitleaks"
+        ]
+      },
+      {
+        "category": "insecure infrastructure",
+        "files": [
+          "javascript/infra/security-fixtures/insecure.tf",
+          "python/infra/security-fixtures/insecure.tf",
+          "javascript/infra/security-fixtures/privileged-pod.yaml",
+          "python/infra/security-fixtures/privileged-pod.yaml"
+        ],
+        "expected": "open ingress 0.0.0.0/0, unencrypted bucket, volume and database, public bucket access, privileged pod",
+        "tools": [
+          "checkov",
+          "kics",
+          "tfsec"
+        ]
+      }
+    ],
+    "compliance": [
+      {
+        "category": "personal data in files",
+        "files": [
+          "javascript/compliance-fixtures/students.fake.csv",
+          "python/compliance-fixtures/students.fake.csv"
+        ],
+        "expected": "fake student records (name, date of birth, SSN-style number, e-mail, phone, address, guardian) flagged as personal data",
+        "tools": [
+          "presidio",
+          "semgrep-pii"
+        ]
+      },
+      {
+        "category": "personal data written to logs",
+        "files": [
+          "javascript/compliance-fixtures/loggingPii.js",
+          "python/compliance-fixtures/logging_pii.py"
+        ],
+        "expected": "4 log statements in each of the JavaScript and Python files that print personal data",
+        "tools": [
+          "semgrep-pii",
+          "presidio"
+        ]
+      }
+    ],
+    "soc2": {
+      "expected": "changes merged through pull requests; two approved by a teammate, two merged without review",
+      "pullRequests": {
+        "1": "merged without review",
+        "4": "merged without review",
+        "2": "approved, then merged",
+        "3": "approved, then merged"
+      },
+      "tools": [
+        "github_branch_protection",
+        "github-access-control"
+      ]
+    }
   }
 }
