@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+reports/
+coverage/
+coverage-*/
+*.user
+*.suo
+.bin/
+obj/
+packages/domain/bin/
+apps/*/.venv/
+apps/python/.venv/
+__pycache__/
+.env
+.DS_Store

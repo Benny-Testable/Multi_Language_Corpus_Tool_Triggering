@@ -1,0 +1,25 @@
+{
+  "branchId": "CSharp_TS_JS",
+  "repository": "Multi_Language_Corpus_Tool_Triggering",
+  "description": "Combined C#, JavaScript, and TypeScript tool-evaluation corpora on one branch.",
+  "sources": {
+    "csharp": {
+      "repository": "https://github.com/Benny-Testable/pure-csharp",
+      "branch": "CS_VNET8_SDKMSBUILD_CPM_MICRO_130_METRICS",
+      "path": "apps/csharp"
+    },
+    "javascript": {
+      "repository": "https://github.com/Benny-Testable/JS_corpus_tool_triggering",
+      "branch": "JS_V20_VITE_NPM_MONO",
+      "path": "apps/javascript"
+    },
+    "typescript": {
+      "repository": "https://github.com/Nandhini-Testable/TS_tooltriggering_fix",
+      "branch": "TS_V22_ESBUILD_BUN_MICRO",
+      "path": "apps/typescript"
+    }
+  },
+  "csharp": {},
+  "javascript": {},
+  "typescript": {}
+}
