@@ -7,6 +7,18 @@
     "expectedCorpusToolTasks": 60,
     "priorRunTaskCount": 121,
     "priorRunTaskCountNote": "121 included duplicate TypeScript scheduling on repository root (no package.json) plus 22 archived TypeScript runners; reduce by scheduling TS only under apps/typescript and honoring corpusToolsWired.",
+    "rootWorkspaceShims": [
+      "package.json",
+      "tsconfig.json",
+      "vitest.config.ts",
+      "requirements.txt",
+      "pnpm-workspace.yaml"
+    ],
+    "inactiveManifestSuffixes": [".archived"],
+    "manifestScanRoots": {
+      "python": "Tool-Triggering-Synthetic-Data/python",
+      "typescript": "Tool-Triggering-Synthetic-Data/typescript"
+    },
     "analysisUnits": {
       "typescript": {
         "projectRoot": "apps/typescript",
